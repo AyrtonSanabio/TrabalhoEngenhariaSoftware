@@ -1,1 +1,4 @@
-Projeto Rifa
+Controle de vendas para a RIFA
+
+Na cidade onde eu moro existem diversos rifeiros, pessoas que saem de MG e vão para o Brasil à fora vendendo de porta a porta, o grande problema que esses rifeiros vendem à prazo e sofrem muito com a venda de mercadoria para pessoas fantasmas, ou seja o vendedor “inventa” uma pessoa aleatoria e desvia essa mercadoria.
+A ideia do projeto seria fazer um sistema de vendas onde ele teria maior controle de quem vendeu, quem comprou, e quando sera pago.
