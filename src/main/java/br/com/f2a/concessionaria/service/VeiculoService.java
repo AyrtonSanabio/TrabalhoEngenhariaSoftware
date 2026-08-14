@@ -5,6 +5,8 @@ import br.com.f2a.concessionaria.repository.VeiculoRepository;
 
 import java.math.BigDecimal;
 import java.time.Year;
+import java.util.Collections;
+import java.util.List;
 import java.util.Locale;
 
 public class VeiculoService {
@@ -50,6 +52,44 @@ public class VeiculoService {
 
         repository.salvar(veiculo);
         return veiculo;
+    }
+
+    /**
+     * Retorna apenas os veículos que ainda podem ser vendidos.
+     */
+    public List<Veiculo> listarDisponiveis() {
+        return repository.listarDisponiveis();
+    }
+
+    /**
+     * Busca uma placa exata e devolve uma lista vazia quando ela não existe.
+     * A lista mantém a exibição das três formas de busca com a mesma interface.
+     */
+    public List<Veiculo> buscarPorPlaca(String placa) {
+        String placaNormalizada = validarTextoObrigatorio(placa, "Placa").toUpperCase(Locale.ROOT);
+        Veiculo veiculo = repository.buscarPorPlaca(placaNormalizada);
+
+        if (veiculo == null) {
+            return Collections.emptyList();
+        }
+
+        return Collections.singletonList(veiculo);
+    }
+
+    /**
+     * Busca todas as marcas que contenham o texto informado.
+     */
+    public List<Veiculo> buscarPorMarca(String marca) {
+        String termo = validarTextoObrigatorio(marca, "Marca");
+        return repository.buscarPorMarca(termo);
+    }
+
+    /**
+     * Busca todos os modelos que contenham o texto informado.
+     */
+    public List<Veiculo> buscarPorModelo(String modelo) {
+        String termo = validarTextoObrigatorio(modelo, "Modelo");
+        return repository.buscarPorModelo(termo);
     }
 
     /**

@@ -1,11 +1,17 @@
 package br.com.f2a.concessionaria.view;
 
+import br.com.f2a.concessionaria.model.Veiculo;
+
 import java.math.BigDecimal;
+import java.text.NumberFormat;
+import java.util.List;
+import java.util.Locale;
 import java.util.Scanner;
 
 public class ConsoleView {
 
     private final Scanner scanner = new Scanner(System.in);
+    private final NumberFormat formatoMoeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
 
     /**
      * Exibe a identificação do sistema ao iniciar o programa.
@@ -21,6 +27,54 @@ public class ConsoleView {
      */
     public void exibirMensagem(String mensagem) {
         System.out.println(mensagem);
+    }
+
+    /**
+     * Exibe as funcionalidades disponíveis no momento.
+     */
+    public void exibirMenuPrincipal() {
+        System.out.println("\n1 - Cadastrar veículo");
+        System.out.println("2 - Listar veículos disponíveis");
+        System.out.println("3 - Buscar veículo");
+        System.out.println("0 - Sair");
+    }
+
+    /**
+     * Exibe os critérios disponíveis para localizar um veículo.
+     */
+    public void exibirMenuBusca() {
+        System.out.println("\n--- Buscar veículo ---");
+        System.out.println("1 - Buscar por placa");
+        System.out.println("2 - Buscar por marca");
+        System.out.println("3 - Buscar por modelo");
+        System.out.println("0 - Voltar");
+    }
+
+    /**
+     * Exibe os veículos em tabela ou informa que a consulta não teve resultados.
+     */
+    public void exibirVeiculos(List<Veiculo> veiculos) {
+        if (veiculos.isEmpty()) {
+            exibirMensagem("Nenhum veículo encontrado.");
+            return;
+        }
+
+        System.out.printf("%-9s %-15s %-20s %-6s %-18s %-12s%n",
+                "PLACA", "MARCA", "MODELO", "ANO", "PREÇO", "STATUS");
+        System.out.println("------------------------------------------------------------------------------------");
+
+        for (Veiculo veiculo : veiculos) {
+            String status = veiculo.isDisponivel() ? "Disponível" : "Vendido";
+            String precoFormatado = formatoMoeda.format(veiculo.getPreco());
+
+            System.out.printf("%-9s %-15s %-20s %-6d %-18s %-12s%n",
+                    veiculo.getPlaca(),
+                    veiculo.getMarca(),
+                    veiculo.getModelo(),
+                    veiculo.getAno(),
+                    precoFormatado,
+                    status);
+        }
     }
 
     /**
@@ -61,22 +115,4 @@ public class ConsoleView {
         }
     }
 
-    /**
-     * Pergunta se um novo cadastro deve ser iniciado e aceita apenas S ou N.
-     */
-    public boolean confirmarNovoCadastro() {
-        while (true) {
-            String resposta = lerTexto("Deseja cadastrar outro veículo? (S/N): ").trim();
-
-            if (resposta.equalsIgnoreCase("S")) {
-                return true;
-            }
-
-            if (resposta.equalsIgnoreCase("N")) {
-                return false;
-            }
-
-            exibirMensagem("Opção inválida. Digite S para sim ou N para não.");
-        }
-    }
 }
