@@ -1,5 +1,6 @@
 package br.com.f2a.concessionaria.view;
 
+import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.model.Veiculo;
 
 import java.math.BigDecimal;
@@ -36,6 +37,9 @@ public class ConsoleView {
         System.out.println("\n1 - Cadastrar veículo");
         System.out.println("2 - Listar veículos disponíveis");
         System.out.println("3 - Buscar veículo");
+        System.out.println("4 - Cadastrar cliente");
+        System.out.println("5 - Listar clientes");
+        System.out.println("6 - Buscar cliente por CPF");
         System.out.println("0 - Sair");
     }
 
@@ -75,6 +79,33 @@ public class ConsoleView {
                     precoFormatado,
                     status);
         }
+    }
+
+    /**
+     * Exibe os clientes cadastrados sem mostrar o CPF sem formatação.
+     */
+    public void exibirClientes(List<Cliente> clientes) {
+        if (clientes.isEmpty()) {
+            exibirMensagem("Nenhum cliente encontrado.");
+            return;
+        }
+
+        System.out.printf("%-30s %-14s %-18s%n", "NOME", "CPF", "TELEFONE");
+        System.out.println("----------------------------------------------------------------");
+
+        for (Cliente cliente : clientes) {
+            System.out.printf("%-30s %-14s %-18s%n",
+                    cliente.getNome(),
+                    formatarCpf(cliente.getCpf()),
+                    cliente.getTelefone());
+        }
+    }
+
+    private String formatarCpf(String cpf) {
+        return cpf.substring(0, 3) + "."
+                + cpf.substring(3, 6) + "."
+                + cpf.substring(6, 9) + "-"
+                + cpf.substring(9, 11);
     }
 
     /**

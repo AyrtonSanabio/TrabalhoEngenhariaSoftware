@@ -1,6 +1,8 @@
 package br.com.f2a.concessionaria.controller;
 
+import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.model.Veiculo;
+import br.com.f2a.concessionaria.service.ClienteService;
 import br.com.f2a.concessionaria.service.VeiculoService;
 import br.com.f2a.concessionaria.view.ConsoleView;
 
@@ -10,10 +12,15 @@ public class SistemaController {
 
     private final ConsoleView view;
     private final VeiculoService veiculoService;
+    private final ClienteService clienteService;
 
-    public SistemaController(ConsoleView view, VeiculoService veiculoService) {
+    public SistemaController(
+            ConsoleView view,
+            VeiculoService veiculoService,
+            ClienteService clienteService) {
         this.view = view;
         this.veiculoService = veiculoService;
+        this.clienteService = clienteService;
     }
 
     /**
@@ -52,6 +59,15 @@ public class SistemaController {
             case 3:
                 abrirMenuBusca();
                 break;
+            case 4:
+                cadastrarCliente();
+                break;
+            case 5:
+                listarClientes();
+                break;
+            case 6:
+                buscarClientePorCpf();
+                break;
             case 0:
                 break;
             default:
@@ -81,6 +97,31 @@ public class SistemaController {
     private void listarVeiculosDisponiveis() {
         view.exibirMensagem("\n--- Veículos disponíveis ---");
         view.exibirVeiculos(veiculoService.listarDisponiveis());
+    }
+
+    /**
+     * Solicita os dados e encaminha o cadastro para a camada de serviço.
+     */
+    private void cadastrarCliente() {
+        view.exibirMensagem("\n--- Cadastro de cliente ---");
+
+        String nome = view.lerTexto("Nome: ");
+        String cpf = view.lerTexto("CPF: ");
+        String telefone = view.lerTexto("Telefone: ");
+
+        Cliente cliente = clienteService.cadastrar(nome, cpf, telefone);
+        view.exibirMensagem("Cliente " + cliente.getNome() + " cadastrado com sucesso.");
+    }
+
+    private void listarClientes() {
+        view.exibirMensagem("\n--- Clientes cadastrados ---");
+        view.exibirClientes(clienteService.listarTodos());
+    }
+
+    private void buscarClientePorCpf() {
+        view.exibirMensagem("\n--- Buscar cliente por CPF ---");
+        String cpf = view.lerTexto("CPF: ");
+        view.exibirClientes(clienteService.buscarPorCpf(cpf));
     }
 
     /**
