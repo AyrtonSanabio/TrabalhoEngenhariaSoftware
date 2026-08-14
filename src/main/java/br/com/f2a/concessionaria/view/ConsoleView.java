@@ -1,6 +1,7 @@
 package br.com.f2a.concessionaria.view;
 
 import br.com.f2a.concessionaria.model.Cliente;
+import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.model.Veiculo;
 
 import java.math.BigDecimal;
@@ -40,6 +41,9 @@ public class ConsoleView {
         System.out.println("4 - Cadastrar cliente");
         System.out.println("5 - Listar clientes");
         System.out.println("6 - Buscar cliente por CPF");
+        System.out.println("7 - Cadastrar vendedor");
+        System.out.println("8 - Listar vendedores");
+        System.out.println("9 - Buscar vendedor por código");
         System.out.println("0 - Sair");
     }
 
@@ -106,6 +110,22 @@ public class ConsoleView {
                 + cpf.substring(3, 6) + "."
                 + cpf.substring(6, 9) + "-"
                 + cpf.substring(9, 11);
+    }
+
+    public void exibirVendedores(List<Vendedor> vendedores) {
+        if (vendedores.isEmpty()) {
+            exibirMensagem("Nenhum vendedor encontrado.");
+            return;
+        }
+
+        System.out.printf("%-12s %-30s%n", "CÓDIGO", "NOME");
+        System.out.println("-------------------------------------------");
+
+        for (Vendedor vendedor : vendedores) {
+            System.out.printf("%-12s %-30s%n",
+                    vendedor.getCodigo(),
+                    vendedor.getNome());
+        }
     }
 
     /**

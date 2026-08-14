@@ -1,8 +1,10 @@
 package br.com.f2a.concessionaria.controller;
 
 import br.com.f2a.concessionaria.model.Cliente;
+import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.service.ClienteService;
+import br.com.f2a.concessionaria.service.VendedorService;
 import br.com.f2a.concessionaria.service.VeiculoService;
 import br.com.f2a.concessionaria.view.ConsoleView;
 
@@ -13,14 +15,17 @@ public class SistemaController {
     private final ConsoleView view;
     private final VeiculoService veiculoService;
     private final ClienteService clienteService;
+    private final VendedorService vendedorService;
 
     public SistemaController(
             ConsoleView view,
             VeiculoService veiculoService,
-            ClienteService clienteService) {
+            ClienteService clienteService,
+            VendedorService vendedorService) {
         this.view = view;
         this.veiculoService = veiculoService;
         this.clienteService = clienteService;
+        this.vendedorService = vendedorService;
     }
 
     /**
@@ -67,6 +72,15 @@ public class SistemaController {
                 break;
             case 6:
                 buscarClientePorCpf();
+                break;
+            case 7:
+                cadastrarVendedor();
+                break;
+            case 8:
+                listarVendedores();
+                break;
+            case 9:
+                buscarVendedorPorCodigo();
                 break;
             case 0:
                 break;
@@ -122,6 +136,27 @@ public class SistemaController {
         view.exibirMensagem("\n--- Buscar cliente por CPF ---");
         String cpf = view.lerTexto("CPF: ");
         view.exibirClientes(clienteService.buscarPorCpf(cpf));
+    }
+
+    private void cadastrarVendedor() {
+        view.exibirMensagem("\n--- Cadastro de vendedor ---");
+
+        String codigo = view.lerTexto("Código: ");
+        String nome = view.lerTexto("Nome: ");
+
+        Vendedor vendedor = vendedorService.cadastrar(codigo, nome);
+        view.exibirMensagem("Vendedor " + vendedor.getNome() + " cadastrado com sucesso.");
+    }
+
+    private void listarVendedores() {
+        view.exibirMensagem("\n--- Vendedores cadastrados ---");
+        view.exibirVendedores(vendedorService.listarTodos());
+    }
+
+    private void buscarVendedorPorCodigo() {
+        view.exibirMensagem("\n--- Buscar vendedor por código ---");
+        String codigo = view.lerTexto("Código: ");
+        view.exibirVendedores(vendedorService.buscarPorCodigo(codigo));
     }
 
     /**
