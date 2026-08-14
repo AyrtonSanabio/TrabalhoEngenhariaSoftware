@@ -5,6 +5,7 @@ import br.com.f2a.concessionaria.service.ClienteService;
 import br.com.f2a.concessionaria.service.VendaService;
 import br.com.f2a.concessionaria.service.VendedorService;
 import br.com.f2a.concessionaria.service.VeiculoService;
+import br.com.f2a.concessionaria.util.ConversorMonetario;
 import br.com.f2a.concessionaria.view.swing.SwingView;
 
 import java.math.BigDecimal;
@@ -167,7 +168,7 @@ public class SwingController {
 
     private BigDecimal lerDecimal(String valor, String mensagemErro) {
         try {
-            return new BigDecimal(valor.trim().replace(',', '.'));
+            return ConversorMonetario.converter(valor);
         } catch (NumberFormatException erro) {
             throw new IllegalArgumentException(mensagemErro);
         }

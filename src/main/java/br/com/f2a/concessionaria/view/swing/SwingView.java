@@ -11,6 +11,7 @@ import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JComboBox;
 import javax.swing.JFrame;
+import javax.swing.JComponent;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -20,13 +21,11 @@ import javax.swing.JTextField;
 import javax.swing.SwingConstants;
 import javax.swing.border.EmptyBorder;
 import javax.swing.table.DefaultTableModel;
-import java.awt.BasicStroke;
 import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Color;
 import java.awt.Cursor;
 import java.awt.Dimension;
-import java.awt.FlowLayout;
 import java.awt.Font;
 import java.awt.Graphics;
 import java.awt.Graphics2D;
@@ -290,13 +289,7 @@ public class SwingView extends JFrame {
 
     private JPanel criarBarraBuscaVeiculo() {
         configurarCombo(tipoBuscaVeiculo);
-        campoBuscaVeiculo.setPreferredSize(new Dimension(220, 36));
-        JPanel barra = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        barra.setOpaque(false);
-        barra.add(tipoBuscaVeiculo);
-        barra.add(campoBuscaVeiculo);
-        barra.add(botaoBuscarVeiculo);
-        return barra;
+        return criarBarraBuscaResponsiva(tipoBuscaVeiculo, campoBuscaVeiculo, botaoBuscarVeiculo);
     }
 
     private JPanel criarTelaClientes() {
@@ -320,13 +313,7 @@ public class SwingView extends JFrame {
     }
 
     private JPanel criarBarraBuscaCliente() {
-        campoBuscaCliente.setPreferredSize(new Dimension(260, 36));
-        JPanel barra = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
-        barra.setOpaque(false);
-        barra.add(new JLabel("CPF:"));
-        barra.add(campoBuscaCliente);
-        barra.add(botaoBuscarCliente);
-        return barra;
+        return criarBarraBuscaResponsiva(new JLabel("CPF:"), campoBuscaCliente, botaoBuscarCliente);
     }
 
     private JPanel criarTelaVendedores() {
@@ -349,12 +336,19 @@ public class SwingView extends JFrame {
     }
 
     private JPanel criarBarraBuscaVendedor() {
-        campoBuscaVendedor.setPreferredSize(new Dimension(260, 36));
-        JPanel barra = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        return criarBarraBuscaResponsiva(
+                new JLabel("Código:"), campoBuscaVendedor, botaoBuscarVendedor);
+    }
+
+    static JPanel criarBarraBuscaResponsiva(
+            JComponent identificador,
+            JTextField campo,
+            JButton botao) {
+        JPanel barra = new JPanel(new BorderLayout(8, 0));
         barra.setOpaque(false);
-        barra.add(new JLabel("Código:"));
-        barra.add(campoBuscaVendedor);
-        barra.add(botaoBuscarVendedor);
+        barra.add(identificador, BorderLayout.WEST);
+        barra.add(campo, BorderLayout.CENTER);
+        barra.add(botao, BorderLayout.EAST);
         return barra;
     }
 

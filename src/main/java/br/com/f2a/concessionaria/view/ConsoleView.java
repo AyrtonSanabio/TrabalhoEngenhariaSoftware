@@ -4,6 +4,7 @@ import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.model.Venda;
 import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.model.Veiculo;
+import br.com.f2a.concessionaria.util.ConversorMonetario;
 
 import java.math.BigDecimal;
 import java.text.NumberFormat;
@@ -216,12 +217,12 @@ public class ConsoleView {
      */
     public BigDecimal lerDecimal(String mensagem) {
         while (true) {
-            String valorDigitado = lerTexto(mensagem).trim().replace(',', '.');
+            String valorDigitado = lerTexto(mensagem);
 
             try {
-                return new BigDecimal(valorDigitado);
+                return ConversorMonetario.converter(valorDigitado);
             } catch (NumberFormatException erro) {
-                exibirMensagem("Valor inválido. Exemplo de preço válido: 45000,00");
+                exibirMensagem("Valor inválido. Exemplos: 45000,00 ou 45.000,00");
             }
         }
     }

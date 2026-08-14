@@ -40,6 +40,10 @@ public class Venda {
             throw new IllegalArgumentException("A data da venda é obrigatória.");
         }
 
+        if (data.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("A data da venda não pode estar no futuro.");
+        }
+
         this.cliente = cliente;
         this.veiculo = veiculo;
         this.vendedor = vendedor;
