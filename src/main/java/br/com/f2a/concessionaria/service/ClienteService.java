@@ -46,4 +46,19 @@ public class ClienteService {
 
         return Collections.singletonList(cliente);
     }
+
+    /**
+     * Obtém um cliente para operações que exigem que ele exista.
+     */
+    public Cliente obterPorCpf(String cpf) {
+        String cpfNormalizado = Cliente.normalizarCpf(cpf);
+        Cliente cliente = repository.buscarPorCpf(cpfNormalizado);
+
+        if (cliente == null) {
+            throw new IllegalArgumentException(
+                    "Nenhum cliente encontrado com o CPF " + cpfNormalizado + ".");
+        }
+
+        return cliente;
+    }
 }

@@ -1,14 +1,17 @@
 package br.com.f2a.concessionaria.controller;
 
 import br.com.f2a.concessionaria.model.Cliente;
+import br.com.f2a.concessionaria.model.Venda;
 import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.service.ClienteService;
+import br.com.f2a.concessionaria.service.VendaService;
 import br.com.f2a.concessionaria.service.VendedorService;
 import br.com.f2a.concessionaria.service.VeiculoService;
 import br.com.f2a.concessionaria.view.ConsoleView;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 
 public class SistemaController {
 
@@ -16,16 +19,19 @@ public class SistemaController {
     private final VeiculoService veiculoService;
     private final ClienteService clienteService;
     private final VendedorService vendedorService;
+    private final VendaService vendaService;
 
     public SistemaController(
             ConsoleView view,
             VeiculoService veiculoService,
             ClienteService clienteService,
-            VendedorService vendedorService) {
+            VendedorService vendedorService,
+            VendaService vendaService) {
         this.view = view;
         this.veiculoService = veiculoService;
         this.clienteService = clienteService;
         this.vendedorService = vendedorService;
+        this.vendaService = vendaService;
     }
 
     /**
@@ -81,6 +87,9 @@ public class SistemaController {
                 break;
             case 9:
                 buscarVendedorPorCodigo();
+                break;
+            case 10:
+                registrarVenda();
                 break;
             case 0:
                 break;
@@ -157,6 +166,24 @@ public class SistemaController {
         view.exibirMensagem("\n--- Buscar vendedor por código ---");
         String codigo = view.lerTexto("Código: ");
         view.exibirVendedores(vendedorService.buscarPorCodigo(codigo));
+    }
+
+    private void registrarVenda() {
+        view.exibirMensagem("\n--- Registro de venda ---");
+
+        String cpfCliente = view.lerTexto("CPF do cliente: ");
+        String placaVeiculo = view.lerTexto("Placa do veículo: ");
+        String codigoVendedor = view.lerTexto("Código do vendedor: ");
+        BigDecimal valor = view.lerDecimal("Valor da venda: R$ ");
+        LocalDate data = view.lerData("Data da venda (dd/MM/aaaa): ");
+
+        Venda venda = vendaService.registrar(
+                cpfCliente,
+                placaVeiculo,
+                codigoVendedor,
+                valor,
+                data);
+        view.exibirVendaRegistrada(venda);
     }
 
     /**

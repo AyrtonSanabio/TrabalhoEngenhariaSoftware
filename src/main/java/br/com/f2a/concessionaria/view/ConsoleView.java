@@ -1,11 +1,16 @@
 package br.com.f2a.concessionaria.view;
 
 import br.com.f2a.concessionaria.model.Cliente;
+import br.com.f2a.concessionaria.model.Venda;
 import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.model.Veiculo;
 
 import java.math.BigDecimal;
 import java.text.NumberFormat;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.time.format.ResolverStyle;
 import java.util.List;
 import java.util.Locale;
 import java.util.Scanner;
@@ -14,6 +19,9 @@ public class ConsoleView {
 
     private final Scanner scanner = new Scanner(System.in);
     private final NumberFormat formatoMoeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+    private final DateTimeFormatter formatoData = DateTimeFormatter
+            .ofPattern("dd/MM/uuuu")
+            .withResolverStyle(ResolverStyle.STRICT);
 
     /**
      * Exibe a identificação do sistema ao iniciar o programa.
@@ -44,6 +52,7 @@ public class ConsoleView {
         System.out.println("7 - Cadastrar vendedor");
         System.out.println("8 - Listar vendedores");
         System.out.println("9 - Buscar vendedor por código");
+        System.out.println("10 - Registrar venda");
         System.out.println("0 - Sair");
     }
 
@@ -128,6 +137,17 @@ public class ConsoleView {
         }
     }
 
+    public void exibirVendaRegistrada(Venda venda) {
+        exibirMensagem("Venda registrada com sucesso.");
+        System.out.println("Cliente: " + venda.getCliente().getNome());
+        System.out.println("Veículo: " + venda.getVeiculo().getPlaca()
+                + " - " + venda.getVeiculo().getMarca()
+                + " " + venda.getVeiculo().getModelo());
+        System.out.println("Vendedor: " + venda.getVendedor().getNome());
+        System.out.println("Valor: " + formatoMoeda.format(venda.getValor()));
+        System.out.println("Data: " + venda.getData().format(formatoData));
+    }
+
     /**
      * Mostra uma pergunta e devolve o texto digitado pelo usuário.
      */
@@ -162,6 +182,18 @@ public class ConsoleView {
                 return new BigDecimal(valorDigitado);
             } catch (NumberFormatException erro) {
                 exibirMensagem("Valor inválido. Exemplo de preço válido: 45000,00");
+            }
+        }
+    }
+
+    public LocalDate lerData(String mensagem) {
+        while (true) {
+            String valorDigitado = lerTexto(mensagem).trim();
+
+            try {
+                return LocalDate.parse(valorDigitado, formatoData);
+            } catch (DateTimeParseException erro) {
+                exibirMensagem("Data inválida. Use o formato dd/MM/aaaa.");
             }
         }
     }

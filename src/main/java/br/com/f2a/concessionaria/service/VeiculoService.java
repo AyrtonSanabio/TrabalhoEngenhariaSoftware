@@ -93,6 +93,21 @@ public class VeiculoService {
     }
 
     /**
+     * Obtém um veículo para operações que exigem que ele exista.
+     */
+    public Veiculo obterPorPlaca(String placa) {
+        String placaNormalizada = validarTextoObrigatorio(placa, "Placa").toUpperCase(Locale.ROOT);
+        Veiculo veiculo = repository.buscarPorPlaca(placaNormalizada);
+
+        if (veiculo == null) {
+            throw new IllegalArgumentException(
+                    "Nenhum veículo encontrado com a placa " + placaNormalizada + ".");
+        }
+
+        return veiculo;
+    }
+
+    /**
      * Remove espaços das extremidades e rejeita campos obrigatórios vazios.
      */
     private String validarTextoObrigatorio(String valor, String nomeDoCampo) {

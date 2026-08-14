@@ -43,4 +43,19 @@ public class VendedorService {
 
         return Collections.singletonList(vendedor);
     }
+
+    /**
+     * Obtém um vendedor para operações que exigem que ele exista.
+     */
+    public Vendedor obterPorCodigo(String codigo) {
+        String codigoNormalizado = Vendedor.normalizarCodigo(codigo);
+        Vendedor vendedor = repository.buscarPorCodigo(codigoNormalizado);
+
+        if (vendedor == null) {
+            throw new IllegalArgumentException(
+                    "Nenhum vendedor encontrado com o código " + codigoNormalizado + ".");
+        }
+
+        return vendedor;
+    }
 }

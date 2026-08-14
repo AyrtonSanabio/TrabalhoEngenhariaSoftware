@@ -77,4 +77,15 @@ public class Veiculo {
     public boolean isDisponivel() {
         return disponivel;
     }
+
+    /**
+     * Encerra a disponibilidade do veículo e impede uma segunda venda.
+     */
+    public void marcarComoVendido() {
+        if (!disponivel) {
+            throw new IllegalStateException("O veículo já foi vendido.");
+        }
+
+        disponivel = false;
+    }
 }
