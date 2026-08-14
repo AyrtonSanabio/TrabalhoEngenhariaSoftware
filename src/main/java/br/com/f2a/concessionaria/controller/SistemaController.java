@@ -91,6 +91,9 @@ public class SistemaController {
             case 10:
                 registrarVenda();
                 break;
+            case 11:
+                listarVendas();
+                break;
             case 0:
                 break;
             default:
@@ -102,7 +105,7 @@ public class SistemaController {
      * Solicita os dados na view e encaminha o cadastro para a camada de serviço.
      */
     private void cadastrarVeiculo() {
-        view.exibirMensagem("\n--- Cadastro de veículo ---");
+        view.exibirTitulo("Cadastro de veículo");
 
         String placa = view.lerTexto("Placa: ");
         String marca = view.lerTexto("Marca: ");
@@ -118,7 +121,7 @@ public class SistemaController {
      * Exibe somente os veículos disponíveis para venda.
      */
     private void listarVeiculosDisponiveis() {
-        view.exibirMensagem("\n--- Veículos disponíveis ---");
+        view.exibirTitulo("Veículos disponíveis");
         view.exibirVeiculos(veiculoService.listarDisponiveis());
     }
 
@@ -126,7 +129,7 @@ public class SistemaController {
      * Solicita os dados e encaminha o cadastro para a camada de serviço.
      */
     private void cadastrarCliente() {
-        view.exibirMensagem("\n--- Cadastro de cliente ---");
+        view.exibirTitulo("Cadastro de cliente");
 
         String nome = view.lerTexto("Nome: ");
         String cpf = view.lerTexto("CPF: ");
@@ -137,18 +140,18 @@ public class SistemaController {
     }
 
     private void listarClientes() {
-        view.exibirMensagem("\n--- Clientes cadastrados ---");
+        view.exibirTitulo("Clientes cadastrados");
         view.exibirClientes(clienteService.listarTodos());
     }
 
     private void buscarClientePorCpf() {
-        view.exibirMensagem("\n--- Buscar cliente por CPF ---");
+        view.exibirTitulo("Buscar cliente por CPF");
         String cpf = view.lerTexto("CPF: ");
         view.exibirClientes(clienteService.buscarPorCpf(cpf));
     }
 
     private void cadastrarVendedor() {
-        view.exibirMensagem("\n--- Cadastro de vendedor ---");
+        view.exibirTitulo("Cadastro de vendedor");
 
         String codigo = view.lerTexto("Código: ");
         String nome = view.lerTexto("Nome: ");
@@ -158,18 +161,18 @@ public class SistemaController {
     }
 
     private void listarVendedores() {
-        view.exibirMensagem("\n--- Vendedores cadastrados ---");
+        view.exibirTitulo("Vendedores cadastrados");
         view.exibirVendedores(vendedorService.listarTodos());
     }
 
     private void buscarVendedorPorCodigo() {
-        view.exibirMensagem("\n--- Buscar vendedor por código ---");
+        view.exibirTitulo("Buscar vendedor por código");
         String codigo = view.lerTexto("Código: ");
         view.exibirVendedores(vendedorService.buscarPorCodigo(codigo));
     }
 
     private void registrarVenda() {
-        view.exibirMensagem("\n--- Registro de venda ---");
+        view.exibirTitulo("Registro de venda");
 
         String cpfCliente = view.lerTexto("CPF do cliente: ");
         String placaVeiculo = view.lerTexto("Placa do veículo: ");
@@ -184,6 +187,11 @@ public class SistemaController {
                 valor,
                 data);
         view.exibirVendaRegistrada(venda);
+    }
+
+    private void listarVendas() {
+        view.exibirTitulo("Histórico de vendas");
+        view.exibirVendas(vendaService.listarTodas());
     }
 
     /**

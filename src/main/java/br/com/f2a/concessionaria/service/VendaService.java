@@ -8,6 +8,7 @@ import br.com.f2a.concessionaria.repository.VendaRepository;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 public class VendaService {
 
@@ -49,5 +50,9 @@ public class VendaService {
         veiculo.marcarComoVendido();
         repository.salvar(venda);
         return venda;
+    }
+
+    public List<Venda> listarTodas() {
+        return repository.listarTodas();
     }
 }

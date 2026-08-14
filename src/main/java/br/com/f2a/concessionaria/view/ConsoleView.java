@@ -27,9 +27,9 @@ public class ConsoleView {
      * Exibe a identificação do sistema ao iniciar o programa.
      */
     public void exibirCabecalho() {
-        System.out.println("============================================");
-        System.out.println(" F2A - Controle de Vendas de Veículos");
-        System.out.println("============================================");
+        System.out.println("======================================================================");
+        System.out.println("              F2A | CONTROLE DE VENDAS DE VEÍCULOS");
+        System.out.println("======================================================================");
     }
 
     /**
@@ -39,28 +39,34 @@ public class ConsoleView {
         System.out.println(mensagem);
     }
 
+    public void exibirTitulo(String titulo) {
+        System.out.println("\n----------------------------------------------------------------------");
+        System.out.println(" " + titulo.toUpperCase(Locale.ROOT));
+        System.out.println("----------------------------------------------------------------------");
+    }
+
     /**
      * Exibe as funcionalidades disponíveis no momento.
      */
     public void exibirMenuPrincipal() {
-        System.out.println("\n1 - Cadastrar veículo");
-        System.out.println("2 - Listar veículos disponíveis");
-        System.out.println("3 - Buscar veículo");
-        System.out.println("4 - Cadastrar cliente");
-        System.out.println("5 - Listar clientes");
-        System.out.println("6 - Buscar cliente por CPF");
-        System.out.println("7 - Cadastrar vendedor");
-        System.out.println("8 - Listar vendedores");
-        System.out.println("9 - Buscar vendedor por código");
-        System.out.println("10 - Registrar venda");
-        System.out.println("0 - Sair");
+        System.out.println("\n+--------------------------- MENU PRINCIPAL ---------------------------+");
+        System.out.println("  VEÍCULOS");
+        System.out.println("    1  Cadastrar       2  Listar disponíveis       3  Buscar");
+        System.out.println("  CLIENTES");
+        System.out.println("    4  Cadastrar       5  Listar                   6  Buscar por CPF");
+        System.out.println("  VENDEDORES");
+        System.out.println("    7  Cadastrar       8  Listar                   9  Buscar por código");
+        System.out.println("  VENDAS");
+        System.out.println("   10  Registrar      11  Consultar histórico");
+        System.out.println("----------------------------------------------------------------------");
+        System.out.println("    0  Sair");
     }
 
     /**
      * Exibe os critérios disponíveis para localizar um veículo.
      */
     public void exibirMenuBusca() {
-        System.out.println("\n--- Buscar veículo ---");
+        exibirTitulo("Buscar veículo");
         System.out.println("1 - Buscar por placa");
         System.out.println("2 - Buscar por marca");
         System.out.println("3 - Buscar por modelo");
@@ -146,6 +152,40 @@ public class ConsoleView {
         System.out.println("Vendedor: " + venda.getVendedor().getNome());
         System.out.println("Valor: " + formatoMoeda.format(venda.getValor()));
         System.out.println("Data: " + venda.getData().format(formatoData));
+    }
+
+    /**
+     * Exibe o histórico na ordem em que as vendas foram registradas.
+     */
+    public void exibirVendas(List<Venda> vendas) {
+        if (vendas.isEmpty()) {
+            exibirMensagem("Nenhuma venda registrada.");
+            return;
+        }
+
+        System.out.printf("%-10s | %-22s | %-25s | %-20s | %16s%n",
+                "DATA", "CLIENTE", "VEÍCULO", "VENDEDOR", "VALOR");
+        System.out.println("-------------------------------------------------------------------------------------------------------");
+
+        for (Venda venda : vendas) {
+            String veiculo = venda.getVeiculo().getPlaca()
+                    + " " + venda.getVeiculo().getModelo();
+
+            System.out.printf("%-10s | %-22s | %-25s | %-20s | %16s%n",
+                    venda.getData().format(formatoData),
+                    limitar(venda.getCliente().getNome(), 22),
+                    limitar(veiculo, 25),
+                    limitar(venda.getVendedor().getNome(), 20),
+                    formatoMoeda.format(venda.getValor()));
+        }
+    }
+
+    private String limitar(String texto, int tamanhoMaximo) {
+        if (texto.length() <= tamanhoMaximo) {
+            return texto;
+        }
+
+        return texto.substring(0, tamanhoMaximo - 3) + "...";
     }
 
     /**
