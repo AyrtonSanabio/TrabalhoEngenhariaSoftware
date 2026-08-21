@@ -1,16 +1,19 @@
 package br.com.f2a.concessionaria.controller;
-
-import java.math.BigDecimal;
-import java.time.LocalDate;
+import br.com.f2a.concessionaria.view.SistemaView;
 
 public class SistemaController {
 
+    private final SistemaView view;
+
+    public SistemaController(SistemaView view) {
+        this.view = view;
+    }
 
 
     /**
      * Direciona cada opção do menu para a funcionalidade correspondente.
      */
-    private void executarOpcaoPrincipal(int opcao) {
+    public void executarOpcaoPrincipal(int opcao) {
         switch (opcao) {
             case 1:
                 // cadastrarVeiculo();
@@ -48,7 +51,7 @@ public class SistemaController {
             case 0:
                 break;
             default:
-                //view.exibirMensagem("Opção inválida.");
+                view.exibirMensagem("Opção inválida.");
         }
     }
 
