@@ -20,9 +20,8 @@ import br.com.f2a.concessionaria.controller.VeiculoController;
 /**
  * Janela principal do sistema.
  *
- * Por enquanto a barra de menu tem um unico menu, "Veiculo", com um unico
- * item, "Cadastro". Conforme as outras tasks forem entregues, e so acrescentar
- * itens (Listar, Buscar) e menus novos (Cliente, Vendedor, Venda).
+ * A barra de menu concentra as operacoes de veiculo e pode receber os demais
+ * modulos do sistema sem trocar a janela principal.
  */
 public class MenuPrincipalView extends JFrame {
 
@@ -30,6 +29,7 @@ public class MenuPrincipalView extends JFrame {
     // no mesmo espaco e mostra um por vez, identificado por um nome.
     private static final String CARTAO_INICIO = "inicio";
     private static final String CARTAO_CADASTRO = "cadastro";
+    private static final String CARTAO_LISTAGEM = "listagem";
 
     // Sempre o mesmo objeto, entao a lista de veiculos sobrevive a trocar de
     // tela quantas vezes for.
@@ -39,10 +39,12 @@ public class MenuPrincipalView extends JFrame {
     // tela precisa acessar os dois depois que a janela ja esta montada.
     private final JPanel areaCentral = new JPanel(new CardLayout());
     private final VeiculoView telaCadastro;
+    private final ListaVeiculosView telaListagem;
 
     public MenuPrincipalView(VeiculoController veiculoController) {
         this.veiculoController = veiculoController;
         this.telaCadastro = new VeiculoView(veiculoController);
+        this.telaListagem = new ListaVeiculosView(veiculoController);
 
         setTitle("F2A Tecnologia - Sistema de Concessionaria");
         setSize(760, 460);
@@ -66,10 +68,15 @@ public class MenuPrincipalView extends JFrame {
         itemCadastro.setFont(TemaVisual.fonteNormal(13f));
         itemCadastro.addActionListener(e -> abrirCadastroVeiculo());
 
+        JMenuItem itemListagem = new JMenuItem("Listar veiculos");
+        itemListagem.setFont(TemaVisual.fonteNormal(13f));
+        itemListagem.addActionListener(e -> abrirListagemVeiculos());
+
         JMenu menuVeiculo = new JMenu("Veiculo");
         menuVeiculo.setFont(TemaVisual.fonteNegrito(13f));
         menuVeiculo.setForeground(TemaVisual.AZUL_MARCA);
         menuVeiculo.add(itemCadastro);
+        menuVeiculo.add(itemListagem);
 
         JMenuBar barra = new JMenuBar();
         barra.setBackground(TemaVisual.BRANCO);
@@ -112,6 +119,7 @@ public class MenuPrincipalView extends JFrame {
     private JPanel montarAreaCentral() {
         areaCentral.add(montarConteudo(), CARTAO_INICIO);
         areaCentral.add(telaCadastro, CARTAO_CADASTRO);
+        areaCentral.add(telaListagem, CARTAO_LISTAGEM);
         return areaCentral;
     }
 
@@ -121,7 +129,7 @@ public class MenuPrincipalView extends JFrame {
         titulo.setForeground(TemaVisual.AZUL_MARCA);
         titulo.setAlignmentX(CENTER_ALIGNMENT);
 
-        JLabel instrucao = new JLabel("Abra o menu \"Veiculo\" e escolha \"Cadastro\" para comecar.");
+        JLabel instrucao = new JLabel("Abra o menu \"Veiculo\" para cadastrar ou consultar o estoque.");
         instrucao.setFont(TemaVisual.fonteNormal(14f));
         instrucao.setForeground(TemaVisual.CINZA_TEXTO);
         instrucao.setAlignmentX(CENTER_ALIGNMENT);
@@ -170,5 +178,11 @@ public class MenuPrincipalView extends JFrame {
         CardLayout troca = (CardLayout) areaCentral.getLayout();
         troca.show(areaCentral, CARTAO_CADASTRO);
         telaCadastro.prepararParaUso();
+    }
+
+    private void abrirListagemVeiculos() {
+        CardLayout troca = (CardLayout) areaCentral.getLayout();
+        troca.show(areaCentral, CARTAO_LISTAGEM);
+        telaListagem.prepararParaUso();
     }
 }
