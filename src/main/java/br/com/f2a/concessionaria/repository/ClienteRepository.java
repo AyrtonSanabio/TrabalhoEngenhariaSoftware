@@ -1,0 +1,54 @@
+package br.com.f2a.concessionaria.repository;
+
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+
+import br.com.f2a.concessionaria.model.Cliente;
+
+public class ClienteRepository {
+
+    /*
+    Map      → estrutura de chave e valor
+    String   → tipo da chave: CPF
+    Cliente  → tipo do valor: objeto Cliente
+    */
+    private final Map<String, Cliente> clientesPorCpf = new LinkedHashMap<>();
+
+    public boolean existePorCpf(String cpf) {
+        if(cpf == null){
+            return false;
+        }
+
+        // containsKeys é um método pronto que retorna true se a chave existir na hash
+        return clientesPorCpf.containsKey(cpf.trim());
+    }
+
+    public void salvar(Cliente cliente){
+        if(cliente == null){
+            throw new IllegalArgumentException("Cliente não informado!");
+        }
+
+        String cpf = cliente.getCpf().trim();
+
+        if (existePorCpf(cpf)) {
+            throw new IllegalArgumentException("CPF já cadastrado.");
+        }
+
+        // Inserção do objeto na hash
+        clientesPorCpf.put(cpf, cliente);
+    }
+
+    public Cliente buscaPorCpf(String cpf){
+        if(cpf == null){
+            return null;
+        }
+
+        return clientesPorCpf.get(cpf.trim());
+    }
+
+    public List<Cliente> listarTodos(){
+        return new ArrayList<>(clientesPorCpf.values());
+    }
+}
