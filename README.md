@@ -74,11 +74,11 @@ Para manter o projeto viável, os itens abaixo não fazem parte da primeira vers
 
 ## Tecnologia e arquitetura
 
-- **Linguagem:** Java 8 ou superior
+- **Linguagem:** Java 21
 - **Organização do projeto:** Maven
-- **Arquitetura inicial:** MVC (Model-View-Controller)
-- **Interface inicial:** console, para validar as regras com baixo custo
-- **Persistência:** ainda não definida; será escolhida quando as histórias do MVP exigirem armazenamento
+- **Arquitetura:** MVC (Model-View-Controller), com Repository no cadastro de clientes
+- **Interface:** Swing
+- **Persistência atual:** em memória (`ClienteRepository` para clientes e `VeiculoController` para veículos); os dados são perdidos ao encerrar a aplicação
 
 
 ### Estrutura de pastas
@@ -90,6 +90,8 @@ TrabalhoEngenhariaSoftware/
 |   |-- main/java/br/com/f2a/concessionaria/
 |   |   |-- controller/            # recebe ações da interface e coordena o fluxo
 |   |   |-- model/                 # entidades e regras do domínio
+|   |   |-- repository/            # armazenamento e consulta de dados
+|   |   |-- util/                  # funções utilitárias compartilhadas
 |   |   |-- view/                  # interação com o usuário
 |   |   `-- Main.java              # ponto de entrada da aplicação
 |   `-- test/java/br/com/f2a/concessionaria/
@@ -103,6 +105,5 @@ No MVC adotado pelo projeto:
 
 - o **Model** representa os dados e as regras de negócio;
 - a **View** apresenta informações e recebe a entrada do usuário;
-- o **Controller** coordena as ações entre View e Model.
-
-
+- o **Controller** coordena as ações entre View e Model;
+- o **Repository** centraliza o armazenamento e a recuperação dos dados.

@@ -10,23 +10,23 @@ import br.com.f2a.concessionaria.model.Cliente;
 public class ClienteRepository {
 
     /*
-    Map      → estrutura de chave e valor
-    String   → tipo da chave: CPF
-    Cliente  → tipo do valor: objeto Cliente
-    */
+     * Map      → estrutura de chave e valor
+     * String   → tipo da chave: CPF
+     * Cliente  → tipo do valor: objeto Cliente
+     */
     private final Map<String, Cliente> clientesPorCpf = new LinkedHashMap<>();
 
     public boolean existePorCpf(String cpf) {
-        if(cpf == null){
+        if (cpf == null) {
             return false;
         }
 
-        // containsKeys é um método pronto que retorna true se a chave existir na hash
+        // containsKey retorna true se a chave existir no mapa.
         return clientesPorCpf.containsKey(cpf.trim());
     }
 
-    public void salvar(Cliente cliente){
-        if(cliente == null){
+    public void salvar(Cliente cliente) {
+        if (cliente == null) {
             throw new IllegalArgumentException("Cliente não informado!");
         }
 
@@ -40,15 +40,15 @@ public class ClienteRepository {
         clientesPorCpf.put(cpf, cliente);
     }
 
-    public Cliente buscaPorCpf(String cpf){
-        if(cpf == null){
+    public Cliente buscarPorCpf(String cpf) {
+        if (cpf == null) {
             return null;
         }
 
         return clientesPorCpf.get(cpf.trim());
     }
 
-    public List<Cliente> listarTodos(){
+    public List<Cliente> listarTodos() {
         return new ArrayList<>(clientesPorCpf.values());
     }
 }
