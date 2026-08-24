@@ -1,25 +1,38 @@
 package br.com.f2a.concessionaria;
 
-import java.util.Scanner;
+import javax.swing.SwingUtilities;
+import javax.swing.UIManager;
 
-import br.com.f2a.concessionaria.controller.SistemaController;
-import br.com.f2a.concessionaria.view.SistemaView;
+import br.com.f2a.concessionaria.controller.VeiculoController;
+import br.com.f2a.concessionaria.view.MenuPrincipalView;
 
 public class Main {
 
     public static void main(String[] args) {
-        Scanner scanner = new Scanner(System.in);
-        SistemaView sistemaView = new SistemaView(scanner);
-        SistemaController sistemaController = new SistemaController(sistemaView);
+        aplicarAparenciaDoSistema();
 
-        int opcao = -1;
+        // Criado UMA vez e repassado adiante: e ele que guarda a lista de
+        // veiculos. 
+        VeiculoController veiculoController = new VeiculoController();
 
-        while (opcao != 0) {
-            sistemaView.exibirMenuPrincipal();
-            opcao = sistemaView.lerOpcao();
-            sistemaController.executarOpcaoPrincipal(opcao);
+        // invokeLater joga a criacao da janela para a thread grafica do Swing.
+        // Essa e a forma recomendada em Java: todo componente visual deve ser
+        // criado e alterado nessa thread, nunca direto na main.
+        SwingUtilities.invokeLater(
+                () -> new MenuPrincipalView(veiculoController).setVisible(true));
+    }
+
+    /**
+     * Faz o Swing usar a aparencia nativa do sistema operacional.
+     * Sem isto, a janela fica com o tema antigo do proprio Java, que parece
+     * software dos anos 90. Com isto, no Windows os botoes e campos ficam com
+     * o visual do Windows.
+     */
+    private static void aplicarAparenciaDoSistema() {
+        try {
+            UIManager.setLookAndFeel(UIManager.getSystemLookAndFeelClassName());
+        } catch (Exception e) {
+            System.out.println("Nao foi possivel aplicar o tema do sistema: " + e.getMessage());
         }
-
-        scanner.close();
     }
 }
