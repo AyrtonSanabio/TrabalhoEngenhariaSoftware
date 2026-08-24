@@ -3,8 +3,8 @@ package br.com.f2a.concessionaria.controller;
 import java.util.ArrayList;
 import java.util.List;
 
-import br.com.f2a.concessionaria.model.Veiculo;
-import br.com.f2a.concessionaria.util.NormalizadorTexto;
+import br.com.f2a.concessionaria.model.Veiculo; // Importa a classe veículo
+import br.com.f2a.concessionaria.util.NormalizadorTexto; // Importa a classe para padronizar textos antes da comparação
 
 /**
  * Controller do veiculo. 
@@ -15,10 +15,11 @@ import br.com.f2a.concessionaria.util.NormalizadorTexto;
  */
 public class VeiculoController {
 
-    // lista para poder fazer testes ja que aina esta sem banco de dados
-    private final List<Veiculo> veiculos = new ArrayList<>();
+    // lista para poder fazer testes ja que ainda esta sem banco de dados
+    private final List<Veiculo> veiculos = new ArrayList<>(); //List<veiculo> significa que essa lista aceita objetos do tipo veículo
 
     // Cadastra o veiculo depois de conferir que chassi e placa nao se repetem.
+    // Verifica se realmente foi enviado um objeto veiculo
     public void cadastrar(Veiculo veiculo) {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veiculo nao informado.");
