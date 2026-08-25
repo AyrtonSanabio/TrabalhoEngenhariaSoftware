@@ -1,10 +1,14 @@
 package br.com.f2a.concessionaria.controller;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
-import br.com.f2a.concessionaria.model.Veiculo; // Importa a classe veículo
-import br.com.f2a.concessionaria.util.NormalizadorTexto; // Importa a classe para padronizar textos antes da comparação
+import br.com.f2a.concessionaria.model.CategoriaVeiculo;
+import br.com.f2a.concessionaria.model.Combustivel;
+import br.com.f2a.concessionaria.model.StatusVeiculo;
+import br.com.f2a.concessionaria.model.Veiculo;
+import br.com.f2a.concessionaria.util.NormalizadorTexto;
 
 /**
  * Controller do veiculo. 
@@ -44,6 +48,47 @@ public class VeiculoController {
      */
     public int total() {
         return veiculos.size();
+    }
+
+    /**
+     * Retorna os veiculos cadastrados sem expor a lista interna do estoque.
+     */
+    public List<Veiculo> listar() {
+        return Collections.unmodifiableList(new ArrayList<>(veiculos));
+    }
+
+    /**
+     * Filtra o estoque pelos criterios informados. Criterios nulos e texto
+     * vazio significam "todos"; os criterios preenchidos sao combinados.
+      */
+     public List<Veiculo> filtrar(String texto, CategoriaVeiculo categoria,
+            Combustivel combustivel, StatusVeiculo status) {
+        String busca = texto == null ? "" : texto.trim().toLowerCase();
+
+        List<Veiculo> resultado = new ArrayList<>();
+        for (Veiculo veiculo : veiculos) {
+            boolean correspondeTexto = busca.isEmpty()
+                    || contem(veiculo.getChassi(), busca)
+                    || contem(veiculo.getPlaca(), busca)
+                    || contem(veiculo.getMarca(), busca)
+                    || contem(veiculo.getModelo(), busca);
+            boolean correspondeCategoria = categoria == null || veiculo.getCategoria() == categoria;
+            boolean correspondeCombustivel = combustivel == null || veiculo.getCombustivel() == combustivel;
+            boolean correspondeStatus = status == null || veiculo.getStatus() == status;
+
+            if (correspondeTexto && correspondeCategoria && correspondeCombustivel && correspondeStatus) {
+                resultado.add(veiculo);
+            }
+        }
+        return Collections.unmodifiableList(resultado);
+    }
+
+    public List<Veiculo> filtrar(String texto) {
+        return filtrar(texto, null, null, null);
+    }
+
+    private boolean contem(String valor, String busca) {
+        return valor != null && valor.toLowerCase().contains(busca);
     }
 
     

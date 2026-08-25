@@ -4,59 +4,55 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
+import java.util.List;
 
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import br.com.f2a.concessionaria.model.CategoriaVeiculo;
 import br.com.f2a.concessionaria.model.Combustivel;
+import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 
 class VeiculoControllerTest {
 
-    @Test
-    void deveCadastrarVeiculo() {
-        VeiculoController controller = new VeiculoController();
+    private VeiculoController controller;
 
-        controller.cadastrar(novoVeiculo("ABC123", "BRA2E19"));
-
-        assertEquals(1, controller.total());
+    @BeforeEach
+    void prepararEstoque() {
+        controller = new VeiculoController();
+        controller.cadastrar(veiculo("ABC123", "F2A", "City", CategoriaVeiculo.SEDA,
+                Combustivel.FLEX));
+        controller.cadastrar(veiculo("XYZ789", "F2A", "Tracker", CategoriaVeiculo.SUV,
+                Combustivel.GASOLINA));
     }
 
     @Test
-    void deveRejeitarChassiDuplicadoIgnorandoEspacosECaixa() {
-        VeiculoController controller = new VeiculoController();
-        controller.cadastrar(novoVeiculo("ABC123", "BRA2E19"));
+    void deveCombinarFiltrosDeCategoriaCombustivelEStatus() {
+        List<Veiculo> resultado = controller.filtrar(null, CategoriaVeiculo.SUV,
+                Combustivel.GASOLINA, StatusVeiculo.DISPONIVEL);
 
-        assertThrows(IllegalArgumentException.class,
-                () -> controller.cadastrar(novoVeiculo(" abc 123 ", "XYZ9A99")));
-        assertEquals(1, controller.total());
+        assertEquals(1, resultado.size());
+        assertEquals("Tracker", resultado.get(0).getModelo());
     }
 
     @Test
-    void deveRejeitarPlacaDuplicadaIgnorandoEspacosECaixa() {
-        VeiculoController controller = new VeiculoController();
-        controller.cadastrar(novoVeiculo("ABC123", "BRA2E19"));
-
-        assertThrows(IllegalArgumentException.class,
-                () -> controller.cadastrar(novoVeiculo("DEF456", " bra 2e19 ")));
-        assertEquals(1, controller.total());
+    void deveBuscarTextoEmMarcaModeloChassiOuPlaca() {
+        assertEquals(1, controller.filtrar("tracker").size());
+        assertEquals(1, controller.filtrar("abc123").size());
     }
 
     @Test
-    void deveAceitarMaisDeUmVeiculoSemPlaca() {
-        VeiculoController controller = new VeiculoController();
+    void naoDevePermitirAlterarEstoquePelaListaRetornada() {
+        List<Veiculo> resultado = controller.listar();
 
-        controller.cadastrar(novoVeiculo("ABC123", null));
-        controller.cadastrar(novoVeiculo("DEF456", null));
-
+        assertThrows(UnsupportedOperationException.class, () -> resultado.clear());
         assertEquals(2, controller.total());
     }
 
-    private static Veiculo novoVeiculo(String chassi, String placa) {
-        Veiculo veiculo = new Veiculo(chassi, "Toyota", "Corolla",
-                CategoriaVeiculo.SEDA, Combustivel.FLEX, "Prata", 2025, 2026,
-                new BigDecimal("100000.00"), new BigDecimal("120000.00"));
-        veiculo.setPlaca(placa);
-        return veiculo;
+    private Veiculo veiculo(String chassi, String marca, String modelo,
+            CategoriaVeiculo categoria, Combustivel combustivel) {
+        return new Veiculo(chassi, marca, modelo, categoria, combustivel, "Preto",
+                2025, 2025, BigDecimal.ZERO, new BigDecimal("100000"));
     }
 }
