@@ -87,14 +87,48 @@ public class ListaVeiculosView extends JPanel {
         tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabela.setAutoCreateRowSorter(true);
         tabela.setFillsViewportHeight(true);
-        tabela.getTableHeader().setFont(TemaVisual.fonteNegrito(12f));
-        tabela.getTableHeader().setBackground(TemaVisual.AZUL_MARCA);
-        tabela.getTableHeader().setForeground(TemaVisual.BRANCO);
+        tabela.getTableHeader().setDefaultRenderer(criarRendererCabecalho());
+        tabela.getTableHeader().setReorderingAllowed(false);
         tabela.setDefaultRenderer(Object.class, new AlinhamentoTabelaRenderer());
 
         JScrollPane rolagem = new JScrollPane(tabela);
         rolagem.setBorder(BorderFactory.createLineBorder(TemaVisual.CINZA_BORDA));
         return rolagem;
+    }
+
+    /**
+     * Renderizador proprio para o cabecalho da tabela.
+     *
+     * Nao bastava chamar getTableHeader().setForeground(...): com o tema
+     * nativo do Windows, o Look and Feel usa o renderizador DELE para desenhar
+     * o cabecalho e ignora as cores definidas por fora. O resultado era o
+     * fundo claro do Windows com o texto branco que estava configurado, ou
+     * seja, "Chassi" e "Placa" invisiveis por serem branco no branco.
+     *
+     * Definindo o renderizador, a gente assume o desenho e as cores passam a
+     * valer de verdade.
+     */
+    private static DefaultTableCellRenderer criarRendererCabecalho() {
+        return new DefaultTableCellRenderer() {
+            @Override
+            public Component getTableCellRendererComponent(JTable tabela, Object valor,
+                    boolean selecionado, boolean focado, int linha, int coluna) {
+                JLabel rotulo = (JLabel) super.getTableCellRendererComponent(
+                        tabela, valor, selecionado, focado, linha, coluna);
+
+                rotulo.setFont(TemaVisual.fonteNegrito(12f));
+                rotulo.setForeground(java.awt.Color.BLACK);
+                rotulo.setBackground(new java.awt.Color(232, 234, 237));
+                // setOpaque(true) e obrigatorio: sem ele o Swing nao pinta o
+                // fundo do rotulo e a cor definida acima nao aparece.
+                rotulo.setOpaque(true);
+                rotulo.setHorizontalAlignment(LEFT);
+                rotulo.setBorder(BorderFactory.createCompoundBorder(
+                        BorderFactory.createMatteBorder(0, 0, 1, 1, TemaVisual.CINZA_BORDA),
+                        BorderFactory.createEmptyBorder(6, 8, 6, 8)));
+                return rotulo;
+            }
+        };
     }
 
     private JPanel montarFiltros() {
