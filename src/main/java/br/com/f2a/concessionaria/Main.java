@@ -3,7 +3,9 @@ package br.com.f2a.concessionaria;
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
+import br.com.f2a.concessionaria.controller.ClienteController;
 import br.com.f2a.concessionaria.controller.VeiculoController;
+import br.com.f2a.concessionaria.repository.ClienteRepository;
 import br.com.f2a.concessionaria.view.MenuPrincipalView;
 
 public class Main {
@@ -14,12 +16,14 @@ public class Main {
         // Criado UMA vez e repassado adiante: e ele que guarda a lista de
         // veiculos. 
         VeiculoController veiculoController = new VeiculoController();
+        ClienteRepository clienteRepository = new ClienteRepository();
+        ClienteController clienteController = new ClienteController(clienteRepository);
 
         // invokeLater joga a criacao da janela para a thread grafica do Swing.
         // Essa e a forma recomendada em Java: todo componente visual deve ser
         // criado e alterado nessa thread, nunca direto na main.
         SwingUtilities.invokeLater(
-                () -> new MenuPrincipalView(veiculoController).setVisible(true));
+                () -> new MenuPrincipalView(veiculoController, clienteController).setVisible(true));
     }
 
     /**

@@ -15,6 +15,7 @@ import javax.swing.JMenuBar;
 import javax.swing.JMenuItem;
 import javax.swing.JPanel;
 
+import br.com.f2a.concessionaria.controller.ClienteController;
 import br.com.f2a.concessionaria.controller.VeiculoController;
 
 /**
@@ -30,6 +31,7 @@ public class MenuPrincipalView extends JFrame {
     private static final String CARTAO_INICIO = "inicio";
     private static final String CARTAO_CADASTRO = "cadastro";
     private static final String CARTAO_LISTAGEM = "listagem";
+    private static final String CARTAO_CLIENTES = "clientes";
 
     // Sempre o mesmo objeto, entao a lista de veiculos sobrevive a trocar de
     // tela quantas vezes for.
@@ -40,11 +42,13 @@ public class MenuPrincipalView extends JFrame {
     private final JPanel areaCentral = new JPanel(new CardLayout());
     private final VeiculoView telaCadastro;
     private final ListaVeiculosView telaListagem;
+    private final ListaClientesView telaClientes;
 
-    public MenuPrincipalView(VeiculoController veiculoController) {
+    public MenuPrincipalView(VeiculoController veiculoController, ClienteController clienteController) {
         this.veiculoController = veiculoController;
         this.telaCadastro = new VeiculoView(veiculoController);
         this.telaListagem = new ListaVeiculosView(veiculoController);
+        this.telaClientes = new ListaClientesView(clienteController);
 
         setTitle("F2A Tecnologia - Sistema de Concessionaria");
         setSize(760, 460);
@@ -78,10 +82,20 @@ public class MenuPrincipalView extends JFrame {
         menuVeiculo.add(itemCadastro);
         menuVeiculo.add(itemListagem);
 
+        JMenuItem itemClientes = new JMenuItem("Consultar clientes");
+        itemClientes.setFont(TemaVisual.fonteNormal(13f));
+        itemClientes.addActionListener(e -> abrirListagemClientes());
+
+        JMenu menuCliente = new JMenu("Cliente");
+        menuCliente.setFont(TemaVisual.fonteNegrito(13f));
+        menuCliente.setForeground(TemaVisual.AZUL_MARCA);
+        menuCliente.add(itemClientes);
+
         JMenuBar barra = new JMenuBar();
         barra.setBackground(TemaVisual.BRANCO);
         barra.setBorder(BorderFactory.createMatteBorder(0, 0, 1, 0, TemaVisual.CINZA_BORDA));
         barra.add(menuVeiculo);
+        barra.add(menuCliente);
         return barra;
     }
 
@@ -120,6 +134,7 @@ public class MenuPrincipalView extends JFrame {
         areaCentral.add(montarConteudo(), CARTAO_INICIO);
         areaCentral.add(telaCadastro, CARTAO_CADASTRO);
         areaCentral.add(telaListagem, CARTAO_LISTAGEM);
+        areaCentral.add(telaClientes, CARTAO_CLIENTES);
         return areaCentral;
     }
 
@@ -184,5 +199,11 @@ public class MenuPrincipalView extends JFrame {
         CardLayout troca = (CardLayout) areaCentral.getLayout();
         troca.show(areaCentral, CARTAO_LISTAGEM);
         telaListagem.prepararParaUso();
+    }
+
+    private void abrirListagemClientes() {
+        CardLayout troca = (CardLayout) areaCentral.getLayout();
+        troca.show(areaCentral, CARTAO_CLIENTES);
+        telaClientes.prepararParaUso();
     }
 }
