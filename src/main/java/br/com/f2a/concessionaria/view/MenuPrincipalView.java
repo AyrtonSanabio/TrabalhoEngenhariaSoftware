@@ -32,6 +32,7 @@ public class MenuPrincipalView extends JFrame {
     private static final String CARTAO_CADASTRO = "cadastro";
     private static final String CARTAO_LISTAGEM = "listagem";
     private static final String CARTAO_CLIENTES = "clientes";
+    private static final String CARTAO_CADASTRO_CLIENTE = "cadastro-cliente";
 
     // Sempre o mesmo objeto, entao a lista de veiculos sobrevive a trocar de
     // tela quantas vezes for.
@@ -43,12 +44,14 @@ public class MenuPrincipalView extends JFrame {
     private final VeiculoView telaCadastro;
     private final ListaVeiculosView telaListagem;
     private final ListaClientesView telaClientes;
+    private final CadastroClienteView telaCadastroCliente;
 
     public MenuPrincipalView(VeiculoController veiculoController, ClienteController clienteController) {
         this.veiculoController = veiculoController;
         this.telaCadastro = new VeiculoView(veiculoController);
         this.telaListagem = new ListaVeiculosView(veiculoController);
         this.telaClientes = new ListaClientesView(clienteController);
+        this.telaCadastroCliente = new CadastroClienteView(clienteController);
 
         setTitle("F2A Tecnologia - Sistema de Concessionaria");
         setSize(760, 460);
@@ -89,6 +92,10 @@ public class MenuPrincipalView extends JFrame {
         JMenu menuCliente = new JMenu("Cliente");
         menuCliente.setFont(TemaVisual.fonteNegrito(13f));
         menuCliente.setForeground(TemaVisual.AZUL_MARCA);
+        JMenuItem itemCadastroCliente = new JMenuItem("Cadastrar cliente");
+        itemCadastroCliente.setFont(TemaVisual.fonteNormal(13f));
+        itemCadastroCliente.addActionListener(e -> abrirCadastroCliente());
+        menuCliente.add(itemCadastroCliente);
         menuCliente.add(itemClientes);
 
         JMenuBar barra = new JMenuBar();
@@ -135,6 +142,7 @@ public class MenuPrincipalView extends JFrame {
         areaCentral.add(telaCadastro, CARTAO_CADASTRO);
         areaCentral.add(telaListagem, CARTAO_LISTAGEM);
         areaCentral.add(telaClientes, CARTAO_CLIENTES);
+        areaCentral.add(telaCadastroCliente, CARTAO_CADASTRO_CLIENTE);
         return areaCentral;
     }
 
@@ -144,7 +152,7 @@ public class MenuPrincipalView extends JFrame {
         titulo.setForeground(TemaVisual.AZUL_MARCA);
         titulo.setAlignmentX(CENTER_ALIGNMENT);
 
-        JLabel instrucao = new JLabel("Abra o menu \"Veiculo\" para cadastrar ou consultar o estoque.");
+        JLabel instrucao = new JLabel("Use os menus Veiculo e Cliente para cadastrar e consultar.");
         instrucao.setFont(TemaVisual.fonteNormal(14f));
         instrucao.setForeground(TemaVisual.CINZA_TEXTO);
         instrucao.setAlignmentX(CENTER_ALIGNMENT);
@@ -205,5 +213,11 @@ public class MenuPrincipalView extends JFrame {
         CardLayout troca = (CardLayout) areaCentral.getLayout();
         troca.show(areaCentral, CARTAO_CLIENTES);
         telaClientes.prepararParaUso();
+    }
+
+    private void abrirCadastroCliente() {
+        CardLayout troca = (CardLayout) areaCentral.getLayout();
+        troca.show(areaCentral, CARTAO_CADASTRO_CLIENTE);
+        telaCadastroCliente.prepararParaUso();
     }
 }
