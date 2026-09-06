@@ -11,6 +11,14 @@ import java.math.RoundingMode;
 public class Vendedor {
 
     // Dados obrigatórios
+    /*
+     * codigo do vendedor: e a identidade dele dentro do sistema
+     * e por ele que o repositorio guarda e busca.
+     *
+     * nao tem setter de proposito trocar o codigo de um vendedor ja
+     * cadastrado deixaria o repositorio com a chave antiga apontando para ele.
+     */
+    private String codigo;
     private String nome;
     private String cpf;
 
@@ -36,7 +44,11 @@ public class Vendedor {
     /**
      * Cria um vendedor com os dados obrigatórios.
      */
-    public Vendedor(String nome, String cpf) {
+    public Vendedor(String codigo, String nome, String cpf) {
+        if (codigo == null || codigo.isBlank()) {
+            throw new IllegalArgumentException("Código é obrigatório.");
+        }
+
         if (nome == null || nome.isBlank()) {
             throw new IllegalArgumentException("Nome é obrigatório.");
         }
@@ -45,6 +57,7 @@ public class Vendedor {
             throw new IllegalArgumentException("CPF é obrigatório.");
         }
 
+        this.codigo = codigo.trim();
         this.nome = nome.trim();
         this.cpf = cpf.trim();
     }
@@ -91,6 +104,10 @@ public class Vendedor {
     }
 
     // Funções getters
+    public String getCodigo() {
+        return this.codigo;
+    }
+
     public String getNome() {
         return this.nome;
     }
