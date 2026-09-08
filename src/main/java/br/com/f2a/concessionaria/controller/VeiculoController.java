@@ -57,6 +57,19 @@ public class VeiculoController {
         return Collections.unmodifiableList(new ArrayList<>(veiculos));
     }
 
+    public Veiculo buscarPorChassi(String chassi) {
+        if (chassi == null || chassi.isBlank()) {
+            throw new IllegalArgumentException("Informe o chassi.");
+        }
+
+        for (Veiculo veiculo : veiculos) {
+            if (NormalizadorTexto.saoIguais(veiculo.getChassi(), chassi)) {
+                return veiculo;
+            }
+        }
+        return null;
+    }
+
     /**
      * Filtra o estoque pelos criterios informados. Criterios nulos e texto
      * vazio significam "todos"; os criterios preenchidos sao combinados.

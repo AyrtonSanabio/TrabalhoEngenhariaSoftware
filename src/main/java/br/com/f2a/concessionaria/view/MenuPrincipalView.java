@@ -18,6 +18,7 @@ import javax.swing.JPanel;
 import br.com.f2a.concessionaria.controller.ClienteController;
 import br.com.f2a.concessionaria.controller.VeiculoController;
 import br.com.f2a.concessionaria.controller.VendedorController;
+import br.com.f2a.concessionaria.controller.VendaController;
 
 /**
  * Janela principal do sistema.
@@ -36,6 +37,7 @@ public class MenuPrincipalView extends JFrame {
     private static final String CARTAO_CADASTRO_CLIENTE = "cadastro-cliente";
     private static final String CARTAO_VENDEDORES = "vendedores";
     private static final String CARTAO_CADASTRO_VENDEDOR = "cadastro-vendedor";
+    private static final String CARTAO_VENDA = "venda";
 
     // Sempre o mesmo objeto, entao a lista de veiculos sobrevive a trocar de
     // tela quantas vezes for.
@@ -50,9 +52,10 @@ public class MenuPrincipalView extends JFrame {
     private final CadastroClienteView telaCadastroCliente;
     private final ListaVendedoresView telaVendedores;
     private final CadastroVendedorView telaCadastroVendedor;
+    private final VendaView telaVenda;
 
     public MenuPrincipalView(VeiculoController veiculoController, ClienteController clienteController,
-                             VendedorController vendedorController) {
+                             VendedorController vendedorController, VendaController vendaController) {
         this.veiculoController = veiculoController;
         this.telaCadastro = new VeiculoView(veiculoController);
         this.telaListagem = new ListaVeiculosView(veiculoController);
@@ -60,6 +63,7 @@ public class MenuPrincipalView extends JFrame {
         this.telaCadastroCliente = new CadastroClienteView(clienteController);
         this.telaVendedores = new ListaVendedoresView(vendedorController);
         this.telaCadastroVendedor = new CadastroVendedorView(vendedorController);
+        this.telaVenda = new VendaView(vendaController);
 
         setTitle("F2A Tecnologia - Sistema de Concessionaria");
         setSize(760, 460);
@@ -127,6 +131,14 @@ public class MenuPrincipalView extends JFrame {
 
         barra.add(menuCliente);
         barra.add(menuVendedor);
+        JMenu menuVenda = new JMenu("Venda");
+        menuVenda.setFont(TemaVisual.fonteNegrito(13f));
+        menuVenda.setForeground(TemaVisual.AZUL_MARCA);
+        JMenuItem itemRegistrarVenda = new JMenuItem("Registrar venda");
+        itemRegistrarVenda.setFont(TemaVisual.fonteNormal(13f));
+        itemRegistrarVenda.addActionListener(e -> abrirVenda());
+        menuVenda.add(itemRegistrarVenda);
+        barra.add(menuVenda);
         return barra;
     }
 
@@ -169,6 +181,7 @@ public class MenuPrincipalView extends JFrame {
         areaCentral.add(telaCadastroCliente, CARTAO_CADASTRO_CLIENTE);
         areaCentral.add(telaVendedores, CARTAO_VENDEDORES);
         areaCentral.add(telaCadastroVendedor, CARTAO_CADASTRO_VENDEDOR);
+        areaCentral.add(telaVenda, CARTAO_VENDA);
         return areaCentral;
     }
 
@@ -257,5 +270,11 @@ public class MenuPrincipalView extends JFrame {
         CardLayout troca = (CardLayout) areaCentral.getLayout();
         troca.show(areaCentral, CARTAO_VENDEDORES);
         telaVendedores.prepararParaUso();
+    }
+
+    private void abrirVenda() {
+        CardLayout troca = (CardLayout) areaCentral.getLayout();
+        troca.show(areaCentral, CARTAO_VENDA);
+        telaVenda.prepararParaUso();
     }
 }
