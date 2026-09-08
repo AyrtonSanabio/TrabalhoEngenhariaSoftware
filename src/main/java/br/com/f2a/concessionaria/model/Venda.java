@@ -20,17 +20,35 @@ public class Venda {
      */
     public Venda(Cliente cliente, Veiculo veiculo, Vendedor vendedor,
                  BigDecimal valor, LocalDate data) {
-        this.cliente = Objects.requireNonNull(cliente, "Cliente é obrigatório.");
-        this.veiculo = Objects.requireNonNull(veiculo, "Veículo é obrigatório.");
-        this.vendedor = Objects.requireNonNull(vendedor, "Vendedor é obrigatório.");
+        validarDados(cliente, veiculo, vendedor, valor, data);
+
+        this.cliente = cliente;
+        this.veiculo = veiculo;
+        this.vendedor = vendedor;
+        this.valor = valor;
+        this.data = data;
+        veiculo.marcarComoVendido();
+    }
+
+    private static void validarDados(Cliente cliente, Veiculo veiculo,
+                                     Vendedor vendedor, BigDecimal valor,
+                                     LocalDate data) {
+        Objects.requireNonNull(cliente, "Cliente é obrigatório.");
+        Objects.requireNonNull(veiculo, "Veículo é obrigatório.");
+        Objects.requireNonNull(vendedor, "Vendedor é obrigatório.");
 
         if (valor == null || valor.signum() <= 0) {
             throw new IllegalArgumentException("Valor da venda deve ser maior que zero.");
         }
-        this.valor = valor;
 
-        this.data = Objects.requireNonNull(data, "Data da venda é obrigatória.");
-        veiculo.marcarComoVendido();
+        Objects.requireNonNull(data, "Data da venda é obrigatória.");
+        if (data.isAfter(LocalDate.now())) {
+            throw new IllegalArgumentException("Data da venda não pode ser futura.");
+        }
+
+        if (!veiculo.estaDisponivel()) {
+            throw new IllegalStateException("Veículo não está disponível para venda.");
+        }
     }
 
     public Cliente getCliente() {

@@ -15,7 +15,7 @@ class VendaTest {
         Cliente cliente = new Cliente("Ana Silva", "12345678900");
         Vendedor vendedor = new Vendedor("V001", "Carlos Souza", "98765432100");
         Veiculo veiculo = novoVeiculo();
-        LocalDate data = LocalDate.of(2026, 9, 7);
+        LocalDate data = LocalDate.now();
 
         Venda venda = new Venda(cliente, veiculo, vendedor,
                 new BigDecimal("120000.00"), data);
@@ -45,10 +45,23 @@ class VendaTest {
                         BigDecimal.ZERO, LocalDate.now()));
     }
 
+    @Test
+    void deveRejeitarDataFuturaSemAlterarEstoque() {
+        Veiculo veiculo = novoVeiculo();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> novaVenda(veiculo, LocalDate.now().plusDays(1)));
+        assertEquals(StatusVeiculo.DISPONIVEL, veiculo.getStatus());
+    }
+
     private static Venda novaVenda(Veiculo veiculo) {
+        return novaVenda(veiculo, LocalDate.now());
+    }
+
+    private static Venda novaVenda(Veiculo veiculo, LocalDate data) {
         return new Venda(new Cliente("Ana", "12345678900"), veiculo,
                 new Vendedor("V001", "Carlos", "98765432100"),
-                new BigDecimal("120000.00"), LocalDate.now());
+                new BigDecimal("120000.00"), data);
     }
 
     private static Veiculo novoVeiculo() {
