@@ -1,16 +1,19 @@
 package br.com.f2a.concessionaria.view;
 
 import java.awt.BorderLayout;
+import java.awt.FlowLayout;
 import java.text.NumberFormat;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.AbstractTableModel;
 
@@ -22,6 +25,8 @@ import br.com.f2a.concessionaria.model.Venda;
 public class HistoricoVendasView extends JPanel {
 
     private final VendaController controller;
+    private final JTextField campoDataInicial = criarCampoData("dataInicialHistorico");
+    private final JTextField campoDataFinal = criarCampoData("dataFinalHistorico");
     private final ModeloTabela modeloTabela = new ModeloTabela();
     private final JLabel rotuloResultado = new JLabel();
 
@@ -32,7 +37,7 @@ public class HistoricoVendasView extends JPanel {
         setBackground(TemaVisual.FUNDO);
         setBorder(BorderFactory.createEmptyBorder(16, 20, 18, 20));
 
-        add(montarTitulo(), BorderLayout.NORTH);
+        add(montarCabecalho(), BorderLayout.NORTH);
         add(montarTabela(), BorderLayout.CENTER);
         atualizarHistorico();
     }
@@ -56,6 +61,41 @@ public class HistoricoVendasView extends JPanel {
         painel.add(titulo, BorderLayout.WEST);
         painel.add(rotuloResultado, BorderLayout.EAST);
         return painel;
+    }
+
+    private JPanel montarCabecalho() {
+        JPanel cabecalho = new JPanel(new BorderLayout(0, 12));
+        cabecalho.setOpaque(false);
+        cabecalho.add(montarTitulo(), BorderLayout.NORTH);
+        cabecalho.add(montarFiltroPeriodo(), BorderLayout.CENTER);
+        return cabecalho;
+    }
+
+    private JPanel montarFiltroPeriodo() {
+        JPanel painel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        painel.setBackground(TemaVisual.BRANCO);
+        painel.setBorder(BorderFactory.createCompoundBorder(
+                BorderFactory.createLineBorder(TemaVisual.CINZA_BORDA),
+                BorderFactory.createEmptyBorder(10, 12, 10, 12)));
+
+        painel.add(TemaVisual.rotuloCampo("Data inicial:"));
+        painel.add(campoDataInicial);
+        painel.add(TemaVisual.rotuloCampo("Data final:"));
+        painel.add(campoDataFinal);
+
+        JButton filtrar = TemaVisual.botaoPrimario("Filtrar");
+        filtrar.setName("aplicarFiltroHistorico");
+        filtrar.setPreferredSize(new java.awt.Dimension(90, 30));
+        painel.add(filtrar);
+        return painel;
+    }
+
+    private static JTextField criarCampoData(String nome) {
+        JTextField campo = TemaVisual.comFontePadrao(new JTextField(10));
+        campo.setName(nome);
+        campo.setToolTipText("Formato: dd/mm/aaaa");
+        campo.setPreferredSize(new java.awt.Dimension(110, 30));
+        return campo;
     }
 
     private JScrollPane montarTabela() {

@@ -10,8 +10,10 @@ import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JTable;
+import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
 
 import org.junit.jupiter.api.Test;
@@ -80,6 +82,21 @@ class HistoricoVendasViewTest {
         });
     }
 
+    @Test
+    void deveExibirFiltroVisualComPeriodoInicialEFinal() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            HistoricoVendasView view = new HistoricoVendasView(novoControllerVazio());
+
+            JTextField dataInicial = campo(view, "dataInicialHistorico");
+            JTextField dataFinal = campo(view, "dataFinalHistorico");
+            JButton filtrar = botao(view, "aplicarFiltroHistorico");
+
+            assertEquals("Formato: dd/mm/aaaa", dataInicial.getToolTipText());
+            assertEquals("Formato: dd/mm/aaaa", dataFinal.getToolTipText());
+            assertEquals("Filtrar", filtrar.getText());
+        });
+    }
+
     private static VendaController novoControllerVazio() {
         return new VendaController(
                 new VeiculoController(),
@@ -107,6 +124,22 @@ class HistoricoVendasViewTest {
         return componentes(raiz).stream()
                 .filter(c -> "resultadoHistoricoVendas".equals(c.getName()))
                 .map(JLabel.class::cast)
+                .findFirst()
+                .orElseThrow();
+    }
+
+    private static JTextField campo(Container raiz, String nome) {
+        return componentes(raiz).stream()
+                .filter(c -> nome.equals(c.getName()))
+                .map(JTextField.class::cast)
+                .findFirst()
+                .orElseThrow();
+    }
+
+    private static JButton botao(Container raiz, String nome) {
+        return componentes(raiz).stream()
+                .filter(c -> nome.equals(c.getName()))
+                .map(JButton.class::cast)
                 .findFirst()
                 .orElseThrow();
     }
