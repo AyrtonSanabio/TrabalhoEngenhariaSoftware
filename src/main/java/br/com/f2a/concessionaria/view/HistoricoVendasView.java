@@ -3,6 +3,7 @@ package br.com.f2a.concessionaria.view;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.text.NumberFormat;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
@@ -18,6 +19,7 @@ import javax.swing.ListSelectionModel;
 import javax.swing.table.AbstractTableModel;
 
 import br.com.f2a.concessionaria.controller.VendaController;
+import br.com.f2a.concessionaria.util.ConversorData;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Venda;
 
@@ -86,8 +88,61 @@ public class HistoricoVendasView extends JPanel {
         JButton filtrar = TemaVisual.botaoPrimario("Filtrar");
         filtrar.setName("aplicarFiltroHistorico");
         filtrar.setPreferredSize(new java.awt.Dimension(90, 30));
+        filtrar.addActionListener(e -> filtrarPorPeriodo());
         painel.add(filtrar);
+
+        JButton limpar = TemaVisual.botaoSecundario("Limpar");
+        limpar.setName("limparFiltroHistorico");
+        limpar.setPreferredSize(new java.awt.Dimension(90, 30));
+        limpar.addActionListener(e -> {
+            campoDataInicial.setText("");
+            campoDataFinal.setText("");
+            atualizarHistorico();
+        });
+        painel.add(limpar);
+
+        // Enter em qualquer um dos campos tambem aplica o filtro.
+        campoDataInicial.addActionListener(e -> filtrarPorPeriodo());
+        campoDataFinal.addActionListener(e -> filtrarPorPeriodo());
         return painel;
+    }
+
+    /**
+     * Aplica o filtro de periodo sobre o historico.
+     *
+     * A tela so converte o texto em data e mostra o resultado. Quem confere se
+     * o intervalo faz sentido e o VendaController, que por sua vez usa o
+     * ValidadorPeriodo do pacote util. Assim a mesma regra vale para o resumo
+     * de vendas e para os relatorios, sem codigo repetido.
+     */
+    private void filtrarPorPeriodo() {
+        try {
+            LocalDate inicio = ConversorData.converter(campoDataInicial.getText(), "Data inicial");
+            LocalDate fim = ConversorData.converter(campoDataFinal.getText(), "Data final");
+
+            // Os dois campos em branco significam "quero ver tudo".
+            if (inicio == null && fim == null) {
+                atualizarHistorico();
+                return;
+            }
+
+            List<Venda> vendas = controller.listarVendasPorPeriodo(inicio, fim);
+            modeloTabela.setVendas(vendas);
+            rotuloResultado.setForeground(TemaVisual.CINZA_TEXTO);
+
+            if (vendas.isEmpty()) {
+                rotuloResultado.setText("Nenhuma venda no período.");
+            } else {
+                rotuloResultado.setText(vendas.size()
+                        + (vendas.size() == 1 ? " venda no período" : " vendas no período"));
+            }
+
+        } catch (IllegalArgumentException erro) {
+            // Mensagens vindas do ConversorData e do ValidadorPeriodo.
+            modeloTabela.setVendas(List.of());
+            rotuloResultado.setForeground(TemaVisual.VERMELHO_ERRO);
+            rotuloResultado.setText(erro.getMessage());
+        }
     }
 
     private static JTextField criarCampoData(String nome) {
@@ -113,6 +168,7 @@ public class HistoricoVendasView extends JPanel {
     }
 
     private void atualizarHistorico() {
+        rotuloResultado.setForeground(TemaVisual.CINZA_TEXTO);
         List<Venda> vendas = controller.listarVendas();
         modeloTabela.setVendas(vendas);
 
