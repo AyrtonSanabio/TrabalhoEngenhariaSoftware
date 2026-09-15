@@ -38,6 +38,7 @@ public class MenuPrincipalView extends JFrame {
     private static final String CARTAO_VENDEDORES = "vendedores";
     private static final String CARTAO_CADASTRO_VENDEDOR = "cadastro-vendedor";
     private static final String CARTAO_VENDA = "venda";
+    private static final String CARTAO_HISTORICO_VENDAS = "historico-vendas";
 
     // Sempre o mesmo objeto, entao a lista de veiculos sobrevive a trocar de
     // tela quantas vezes for.
@@ -53,6 +54,7 @@ public class MenuPrincipalView extends JFrame {
     private final ListaVendedoresView telaVendedores;
     private final CadastroVendedorView telaCadastroVendedor;
     private final VendaView telaVenda;
+    private final HistoricoVendasView telaHistoricoVendas;
 
     public MenuPrincipalView(VeiculoController veiculoController, ClienteController clienteController,
                              VendedorController vendedorController, VendaController vendaController) {
@@ -64,6 +66,7 @@ public class MenuPrincipalView extends JFrame {
         this.telaVendedores = new ListaVendedoresView(vendedorController);
         this.telaCadastroVendedor = new CadastroVendedorView(vendedorController);
         this.telaVenda = new VendaView(vendaController);
+        this.telaHistoricoVendas = new HistoricoVendasView(vendaController);
 
         setTitle("F2A Tecnologia - Sistema de Concessionaria");
         setSize(760, 460);
@@ -137,7 +140,11 @@ public class MenuPrincipalView extends JFrame {
         JMenuItem itemRegistrarVenda = new JMenuItem("Registrar venda");
         itemRegistrarVenda.setFont(TemaVisual.fonteNormal(13f));
         itemRegistrarVenda.addActionListener(e -> abrirVenda());
+        JMenuItem itemHistoricoVendas = new JMenuItem("Histórico de vendas");
+        itemHistoricoVendas.setFont(TemaVisual.fonteNormal(13f));
+        itemHistoricoVendas.addActionListener(e -> abrirHistoricoVendas());
         menuVenda.add(itemRegistrarVenda);
+        menuVenda.add(itemHistoricoVendas);
         barra.add(menuVenda);
         return barra;
     }
@@ -182,6 +189,7 @@ public class MenuPrincipalView extends JFrame {
         areaCentral.add(telaVendedores, CARTAO_VENDEDORES);
         areaCentral.add(telaCadastroVendedor, CARTAO_CADASTRO_VENDEDOR);
         areaCentral.add(telaVenda, CARTAO_VENDA);
+        areaCentral.add(telaHistoricoVendas, CARTAO_HISTORICO_VENDAS);
         return areaCentral;
     }
 
@@ -276,5 +284,11 @@ public class MenuPrincipalView extends JFrame {
         CardLayout troca = (CardLayout) areaCentral.getLayout();
         troca.show(areaCentral, CARTAO_VENDA);
         telaVenda.prepararParaUso();
+    }
+
+    private void abrirHistoricoVendas() {
+        CardLayout troca = (CardLayout) areaCentral.getLayout();
+        troca.show(areaCentral, CARTAO_HISTORICO_VENDAS);
+        telaHistoricoVendas.prepararParaUso();
     }
 }
