@@ -1,7 +1,6 @@
 package br.com.f2a.concessionaria.view;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.awt.Component;
 import java.awt.Container;
@@ -23,8 +22,11 @@ import br.com.f2a.concessionaria.controller.VeiculoController;
 import br.com.f2a.concessionaria.controller.VendaController;
 import br.com.f2a.concessionaria.controller.VendedorController;
 import br.com.f2a.concessionaria.model.CategoriaVeiculo;
+import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.model.Combustivel;
 import br.com.f2a.concessionaria.model.Veiculo;
+import br.com.f2a.concessionaria.model.Venda;
+import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.repository.ClienteRepository;
 import br.com.f2a.concessionaria.repository.VendaRepositorio;
 import br.com.f2a.concessionaria.repository.VendedorRepository;
@@ -32,7 +34,7 @@ import br.com.f2a.concessionaria.repository.VendedorRepository;
 class HistoricoVendasViewTest {
 
     @Test
-    void deveExibirAsCincoColunasEAtualizarAsVendas() throws Exception {
+    void deveExibirOsDadosFormatadosDeUmaVenda() throws Exception {
         SwingUtilities.invokeAndWait(() -> {
             VeiculoController veiculoController = new VeiculoController();
             ClienteController clienteController =
@@ -68,8 +70,30 @@ class HistoricoVendasViewTest {
             assertEquals("Ana Silva", tabela.getValueAt(0, 1));
             assertEquals("Toyota Corolla (ABC123)", tabela.getValueAt(0, 2));
             assertEquals("Carlos Souza", tabela.getValueAt(0, 3));
-            assertTrue(tabela.getValueAt(0, 4).toString().contains("120.000,00"));
+            assertEquals("R$ 120.000,00", normalizarEspacos(tabela.getValueAt(0, 4)));
             assertEquals("1 venda registrada", resultado(view).getText());
+        });
+    }
+
+    @Test
+    void deveExibirVendasDaMaisRecenteParaAMaisAntiga() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            VendaRepositorio repositorio = new VendaRepositorio();
+            repositorio.salvar(novaVenda(
+                    "ANTIGA1", "Ford", "Ka", LocalDate.of(2020, 1, 10)));
+            repositorio.salvar(novaVenda(
+                    "RECENTE", "Honda", "Civic", LocalDate.of(2024, 6, 20)));
+
+            HistoricoVendasView view = new HistoricoVendasView(
+                    novoController(repositorio));
+            JTable tabela = tabela(view);
+
+            assertEquals(2, tabela.getRowCount());
+            assertEquals("20/06/2024", tabela.getValueAt(0, 0));
+            assertEquals("Honda Civic (RECENTE)", tabela.getValueAt(0, 2));
+            assertEquals("10/01/2020", tabela.getValueAt(1, 0));
+            assertEquals("Ford Ka (ANTIGA1)", tabela.getValueAt(1, 2));
+            assertEquals("2 vendas registradas", resultado(view).getText());
         });
     }
 
@@ -78,6 +102,9 @@ class HistoricoVendasViewTest {
         SwingUtilities.invokeAndWait(() -> {
             HistoricoVendasView view = new HistoricoVendasView(novoControllerVazio());
 
+            assertEquals(0, tabela(view).getRowCount());
+            assertEquals(List.of("Data", "Cliente", "Veículo", "Vendedor", "Valor"),
+                    nomesDasColunas(tabela(view)));
             assertEquals("Nenhuma venda registrada.", resultado(view).getText());
         });
     }
@@ -98,11 +125,15 @@ class HistoricoVendasViewTest {
     }
 
     private static VendaController novoControllerVazio() {
+        return novoController(new VendaRepositorio());
+    }
+
+    private static VendaController novoController(VendaRepositorio repositorio) {
         return new VendaController(
                 new VeiculoController(),
                 new ClienteController(new ClienteRepository()),
                 new VendedorController(new VendedorRepository()),
-                new VendaRepositorio());
+                repositorio);
     }
 
     private static Veiculo novoVeiculo() {
@@ -110,6 +141,22 @@ class HistoricoVendasViewTest {
                 "ABC123", "Toyota", "Corolla", CategoriaVeiculo.SEDA,
                 Combustivel.FLEX, "Prata", 2020, 2021,
                 new BigDecimal("100000.00"), new BigDecimal("120000.00"));
+    }
+
+    private static Venda novaVenda(
+            String chassi, String marca, String modelo, LocalDate data) {
+        Cliente cliente = new Cliente("Ana Silva", "12345678900");
+        Vendedor vendedor = new Vendedor("V001", "Carlos Souza", "98765432100");
+        Veiculo veiculo = new Veiculo(
+                chassi, marca, modelo, CategoriaVeiculo.SEDA,
+                Combustivel.FLEX, "Prata", 2020, 2021,
+                new BigDecimal("100000.00"), new BigDecimal("120000.00"));
+        return new Venda(
+                cliente, veiculo, vendedor, new BigDecimal("120000.00"), data);
+    }
+
+    private static String normalizarEspacos(Object valor) {
+        return valor.toString().replace('\u00a0', ' ');
     }
 
     private static JTable tabela(Container raiz) {
