@@ -17,6 +17,8 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.table.AbstractTableModel;
+import javax.swing.table.DefaultTableCellRenderer;
+import javax.swing.table.TableColumnModel;
 
 import br.com.f2a.concessionaria.controller.VendaController;
 import br.com.f2a.concessionaria.util.ConversorData;
@@ -161,10 +163,24 @@ public class HistoricoVendasView extends JPanel {
         tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
         tabela.setFillsViewportHeight(true);
         tabela.getTableHeader().setReorderingAllowed(false);
+        configurarColunas(tabela);
 
         JScrollPane rolagem = new JScrollPane(tabela);
         rolagem.setBorder(BorderFactory.createLineBorder(TemaVisual.CINZA_BORDA));
         return rolagem;
+    }
+
+    private static void configurarColunas(JTable tabela) {
+        TableColumnModel colunas = tabela.getColumnModel();
+        colunas.getColumn(0).setPreferredWidth(90);
+        colunas.getColumn(1).setPreferredWidth(170);
+        colunas.getColumn(2).setPreferredWidth(230);
+        colunas.getColumn(3).setPreferredWidth(170);
+        colunas.getColumn(4).setPreferredWidth(110);
+
+        DefaultTableCellRenderer moedaRenderer = new DefaultTableCellRenderer();
+        moedaRenderer.setHorizontalAlignment(JLabel.RIGHT);
+        colunas.getColumn(4).setCellRenderer(moedaRenderer);
     }
 
     private void atualizarHistorico() {
@@ -184,11 +200,12 @@ public class HistoricoVendasView extends JPanel {
         private static final String[] COLUNAS = {
                 "Data", "Cliente", "Veículo", "Vendedor", "Valor"
         };
+        private static final Locale LOCALIDADE_BRASILEIRA = Locale.of("pt", "BR");
         private static final DateTimeFormatter FORMATO_DATA =
-                DateTimeFormatter.ofPattern("dd/MM/uuuu");
+                DateTimeFormatter.ofPattern("dd/MM/uuuu", LOCALIDADE_BRASILEIRA);
 
         private final NumberFormat formatoMoeda =
-                NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
+                NumberFormat.getCurrencyInstance(LOCALIDADE_BRASILEIRA);
         private List<Venda> vendas = List.of();
 
         void setVendas(List<Venda> vendas) {
