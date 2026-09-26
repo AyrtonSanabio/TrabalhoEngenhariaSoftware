@@ -18,7 +18,7 @@ import br.com.f2a.concessionaria.model.Vendedor;
 class VendaRepositorioTest {
 
     @Test
-    void deveSalvarEVlistarVendasNaOrdemDeRegistro() {
+    void deveListarVendasDaMaisRecenteParaAMaisAntiga() {
         VendaRepositorio repository = new VendaRepositorio();
         Venda primeira = novaVenda("ABC123", LocalDate.of(2026, 9, 1));
         Venda segunda = novaVenda("DEF456", LocalDate.of(2026, 9, 2));
@@ -27,8 +27,8 @@ class VendaRepositorioTest {
         repository.salvar(segunda);
 
         assertEquals(2, repository.listarTodos().size());
-        assertEquals(primeira, repository.listarTodos().get(0));
-        assertEquals(segunda, repository.listarTodos().get(1));
+        assertEquals(segunda, repository.listarTodos().get(0));
+        assertEquals(primeira, repository.listarTodos().get(1));
     }
 
     @Test
