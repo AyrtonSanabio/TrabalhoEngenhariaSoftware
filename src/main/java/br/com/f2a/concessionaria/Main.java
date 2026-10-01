@@ -8,6 +8,7 @@ import br.com.f2a.concessionaria.controller.VeiculoController;
 import br.com.f2a.concessionaria.controller.VendedorController;
 import br.com.f2a.concessionaria.controller.VendaController;
 import br.com.f2a.concessionaria.repository.ClienteRepository;
+import br.com.f2a.concessionaria.repository.VeiculoRepository;
 import br.com.f2a.concessionaria.repository.VendaRepositorio;
 import br.com.f2a.concessionaria.repository.VendedorRepository;
 import br.com.f2a.concessionaria.view.MenuPrincipalView;
@@ -19,7 +20,8 @@ public class Main {
 
         // Criado UMA vez e repassado adiante: e ele que guarda a lista de
         // veiculos. 
-        VeiculoController veiculoController = new VeiculoController();
+        VeiculoRepository veiculoRepository = new VeiculoRepository();
+        VeiculoController veiculoController = new VeiculoController(veiculoRepository);
         ClienteRepository clienteRepository = new ClienteRepository();
         ClienteController clienteController = new ClienteController(clienteRepository);
         VendedorRepository vendedorRepository = new VendedorRepository();
