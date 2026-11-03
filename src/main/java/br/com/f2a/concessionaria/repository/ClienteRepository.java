@@ -16,6 +16,14 @@ public class ClienteRepository {
      */
     private final Map<String, Cliente> clientesPorCpf = new LinkedHashMap<>();
 
+    // O que fazer depois de cada salvar(). Por padrao nada; o Main liga a
+    // gravacao em .txt aqui.
+    private Runnable aoSalvar = () -> { };
+
+    public void aoSalvar(Runnable acao) {
+        this.aoSalvar = acao;
+    }
+
     public boolean existePorCpf(String cpf) {
         if (cpf == null) {
             return false;
@@ -38,6 +46,7 @@ public class ClienteRepository {
 
         // Inserção do objeto na hash
         clientesPorCpf.put(cpf, cliente);
+        aoSalvar.run();
     }
 
     public Cliente buscarPorCpf(String cpf) {

@@ -1,5 +1,7 @@
 package br.com.f2a.concessionaria;
 
+import java.nio.file.Path;
+
 import javax.swing.SwingUtilities;
 import javax.swing.UIManager;
 
@@ -8,6 +10,8 @@ import br.com.f2a.concessionaria.controller.VeiculoController;
 import br.com.f2a.concessionaria.controller.VendedorController;
 import br.com.f2a.concessionaria.controller.VendaController;
 import br.com.f2a.concessionaria.repository.ClienteRepository;
+import br.com.f2a.concessionaria.repository.ExportadorTxt;
+import br.com.f2a.concessionaria.repository.ImportadorTxt;
 import br.com.f2a.concessionaria.repository.VeiculoRepository;
 import br.com.f2a.concessionaria.repository.VendaRepositorio;
 import br.com.f2a.concessionaria.repository.VendedorRepository;
@@ -26,8 +30,18 @@ public class Main {
         ClienteController clienteController = new ClienteController(clienteRepository);
         VendedorRepository vendedorRepository = new VendedorRepository();
         VendedorController vendedorController = new VendedorController(vendedorRepository);
+        VendaRepositorio vendaRepositorio = new VendaRepositorio();
         VendaController vendaController = new VendaController(veiculoController, clienteController,
-            vendedorController, new VendaRepositorio());
+            vendedorController, vendaRepositorio);
+
+        // Salvamento basico em .txt na pasta "dados", dentro da pasta onde o
+        // programa roda. Primeiro carrega o que ja foi gravado; so depois liga
+        // a gravacao, para o carregamento nao reescrever os arquivos.
+        Path pastaDados = Path.of("dados");
+        new ImportadorTxt(pastaDados, veiculoRepository, clienteRepository,
+            vendedorRepository, vendaRepositorio).carregarTudo();
+        new ExportadorTxt(pastaDados, veiculoRepository, clienteRepository,
+            vendedorRepository, vendaRepositorio).ativar();
 
         // invokeLater joga a criacao da janela para a thread grafica do Swing.
         // Essa e a forma recomendada em Java: todo componente visual deve ser

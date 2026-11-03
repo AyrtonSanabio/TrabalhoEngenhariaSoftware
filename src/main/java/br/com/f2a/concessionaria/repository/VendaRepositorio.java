@@ -13,6 +13,14 @@ public class VendaRepositorio {
 
     private final List<Venda> vendas = new ArrayList<>();
 
+    // O que fazer depois de cada salvar(). Por padrao nada; o Main liga a
+    // gravacao em .txt aqui.
+    private Runnable aoSalvar = () -> { };
+
+    public void aoSalvar(Runnable acao) {
+        this.aoSalvar = acao;
+    }
+
     /**
      * Salva uma venda no final do historico.
      */
@@ -22,6 +30,7 @@ public class VendaRepositorio {
         }
 
         vendas.add(venda);
+        aoSalvar.run();
     }
 
     /** Retorna uma cópia imutável ordenada da venda mais recente para a mais antiga. */

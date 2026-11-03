@@ -1,0 +1,5 @@
+Codigo;Nome;CPF;Telefone;E-mail;Salario fixo;Comissao %;Situacao
+V001;Carlos Souza;39845612708;(11) 98456-1230;carlos.souza@f2a.com.br;1500,00;2,5;Ativo
+V002;Beatriz Lima;52714896330;(11) 97321-4587;beatriz.lima@f2a.com.br;1800,00;2;Ativo
+V003;Rafael Costa;61238947502;(11) 99654-7812;rafael.costa@f2a.com.br;1200,00;3;Ativo
+V004;Juliana Martins;27459318604;(11) 98123-6654;;2000,00;1,5;Inativo

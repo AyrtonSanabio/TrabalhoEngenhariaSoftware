@@ -1,0 +1,8 @@
+Nome;CPF;Telefone;E-mail
+Ana Paula Ferreira;12345678909;(11) 99812-3344;ana.ferreira@email.com
+Bruno Henrique Alves;98765432100;(11) 98765-1122;
+Camila Rodrigues;45678912366;;camila.r@email.com
+Diego Santos Oliveira;32165498701;(11) 97456-8899;diego.oliveira@email.com
+Eduarda Nascimento;74185296322;(11) 99321-4455;
+Fernando Pereira Lima;85296374155;(11) 98654-2211;fernando.lima@email.com
+Gabriela Moura;96385274144;;

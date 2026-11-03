@@ -1,0 +1,15 @@
+Chassi;Placa;Marca;Modelo;Categoria;Combustivel;Cor;Ano fabricacao;Ano modelo;Quilometragem;Valor compra;Valor venda;Status;Data entrada;Observacao
+9BRBL3HE5N0123401;FGH1A23;Toyota;Corolla XEi;Sedã;Flex;Prata;2024;2025;18500;118000,00;134900,00;Vendido;10/02/2026;
+9BGKS48U0P0234502;QWE2B34;Chevrolet;Onix LT;Hatch;Flex;Branco;2023;2024;32000;62000,00;74900,00;Vendido;02/03/2026;
+98861115XR0345603;;Jeep;Compass Longitude;SUV;Flex;Preto;2026;2026;0;168000,00;189900,00;Vendido;15/04/2026;Zero km
+8AJBA3CD0R0456704;RTY3C45;Toyota;Hilux SRV;Picape;Diesel;Cinza;2023;2023;54000;205000,00;229900,00;Vendido;20/01/2026;Revisada na concessionária
+9BHBG51CAP0567805;UIO4D56;Hyundai;HB20 Comfort;Hatch;Flex;Vermelho;2022;2023;41000;58000,00;69900,00;Vendido;18/03/2026;
+93HFC2650N0678906;ASD5E67;Honda;Civic EXL;Sedã;Flex;Azul;2022;2022;47000;112000,00;128500,00;Vendido;25/02/2026;
+94DFCAP15P0789007;JKL6F78;Nissan;Kicks Advance;SUV;Flex;Branco;2024;2024;22000;98000,00;112900,00;Vendido;08/04/2026;
+9BWBH6BF0R0890108;;Volkswagen;T-Cross Highline;SUV;Flex;Cinza;2026;2026;0;142000,00;159900,00;Vendido;22/04/2026;Zero km
+9BD281A35R0901209;ZXC7G89;Fiat;Strada Volcano;Picape;Flex;Prata;2024;2025;15000;96000,00;108900,00;Vendido;30/03/2026;
+9C2JC4110R0012310;VBN8H90;Honda;CG 160 Titan;Motocicleta;Flex;Preto;2024;2024;6500;14500,00;17900,00;Vendido;02/04/2026;
+9BWAL5BZ0R0123411;MNB9J01;Volkswagen;Polo Track;Hatch;Flex;Branco;2025;2025;9000;72000,00;82900,00;Disponível;12/06/2026;
+LGXCE6CB0S0234512;;BYD;Dolphin;Hatch;Elétrico;Azul;2026;2026;0;128000,00;149800,00;Disponível;05/07/2026;Zero km, carregador incluso
+988611250P0345613;POI0K12;Jeep;Renegade Sport;SUV;Flex;Verde;2022;2023;38000;88000,00;99900,00;Em manutenção;20/05/2026;Troca de embreagem
+9BWKB45U0P0456714;LKJ1L23;Volkswagen;Saveiro Robust;Utilitário;Flex;Branco;2023;2023;29000;68000,00;78500,00;Reservado;01/08/2026;

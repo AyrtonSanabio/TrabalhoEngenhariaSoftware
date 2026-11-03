@@ -25,6 +25,14 @@ public class VendedorRepository {
      */
     private final Map<String, Vendedor> vendedoresPorCodigo = new LinkedHashMap<>();
 
+    // O que fazer depois de cada salvar(). Por padrao nada; o Main liga a
+    // gravacao em .txt aqui.
+    private Runnable aoSalvar = () -> { };
+
+    public void aoSalvar(Runnable acao) {
+        this.aoSalvar = acao;
+    }
+
     //padroniza o texto
     private String chave(String codigo) {
         return NormalizadorTexto.normalizar(codigo);
@@ -58,6 +66,7 @@ public class VendedorRepository {
         }
 
         vendedoresPorCodigo.put(codigo, vendedor);
+        aoSalvar.run();
     }
 
     public Vendedor buscarPorCodigo(String codigo) {

@@ -23,6 +23,14 @@ public class VeiculoRepository {
      */
     private final Map<String, Veiculo> veiculosPorChassi = new LinkedHashMap<>();
 
+    // O que fazer depois de cada salvar(). Por padrao nada; o Main liga a
+    // gravacao em .txt aqui.
+    private Runnable aoSalvar = () -> { };
+
+    public void aoSalvar(Runnable acao) {
+        this.aoSalvar = acao;
+    }
+
     /** Padroniza o chassi antes de usar como chave. */
     private String chave(String chassi) {
         return NormalizadorTexto.normalizar(chassi);
@@ -34,6 +42,7 @@ public class VeiculoRepository {
         }
 
         veiculosPorChassi.put(chave(veiculo.getChassi()), veiculo);
+        aoSalvar.run();
     }
 
     public boolean existePorChassi(String chassi) {
