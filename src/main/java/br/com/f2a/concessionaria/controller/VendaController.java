@@ -7,6 +7,7 @@ import java.util.List;
 
 import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.model.ResumoComissao;
+import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Venda;
 import br.com.f2a.concessionaria.model.Vendedor;
@@ -53,6 +54,24 @@ public class VendaController {
 
     public List<Venda> listarVendas() {
         return repositorio.listarTodos();
+    }
+
+    // -----------------------------------------------------------------
+    // Opcoes para a pesquisa da tela de venda
+    // -----------------------------------------------------------------
+
+    /** So os veiculos que podem ser vendidos agora. */
+    public List<Veiculo> listarVeiculosParaVenda() {
+        return veiculoController.filtrar(null, null, null, StatusVeiculo.DISPONIVEL);
+    }
+
+    public List<Cliente> listarClientesParaVenda() {
+        return clienteController.listarClientes();
+    }
+
+    /** Vendedor desligado continua no sistema, mas nao entra em venda nova. */
+    public List<Vendedor> listarVendedoresParaVenda() {
+        return vendedorController.listarAtivos();
     }
 
     /**

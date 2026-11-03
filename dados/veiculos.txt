@@ -13,3 +13,13 @@ Chassi;Placa;Marca;Modelo;Categoria;Combustivel;Cor;Ano fabricacao;Ano modelo;Qu
 LGXCE6CB0S0234512;;BYD;Dolphin;Hatch;Elétrico;Azul;2026;2026;0;128000,00;149800,00;Disponível;05/07/2026;Zero km, carregador incluso
 988611250P0345613;POI0K12;Jeep;Renegade Sport;SUV;Flex;Verde;2022;2023;38000;88000,00;99900,00;Em manutenção;20/05/2026;Troca de embreagem
 9BWKB45U0P0456714;LKJ1L23;Volkswagen;Saveiro Robust;Utilitário;Flex;Branco;2023;2023;29000;68000,00;78500,00;Reservado;01/08/2026;
+9BRBDWHE1R0567815;HGF2M34;Toyota;Yaris XL;Hatch;Flex;Prata;2024;2025;12000;79000,00;91900,00;Disponível;14/08/2026;
+9BGEB48A0S0678916;;Chevrolet;Tracker Premier;SUV;Flex;Azul;2026;2026;0;132000,00;151900,00;Disponível;22/08/2026;Zero km
+93HRV2850P0789017;TRE3N45;Honda;HR-V EXL;SUV;Flex;Cinza;2023;2023;36000;118000,00;134500,00;Disponível;03/09/2026;Único dono
+9BD358A4NR0890118;YTR4P56;Fiat;Toro Volcano;Picape;Diesel;Vermelho;2024;2024;28000;139000,00;158900,00;Disponível;10/09/2026;
+9BWDB45U0S0901219;;Volkswagen;Nivus Highline;SUV;Flex;Branco;2026;2026;0;121000,00;139900,00;Disponível;18/09/2026;Zero km
+9BHCN51BAR0012320;BVC5Q67;Hyundai;Creta Limited;SUV;Flex;Preto;2024;2025;19500;124000,00;142900,00;Disponível;25/09/2026;
+93YRBB005P0123421;NBV6R78;Renault;Kwid Zen;Hatch;Flex;Laranja;2023;2023;27000;46000,00;54900,00;Disponível;02/10/2026;
+9BWZZZ37ZS0234522;;Toyota;Corolla Cross XRX Hybrid;SUV;Híbrido;Branco;2026;2026;0;178000,00;199900,00;Disponível;09/10/2026;Zero km
+9C2KD0810R0345623;MLK7S89;Honda;XRE 300 Sahara;Motocicleta;Gasolina;Vermelho;2024;2024;8200;24500,00;29900,00;Disponível;16/10/2026;
+8AFAR22N0P0456724;QAZ8T90;Ford;Ranger XLT;Picape;Diesel;Preto;2023;2023;61000;198000,00;219900,00;Disponível;23/10/2026;Revisão em dia

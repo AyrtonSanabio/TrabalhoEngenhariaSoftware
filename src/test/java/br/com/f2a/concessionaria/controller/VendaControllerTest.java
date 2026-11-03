@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -14,6 +15,7 @@ import br.com.f2a.concessionaria.model.Combustivel;
 import br.com.f2a.concessionaria.model.ResumoComissao;
 import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
+import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.repository.ClienteRepository;
 import br.com.f2a.concessionaria.repository.VendaRepositorio;
 import br.com.f2a.concessionaria.repository.VendedorRepository;
@@ -111,6 +113,27 @@ class VendaControllerTest {
         assertEquals(0, resumo.getQuantidadeVendas());
         assertEquals(0, BigDecimal.ZERO.compareTo(resumo.getTotalComissao()));
         assertEquals(0, new BigDecimal("1500").compareTo(resumo.getSalarioFinal()));
+    }
+
+    @Test
+    void pesquisaDeVeiculoNaoOfereceVeiculoJaVendido() {
+        veiculoController.cadastrar(novoVeiculo("DEF456"));
+        controller.registrarVenda("ABC123", "12345678900", "V001",
+                new BigDecimal("120000.00"), LocalDate.now());
+
+        assertEquals(List.of("DEF456"), controller.listarVeiculosParaVenda().stream()
+                .map(Veiculo::getChassi).toList());
+    }
+
+    @Test
+    void pesquisaDeVendedorNaoOfereceVendedorInativo() {
+        vendedorController.cadastrarVendedor("V002", "Beatriz Lima", "11122233344",
+                null, null, null, null);
+        vendedorController.buscarVendedorPorCodigo("V001").inativar();
+
+        assertEquals(List.of("V002"), controller.listarVendedoresParaVenda().stream()
+                .map(Vendedor::getCodigo).toList());
+        assertEquals(1, controller.listarClientesParaVenda().size());
     }
 
     @Test
