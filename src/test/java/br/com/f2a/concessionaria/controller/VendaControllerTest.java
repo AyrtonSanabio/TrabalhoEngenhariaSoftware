@@ -11,6 +11,7 @@ import org.junit.jupiter.api.Test;
 
 import br.com.f2a.concessionaria.model.CategoriaVeiculo;
 import br.com.f2a.concessionaria.model.Combustivel;
+import br.com.f2a.concessionaria.model.ResumoComissao;
 import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.repository.ClienteRepository;
@@ -60,8 +61,70 @@ class VendaControllerTest {
                 veiculoController.buscarPorChassi("ABC123").getStatus());
     }
 
+    @Test
+    void deveCalcularComissaoSomenteDasVendasDoVendedor() {
+        vendedorController.cadastrarVendedor("V002", "Beatriz Lima", "11122233344",
+                null, null, "1500", "2");
+        veiculoController.cadastrar(novoVeiculo("DEF456"));
+        veiculoController.cadastrar(novoVeiculo("GHI789"));
+
+        controller.registrarVenda("ABC123", "12345678900", "V002",
+                new BigDecimal("100000.00"), LocalDate.now().minusDays(5));
+        controller.registrarVenda("DEF456", "12345678900", "V002",
+                new BigDecimal("50000.00"), LocalDate.now());
+        controller.registrarVenda("GHI789", "12345678900", "V001",
+                new BigDecimal("80000.00"), LocalDate.now());
+
+        ResumoComissao resumo = controller.consultarComissao("v002", null, null);
+
+        assertEquals(2, resumo.getQuantidadeVendas());
+        assertEquals(new BigDecimal("150000.00"), resumo.getTotalVendido());
+        assertEquals(new BigDecimal("3000.00"), resumo.getTotalComissao());
+        assertEquals(new BigDecimal("4500.00"), resumo.getSalarioFinal());
+    }
+
+    @Test
+    void deveConsiderarApenasVendasDoPeriodoNaComissao() {
+        vendedorController.cadastrarVendedor("V002", "Beatriz Lima", "11122233344",
+                null, null, null, "2");
+        veiculoController.cadastrar(novoVeiculo("DEF456"));
+
+        controller.registrarVenda("ABC123", "12345678900", "V002",
+                new BigDecimal("100000.00"), LocalDate.now().minusDays(40));
+        controller.registrarVenda("DEF456", "12345678900", "V002",
+                new BigDecimal("50000.00"), LocalDate.now());
+
+        ResumoComissao resumo = controller.consultarComissao("V002",
+                LocalDate.now().minusDays(7), LocalDate.now());
+
+        assertEquals(1, resumo.getQuantidadeVendas());
+        assertEquals(new BigDecimal("1000.00"), resumo.getTotalComissao());
+    }
+
+    @Test
+    void vendedorSemVendasRecebeSoOSalarioFixo() {
+        vendedorController.cadastrarVendedor("V002", "Beatriz Lima", "11122233344",
+                null, null, "1500", "2");
+
+        ResumoComissao resumo = controller.consultarComissao("V002", null, null);
+
+        assertEquals(0, resumo.getQuantidadeVendas());
+        assertEquals(0, BigDecimal.ZERO.compareTo(resumo.getTotalComissao()));
+        assertEquals(0, new BigDecimal("1500").compareTo(resumo.getSalarioFinal()));
+    }
+
+    @Test
+    void naoDeveConsultarComissaoDeVendedorInexistente() {
+        assertThrows(IllegalArgumentException.class,
+                () -> controller.consultarComissao("V999", null, null));
+    }
+
     private static Veiculo novoVeiculo() {
-        return new Veiculo("ABC123", "Toyota", "Corolla", CategoriaVeiculo.SEDA,
+        return novoVeiculo("ABC123");
+    }
+
+    private static Veiculo novoVeiculo(String chassi) {
+        return new Veiculo(chassi, "Toyota", "Corolla", CategoriaVeiculo.SEDA,
                 Combustivel.FLEX, "Prata", 2025, 2026,
                 new BigDecimal("100000.00"), new BigDecimal("120000.00"));
     }

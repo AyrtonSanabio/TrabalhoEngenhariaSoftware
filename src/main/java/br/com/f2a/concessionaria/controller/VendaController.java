@@ -6,10 +6,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.com.f2a.concessionaria.model.Cliente;
+import br.com.f2a.concessionaria.model.ResumoComissao;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Venda;
 import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.repository.VendaRepositorio;
+import br.com.f2a.concessionaria.util.NormalizadorTexto;
 import br.com.f2a.concessionaria.util.ValidadorPeriodo;
 
 public class VendaController {
@@ -76,5 +78,32 @@ public class VendaController {
             }
         }
         return resultado;
+    }
+
+    /**
+     * Consulta a comissao de um vendedor.
+     *
+     * Com as duas datas em branco considera todas as vendas do vendedor. Com
+     * alguma data informada, o periodo passa pela mesma validacao do
+     * historico de vendas. Vendedor inativo tambem pode ser consultado, para
+     * fechar a comissao de quem foi desligado.
+     */
+    public ResumoComissao consultarComissao(String codigoVendedor, LocalDate inicio, LocalDate fim) {
+        Vendedor vendedor = vendedorController.buscarVendedorPorCodigo(codigoVendedor);
+        if (vendedor == null) {
+            throw new IllegalArgumentException("Vendedor não encontrado.");
+        }
+
+        List<Venda> vendasConsideradas = (inicio == null && fim == null)
+                ? listarVendas()
+                : listarVendasPorPeriodo(inicio, fim);
+
+        List<Venda> doVendedor = new ArrayList<>();
+        for (Venda venda : vendasConsideradas) {
+            if (NormalizadorTexto.saoIguais(venda.getVendedor().getCodigo(), vendedor.getCodigo())) {
+                doVendedor.add(venda);
+            }
+        }
+        return new ResumoComissao(vendedor, doVendedor);
     }
 }

@@ -37,6 +37,7 @@ public class MenuPrincipalView extends JFrame {
     private static final String CARTAO_CADASTRO_CLIENTE = "cadastro-cliente";
     private static final String CARTAO_VENDEDORES = "vendedores";
     private static final String CARTAO_CADASTRO_VENDEDOR = "cadastro-vendedor";
+    private static final String CARTAO_COMISSAO = "comissao";
     private static final String CARTAO_VENDA = "venda";
     private static final String CARTAO_HISTORICO_VENDAS = "historico-vendas";
 
@@ -53,6 +54,7 @@ public class MenuPrincipalView extends JFrame {
     private final CadastroClienteView telaCadastroCliente;
     private final ListaVendedoresView telaVendedores;
     private final CadastroVendedorView telaCadastroVendedor;
+    private final ComissaoVendedorView telaComissao;
     private final VendaView telaVenda;
     private final HistoricoVendasView telaHistoricoVendas;
 
@@ -65,6 +67,7 @@ public class MenuPrincipalView extends JFrame {
         this.telaCadastroCliente = new CadastroClienteView(clienteController);
         this.telaVendedores = new ListaVendedoresView(vendedorController);
         this.telaCadastroVendedor = new CadastroVendedorView(vendedorController);
+        this.telaComissao = new ComissaoVendedorView(vendaController);
         this.telaVenda = new VendaView(vendaController);
         this.telaHistoricoVendas = new HistoricoVendasView(vendaController);
 
@@ -129,8 +132,13 @@ public class MenuPrincipalView extends JFrame {
         itemVendedores.setFont(TemaVisual.fonteNormal(13f));
         itemVendedores.addActionListener(e -> abrirListagemVendedores());
 
+        JMenuItem itemComissao = new JMenuItem("Consultar comissão");
+        itemComissao.setFont(TemaVisual.fonteNormal(13f));
+        itemComissao.addActionListener(e -> abrirComissao());
+
         menuVendedor.add(itemCadastroVendedor);
         menuVendedor.add(itemVendedores);
+        menuVendedor.add(itemComissao);
 
         barra.add(menuCliente);
         barra.add(menuVendedor);
@@ -188,6 +196,7 @@ public class MenuPrincipalView extends JFrame {
         areaCentral.add(telaCadastroCliente, CARTAO_CADASTRO_CLIENTE);
         areaCentral.add(telaVendedores, CARTAO_VENDEDORES);
         areaCentral.add(telaCadastroVendedor, CARTAO_CADASTRO_VENDEDOR);
+        areaCentral.add(telaComissao, CARTAO_COMISSAO);
         areaCentral.add(telaVenda, CARTAO_VENDA);
         areaCentral.add(telaHistoricoVendas, CARTAO_HISTORICO_VENDAS);
         return areaCentral;
@@ -278,6 +287,12 @@ public class MenuPrincipalView extends JFrame {
         CardLayout troca = (CardLayout) areaCentral.getLayout();
         troca.show(areaCentral, CARTAO_VENDEDORES);
         telaVendedores.prepararParaUso();
+    }
+
+    private void abrirComissao() {
+        CardLayout troca = (CardLayout) areaCentral.getLayout();
+        troca.show(areaCentral, CARTAO_COMISSAO);
+        telaComissao.prepararParaUso();
     }
 
     private void abrirVenda() {
