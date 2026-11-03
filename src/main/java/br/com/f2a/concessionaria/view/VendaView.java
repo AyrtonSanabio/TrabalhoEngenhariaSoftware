@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 
 import br.com.f2a.concessionaria.controller.VendaController;
+import br.com.f2a.concessionaria.util.ConversorData;
 import br.com.f2a.concessionaria.util.ConversorMonetario;
 
 public class VendaView extends JPanel {
@@ -32,7 +33,9 @@ public class VendaView extends JPanel {
         adicionar("CPF do cliente", campoCpf);
         adicionar("Código do vendedor", campoCodigo);
         adicionar("Valor", campoValor);
-        adicionar("Data (AAAA-MM-DD)", campoData);
+        FiltroData.aplicar(campoData);
+        campoData.setToolTipText("Formato: dd/mm/aaaa");
+        adicionar("Data (dd/mm/aaaa)", campoData);
         JButton registrar = new JButton("Registrar venda");
         registrar.addActionListener(e -> registrar());
         add(registrar);
@@ -50,7 +53,7 @@ public class VendaView extends JPanel {
     private void registrar() {
         try {
             BigDecimal valor = ConversorMonetario.converter(campoValor.getText());
-            LocalDate data = LocalDate.parse(campoData.getText().trim());
+            LocalDate data = ConversorData.converter(campoData.getText(), "Data");
             controller.registrarVenda(campoChassi.getText(), campoCpf.getText(),
                     campoCodigo.getText(), valor, data);
             mensagem.setForeground(TemaVisual.VERDE_SUCESSO);

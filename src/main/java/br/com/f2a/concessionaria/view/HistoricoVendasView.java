@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.text.NumberFormat;
 import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.List;
 import java.util.Locale;
 
@@ -150,6 +149,7 @@ public class HistoricoVendasView extends JPanel {
     private static JTextField criarCampoData(String nome) {
         JTextField campo = TemaVisual.comFontePadrao(new JTextField(10));
         campo.setName(nome);
+        FiltroData.aplicar(campo);
         campo.setToolTipText("Formato: dd/mm/aaaa");
         campo.setPreferredSize(new java.awt.Dimension(110, 30));
         return campo;
@@ -201,8 +201,6 @@ public class HistoricoVendasView extends JPanel {
                 "Data", "Cliente", "Veículo", "Vendedor", "Valor"
         };
         private static final Locale LOCALIDADE_BRASILEIRA = Locale.of("pt", "BR");
-        private static final DateTimeFormatter FORMATO_DATA =
-                DateTimeFormatter.ofPattern("dd/MM/uuuu", LOCALIDADE_BRASILEIRA);
 
         private final NumberFormat formatoMoeda =
                 NumberFormat.getCurrencyInstance(LOCALIDADE_BRASILEIRA);
@@ -232,7 +230,7 @@ public class HistoricoVendasView extends JPanel {
         public Object getValueAt(int linha, int coluna) {
             Venda venda = vendas.get(linha);
             return switch (coluna) {
-                case 0 -> venda.getData().format(FORMATO_DATA);
+                case 0 -> ConversorData.formatar(venda.getData());
                 case 1 -> venda.getCliente().getNome();
                 case 2 -> descreverVeiculo(venda.getVeiculo());
                 case 3 -> venda.getVendedor().getNome();

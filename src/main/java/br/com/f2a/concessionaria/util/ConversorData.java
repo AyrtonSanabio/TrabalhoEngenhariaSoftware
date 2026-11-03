@@ -4,6 +4,7 @@ import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.time.format.ResolverStyle;
+import java.util.regex.Pattern;
 
 /**
  * Converte o texto digitado pelo usuario em data.
@@ -22,6 +23,13 @@ public final class ConversorData {
     private static final DateTimeFormatter FORMATO =
             DateTimeFormatter.ofPattern("dd/MM/uuuu").withResolverStyle(ResolverStyle.STRICT);
 
+    /*
+     * Exatamente dois digitos, barra, dois digitos, barra, quatro digitos.
+     * O regex barra o formato (ex.: 1/2/2026 ou 2026-02-01) e o FORMATO
+     * acima barra datas que nao existem (ex.: 31/02/2026).
+     */
+    private static final Pattern REGEX_DATA = Pattern.compile("^\\d{2}/\\d{2}/\\d{4}$");
+
     private ConversorData() {
     }
 
@@ -38,8 +46,14 @@ public final class ConversorData {
             return null;
         }
 
+        String limpo = texto.trim();
+        if (!REGEX_DATA.matcher(limpo).matches()) {
+            throw new IllegalArgumentException(
+                    nomeDoCampo + ": use o formato dd/mm/aaaa.");
+        }
+
         try {
-            return LocalDate.parse(texto.trim(), FORMATO);
+            return LocalDate.parse(limpo, FORMATO);
         } catch (DateTimeParseException erro) {
             throw new IllegalArgumentException(
                     nomeDoCampo + ": data inválida. Use o formato dd/mm/aaaa.");
