@@ -151,7 +151,6 @@ public class ListaVeiculosView extends JPanel {
 
 
         JButton limpar = TemaVisual.botaoSecundario("Limpar filtros");
-        limpar.setPreferredSize(new java.awt.Dimension(125, 30));
         limpar.addActionListener(e -> limparFiltros());
         painel.add(new JLabel(" "));
         painel.add(campoBusca);

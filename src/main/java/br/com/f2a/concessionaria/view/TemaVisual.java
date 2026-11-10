@@ -91,7 +91,7 @@ public final class TemaVisual {
         botao.setBorderPainted(true);
         botao.setBorder(BorderFactory.createEmptyBorder(10, 18, 10, 18));
         botao.setOpaque(true);
-        botao.setPreferredSize(new java.awt.Dimension(160, 40));
+        aplicarTamanhoPadrao(botao);
         botao.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         return botao;
     }
@@ -103,15 +103,32 @@ public final class TemaVisual {
         JButton botao = new JButton(texto);
         botao.setUI(new javax.swing.plaf.basic.BasicButtonUI());
         botao.setContentAreaFilled(true);
-        botao.setFont(fonteNormal(13f));
+        // Negrito e azul escuro da marca: o cinza claro sumia no fundo branco.
+        botao.setFont(fonteNegrito(13f));
         botao.setBackground(BRANCO);
-        botao.setForeground(CINZA_TEXTO);
+        botao.setForeground(AZUL_MARCA);
         botao.setFocusPainted(false);
         botao.setOpaque(true);
-        botao.setBorder(BorderFactory.createLineBorder(CINZA_BORDA));
-        botao.setPreferredSize(new java.awt.Dimension(110, 36));
+        // Borda um pouco mais escura para o botao branco se destacar do fundo.
+        botao.setBorder(BorderFactory.createLineBorder(new Color(176, 190, 204)));
+        aplicarTamanhoPadrao(botao);
         botao.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         return botao;
+    }
+
+    // Tamanho unico dos botoes de acao, para que Buscar, Listar, Cadastrar,
+    // Limpar etc. fiquem iguais em todas as telas.
+    public static final int LARGURA_BOTAO = 170;
+    public static final int ALTURA_BOTAO = 38;
+
+    /**
+     * Deixa o botao com o tamanho padrao. Se o texto for maior que a largura
+     * padrao, o botao cresce so o necessario para nao cortar o texto.
+     */
+    private static void aplicarTamanhoPadrao(JButton botao) {
+        int larguraTexto = botao.getPreferredSize().width;
+        botao.setPreferredSize(new java.awt.Dimension(
+                Math.max(LARGURA_BOTAO, larguraTexto), ALTURA_BOTAO));
     }
 
     /**

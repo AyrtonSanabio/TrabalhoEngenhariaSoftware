@@ -82,13 +82,11 @@ public class HistoricoVendasView extends JPanel {
 
         JButton filtrar = TemaVisual.botaoPrimario("Filtrar");
         filtrar.setName("aplicarFiltroHistorico");
-        filtrar.setPreferredSize(new java.awt.Dimension(90, 30));
         filtrar.addActionListener(e -> filtrarPorPeriodo());
         painel.add(filtrar);
 
         JButton limpar = TemaVisual.botaoSecundario("Limpar");
         limpar.setName("limparFiltroHistorico");
-        limpar.setPreferredSize(new java.awt.Dimension(90, 30));
         limpar.addActionListener(e -> {
             campoDataInicial.setText("");
             campoDataFinal.setText("");

@@ -113,12 +113,10 @@ public class ComissaoVendedorView extends JPanel {
 
         JButton consultar = TemaVisual.botaoPrimario("Consultar");
         consultar.setName("consultarComissao");
-        consultar.setPreferredSize(new java.awt.Dimension(100, 30));
         consultar.addActionListener(e -> consultar());
 
         JButton limpar = TemaVisual.botaoSecundario("Limpar");
         limpar.setName("limparComissao");
-        limpar.setPreferredSize(new java.awt.Dimension(80, 30));
         limpar.addActionListener(e -> prepararParaUso());
 
         painel.add(TemaVisual.rotuloCampo("Código:"));
