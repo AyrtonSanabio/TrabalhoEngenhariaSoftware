@@ -132,7 +132,7 @@ public class ListaVeiculosView extends JPanel {
     }
 
     private JPanel montarFiltros() {
-        JPanel painel = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
+        JPanel painel = new JPanel(new java.awt.GridLayout(2, 5, 10, 8));
         painel.setBackground(TemaVisual.BRANCO);
         painel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(TemaVisual.CINZA_BORDA),
@@ -140,17 +140,22 @@ public class ListaVeiculosView extends JPanel {
 
         campoBusca.setPreferredSize(new java.awt.Dimension(220, 30));
         painel.add(new JLabel("Buscar:"));
-        painel.add(campoBusca);
+
         painel.add(new JLabel("Categoria:"));
-        painel.add(comboCategoria);
+
         painel.add(new JLabel("Combustivel:"));
-        painel.add(comboCombustivel);
+
         painel.add(new JLabel("Status:"));
-        painel.add(comboStatus);
+
 
         JButton limpar = TemaVisual.botaoSecundario("Limpar filtros");
         limpar.setPreferredSize(new java.awt.Dimension(125, 30));
         limpar.addActionListener(e -> limparFiltros());
+        painel.add(new JLabel(" "));
+        painel.add(campoBusca);
+        painel.add(comboCategoria);
+        painel.add(comboCombustivel);
+        painel.add(comboStatus);
         painel.add(limpar);
         return painel;
     }

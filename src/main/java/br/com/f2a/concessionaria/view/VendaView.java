@@ -30,13 +30,34 @@ public class VendaView extends JPanel {
     private final JTextField campoCodigo = campo("codigo");
     private final JTextField campoValor = campo("valor");
     private final JTextField campoData = campo("data");
+    private final JPanel formulario = new JPanel(new java.awt.GridBagLayout());
+    private int linhaFormulario;
     private final JLabel mensagem = new JLabel(" ");
 
     public VendaView(VendaController controller) {
         this.controller = controller;
-        setLayout(new GridLayout(0, 2, 8, 8));
+        setLayout(new BorderLayout(0, 22));
         setBackground(TemaVisual.FUNDO);
         setBorder(BorderFactory.createEmptyBorder(24, 30, 24, 30));
+        JPanel cabecalho = new JPanel(new GridLayout(2, 1, 0, 8));
+        cabecalho.setOpaque(false);
+        JLabel titulo = new JLabel("Registrar venda");
+        titulo.setFont(TemaVisual.fonteTitulo(24));
+        titulo.setForeground(TemaVisual.AZUL_MARCA);
+        cabecalho.add(titulo);
+        JLabel instrucao = new JLabel("Selecione o veículo, o cliente e o vendedor para concluir a negociação.");
+        instrucao.setFont(TemaVisual.fonteNormal(13));
+        instrucao.setForeground(TemaVisual.CINZA_TEXTO);
+        cabecalho.add(instrucao);
+        add(cabecalho, BorderLayout.NORTH);
+        formulario.setBackground(TemaVisual.BRANCO);
+        formulario.setBorder(TemaVisual.bordaCartao());
+        JPanel envelope = new JPanel(new BorderLayout());
+        envelope.setOpaque(false);
+        envelope.add(formulario, BorderLayout.NORTH);
+        javax.swing.JScrollPane rolagem = new javax.swing.JScrollPane(envelope);
+        rolagem.setBorder(null);
+        add(rolagem, BorderLayout.CENTER);
         adicionar("Chassi", comPesquisa(campoChassi, "pesquisarVeiculo", this::pesquisarVeiculo));
         adicionar("CPF do cliente", comPesquisa(campoCpf, "pesquisarCliente", this::pesquisarCliente));
         adicionar("Código do vendedor",
@@ -45,14 +66,20 @@ public class VendaView extends JPanel {
         FiltroData.aplicar(campoData);
         campoData.setToolTipText("Formato: dd/mm/aaaa");
         adicionar("Data (dd/mm/aaaa)", campoData);
-        JButton registrar = new JButton("Registrar venda");
+        JButton registrar = TemaVisual.botaoPrimario("Registrar venda");
         registrar.addActionListener(e -> registrar());
-        add(registrar);
-        JButton limpar = new JButton("Limpar");
+        JPanel botoes = new JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 10, 0));
+        botoes.setOpaque(false);
+        JButton limpar = TemaVisual.botaoSecundario("Limpar");
         limpar.addActionListener(e -> limpar());
-        add(limpar);
+        botoes.add(limpar);
+        botoes.add(registrar);
         mensagem.setName("mensagem");
-        add(mensagem);
+        JPanel rodape = new JPanel(new BorderLayout(0, 12));
+        rodape.setOpaque(false);
+        rodape.add(botoes, BorderLayout.NORTH);
+        rodape.add(mensagem, BorderLayout.SOUTH);
+        add(rodape, BorderLayout.SOUTH);
     }
 
     public void prepararParaUso() {
@@ -167,8 +194,17 @@ public class VendaView extends JPanel {
     }
 
     private void adicionar(String rotulo, java.awt.Component campo) {
-        add(new JLabel(rotulo));
-        add(campo);
+        java.awt.GridBagConstraints c = new java.awt.GridBagConstraints();
+        c.gridy = linhaFormulario++;
+        c.gridx = 0;
+        c.anchor = java.awt.GridBagConstraints.WEST;
+        c.insets = new java.awt.Insets(10, 0, 10, 24);
+        formulario.add(TemaVisual.rotuloCampo(rotulo), c);
+        c.gridx = 1;
+        c.weightx = 1;
+        c.fill = java.awt.GridBagConstraints.HORIZONTAL;
+        c.insets = new java.awt.Insets(10, 0, 10, 0);
+        formulario.add(campo, c);
     }
 
     private static JTextField campo(String nome) {

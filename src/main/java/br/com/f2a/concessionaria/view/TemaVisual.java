@@ -24,11 +24,11 @@ public final class TemaVisual {
     }
 
     // Cores da marca F2A
-    public static final Color AZUL_MARCA = new Color(20, 58, 96);
-    public static final Color AZUL_CLARO = new Color(37, 84, 132);
-    public static final Color CINZA_TEXTO = new Color(88, 88, 90);
-    public static final Color CINZA_BORDA = new Color(214, 214, 210);
-    public static final Color FUNDO = new Color(244, 244, 242);
+    public static final Color AZUL_MARCA = new Color(22, 43, 64);
+    public static final Color AZUL_CLARO = new Color(21, 133, 119);
+    public static final Color CINZA_TEXTO = new Color(104, 119, 135);
+    public static final Color CINZA_BORDA = new Color(221, 228, 234);
+    public static final Color FUNDO = new Color(244, 247, 250);
     public static final Color BRANCO = Color.WHITE;
     public static final Color VERDE_SUCESSO = new Color(30, 122, 50);
     public static final Color VERMELHO_ERRO = new Color(192, 57, 43);
@@ -84,9 +84,10 @@ public final class TemaVisual {
         botao.setBackground(AZUL_MARCA);
         botao.setForeground(BRANCO);
         botao.setFocusPainted(false);
-        botao.setBorderPainted(false);
+        botao.setBorderPainted(true);
+        botao.setBorder(BorderFactory.createEmptyBorder(10, 18, 10, 18));
         botao.setOpaque(true);
-        botao.setPreferredSize(new java.awt.Dimension(130, 36));
+        botao.setPreferredSize(new java.awt.Dimension(160, 40));
         botao.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         return botao;
     }
@@ -124,5 +125,37 @@ public final class TemaVisual {
     public static <T extends Component> T comFontePadrao(T componente) {
         componente.setFont(fonteNormal(13f));
         return componente;
+    }
+    /** Harmoniza componentes existentes sem alterar seus modelos ou eventos. */
+    public static void estilizarArvore(Component componente) {
+        if (componente instanceof javax.swing.text.JTextComponent campo) {
+            campo.setFont(fonteNormal(13));
+            campo.setBackground(BRANCO);
+            campo.setForeground(AZUL_MARCA);
+            campo.setCaretColor(AZUL_CLARO);
+            campo.setBorder(BorderFactory.createCompoundBorder(
+                    BorderFactory.createLineBorder(CINZA_BORDA),
+                    BorderFactory.createEmptyBorder(7, 10, 7, 10)));
+        }
+        if (componente instanceof javax.swing.JComboBox<?> combo) {
+            combo.setBackground(BRANCO);
+            combo.setFont(fonteNormal(13));
+        }
+        if (componente instanceof javax.swing.JTable tabela) {
+            tabela.setRowHeight(38);
+            tabela.setShowVerticalLines(false);
+            tabela.setGridColor(CINZA_BORDA);
+            tabela.setIntercellSpacing(new java.awt.Dimension(0, 1));
+            tabela.setSelectionBackground(new Color(221, 241, 237));
+            tabela.setSelectionForeground(AZUL_MARCA);
+            tabela.getTableHeader().setPreferredSize(new java.awt.Dimension(0, 38));
+        }
+        if (componente instanceof javax.swing.JScrollPane rolagem) {
+            rolagem.getViewport().setBackground(BRANCO);
+            rolagem.getVerticalScrollBar().setUnitIncrement(18);
+        }
+        if (componente instanceof java.awt.Container container) {
+            for (Component filho : container.getComponents()) estilizarArvore(filho);
+        }
     }
 }
