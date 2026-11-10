@@ -62,7 +62,12 @@ public class ComissaoVendedorView extends JPanel {
 
         add(montarCabecalho(), BorderLayout.NORTH);
         add(montarTabela(), BorderLayout.CENTER);
-        add(montarResumo(), BorderLayout.SOUTH);
+        // Mesmo padrao das outras telas: a consulta fica embaixo, abaixo do resumo.
+        JPanel rodape = new JPanel(new BorderLayout(0, 12));
+        rodape.setOpaque(false);
+        rodape.add(montarResumo(), BorderLayout.NORTH);
+        rodape.add(montarFiltro(), BorderLayout.SOUTH);
+        add(rodape, BorderLayout.SOUTH);
 
         // Enter em qualquer campo tambem faz a consulta.
         campoCodigo.addActionListener(e -> consultar());
@@ -92,11 +97,7 @@ public class ComissaoVendedorView extends JPanel {
         linhaTitulo.add(titulo, BorderLayout.WEST);
         linhaTitulo.add(rotuloResultado, BorderLayout.EAST);
 
-        JPanel cabecalho = new JPanel(new BorderLayout(0, 12));
-        cabecalho.setOpaque(false);
-        cabecalho.add(linhaTitulo, BorderLayout.NORTH);
-        cabecalho.add(montarFiltro(), BorderLayout.CENTER);
-        return cabecalho;
+        return linhaTitulo;
     }
 
     private JPanel montarFiltro() {

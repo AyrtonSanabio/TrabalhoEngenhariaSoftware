@@ -92,6 +92,10 @@ public class VendaView extends JPanel {
             LocalDate data = ConversorData.converter(campoData.getText(), "Data");
             controller.registrarVenda(campoChassi.getText(), campoCpf.getText(),
                     campoCodigo.getText(), valor, data);
+            // Venda concluida: limpa o formulario para a proxima. A mensagem
+            // vem depois porque limpar() tambem apaga o texto dela.
+            limpar();
+            campoChassi.requestFocusInWindow();
             mensagem.setForeground(TemaVisual.VERDE_SUCESSO);
             mensagem.setText("Venda registrada com sucesso!");
         } catch (RuntimeException erro) {

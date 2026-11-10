@@ -1,4 +1,7 @@
 Data;Chassi;Veiculo;CPF cliente;Cliente;Codigo vendedor;Vendedor;Valor;Comissao
+10/11/2026;9BWAL5BZ0R0123411;Volkswagen Polo Track;98765432100;Bruno Henrique Alves;V003;Rafael Costa;80,000;2,40
+10/11/2026;LGXCE6CB0S0234512;BYD Dolphin;98765432100;Bruno Henrique Alves;V002;Beatriz Lima;140000;2800,00
+10/11/2026;9BRBDWHE1R0567815;Toyota Yaris XL;12345678909;Ana Paula Ferreira;V001;Carlos Souza;91900,00;2297,50
 21/10/2026;9BWBH6BF0R0890108;Volkswagen T-Cross Highline;45678912366;Camila Rodrigues;V002;Beatriz Lima;158000,00;3160,00
 03/10/2026;9BD281A35R0901209;Fiat Strada Volcano;98765432100;Bruno Henrique Alves;V003;Rafael Costa;107000,00;3210,00
 14/09/2026;94DFCAP15P0789007;Nissan Kicks Advance;96385274144;Gabriela Moura;V001;Carlos Souza;110900,00;2772,50

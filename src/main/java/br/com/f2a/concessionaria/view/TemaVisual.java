@@ -80,6 +80,10 @@ public final class TemaVisual {
      */
     public static JButton botaoPrimario(String texto) {
         JButton botao = new JButton(texto);
+        // O visual do Windows ignora setBackground e desenha o botao branco,
+        // deixando o texto branco invisivel. A UI basica respeita a cor de fundo.
+        botao.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+        botao.setContentAreaFilled(true);
         botao.setFont(fonteNegrito(13f));
         botao.setBackground(AZUL_MARCA);
         botao.setForeground(BRANCO);
@@ -97,6 +101,8 @@ public final class TemaVisual {
      */
     public static JButton botaoSecundario(String texto) {
         JButton botao = new JButton(texto);
+        botao.setUI(new javax.swing.plaf.basic.BasicButtonUI());
+        botao.setContentAreaFilled(true);
         botao.setFont(fonteNormal(13f));
         botao.setBackground(BRANCO);
         botao.setForeground(CINZA_TEXTO);

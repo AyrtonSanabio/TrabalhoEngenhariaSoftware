@@ -137,6 +137,19 @@ class VendaControllerTest {
     }
 
     @Test
+    void naoDeveRegistrarVendaComVendedorInativo() {
+        vendedorController.buscarVendedorPorCodigo("V001").inativar();
+
+        assertThrows(IllegalArgumentException.class,
+                () -> controller.registrarVenda("ABC123", "12345678900", "V001",
+                        new BigDecimal("120000.00"), LocalDate.now()));
+
+        assertEquals(0, controller.listarVendas().size());
+        assertEquals(StatusVeiculo.DISPONIVEL,
+                veiculoController.buscarPorChassi("ABC123").getStatus());
+    }
+
+    @Test
     void naoDeveConsultarComissaoDeVendedorInexistente() {
         assertThrows(IllegalArgumentException.class,
                 () -> controller.consultarComissao("V999", null, null));

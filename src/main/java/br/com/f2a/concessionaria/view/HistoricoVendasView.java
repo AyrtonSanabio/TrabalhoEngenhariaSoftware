@@ -40,8 +40,10 @@ public class HistoricoVendasView extends JPanel {
         setBackground(TemaVisual.FUNDO);
         setBorder(BorderFactory.createEmptyBorder(16, 20, 18, 20));
 
-        add(montarCabecalho(), BorderLayout.NORTH);
+        // Mesmo padrao das outras telas: titulo em cima, filtro embaixo.
+        add(montarTitulo(), BorderLayout.NORTH);
         add(montarTabela(), BorderLayout.CENTER);
+        add(montarFiltroPeriodo(), BorderLayout.SOUTH);
         atualizarHistorico();
     }
 
@@ -64,14 +66,6 @@ public class HistoricoVendasView extends JPanel {
         painel.add(titulo, BorderLayout.WEST);
         painel.add(rotuloResultado, BorderLayout.EAST);
         return painel;
-    }
-
-    private JPanel montarCabecalho() {
-        JPanel cabecalho = new JPanel(new BorderLayout(0, 12));
-        cabecalho.setOpaque(false);
-        cabecalho.add(montarTitulo(), BorderLayout.NORTH);
-        cabecalho.add(montarFiltroPeriodo(), BorderLayout.CENTER);
-        return cabecalho;
     }
 
     private JPanel montarFiltroPeriodo() {

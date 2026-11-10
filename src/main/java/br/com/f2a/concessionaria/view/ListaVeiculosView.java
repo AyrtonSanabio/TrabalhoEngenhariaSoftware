@@ -57,6 +57,8 @@ public class ListaVeiculosView extends JPanel {
         campoBusca.getDocument().addDocumentListener(new DocumentoListenerSimples(this::atualizarTabela));
         comboCategoria.addActionListener(e -> atualizarTabela());
         comboCombustivel.addActionListener(e -> atualizarTabela());
+        // A lista abre mostrando so os veiculos disponiveis; "Todos" continua no combo
+        comboStatus.setSelectedItem(StatusVeiculo.DISPONIVEL);
         comboStatus.addActionListener(e -> atualizarTabela());
         atualizarTabela();
     }
@@ -173,7 +175,7 @@ public class ListaVeiculosView extends JPanel {
         campoBusca.setText("");
         comboCategoria.setSelectedIndex(0);
         comboCombustivel.setSelectedIndex(0);
-        comboStatus.setSelectedIndex(0);
+        comboStatus.setSelectedItem(StatusVeiculo.DISPONIVEL);
     }
 
     private static <T> JComboBox<Object> criarCombo(T[] valores) {

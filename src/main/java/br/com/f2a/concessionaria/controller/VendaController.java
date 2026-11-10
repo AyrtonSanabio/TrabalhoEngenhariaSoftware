@@ -46,6 +46,11 @@ public class VendaController {
         if (vendedor == null) {
             throw new IllegalArgumentException("Vendedor não encontrado.");
         }
+        // Mesma regra da pesquisa: vendedor desligado nao entra em venda nova,
+        // nem quando o codigo e digitado direto no campo.
+        if (!vendedor.isAtivo()) {
+            throw new IllegalArgumentException("Vendedor inativo não pode registrar vendas.");
+        }
 
         Venda venda = new Venda(cliente, veiculo, vendedor, valor, data);
         repositorio.salvar(venda);

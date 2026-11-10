@@ -62,6 +62,19 @@ public class VeiculoController {
     }
 
     /**
+     * Quantidade de veiculos com status Disponivel, ou seja, que podem ser vendidos.
+     */
+    public int totalDisponiveis() {
+        int quantidade = 0;
+        for (Veiculo veiculo : repository.listarTodos()) {
+            if (veiculo.estaDisponivel()) {
+                quantidade++;
+            }
+        }
+        return quantidade;
+    }
+
+    /**
      * Retorna os veiculos cadastrados sem expor a colecao interna do estoque.
      */
     public List<Veiculo> listar() {

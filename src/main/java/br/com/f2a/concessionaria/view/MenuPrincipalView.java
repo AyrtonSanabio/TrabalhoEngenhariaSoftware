@@ -93,7 +93,7 @@ public class MenuPrincipalView extends JFrame {
      * espaco, e o CardLayout mostra um por vez.
      */
     private JPanel montarAreaCentral() {
-        areaCentral.add(montarConteudo(), CARTAO_INICIO);
+        areaCentral.add(comRolagem(montarConteudo(), TemaVisual.FUNDO), CARTAO_INICIO);
         areaCentral.add(telaCadastro, CARTAO_CADASTRO);
         areaCentral.add(telaListagem, CARTAO_LISTAGEM);
         areaCentral.add(telaClientes, CARTAO_CLIENTES);
@@ -143,7 +143,9 @@ public class MenuPrincipalView extends JFrame {
         adicionarLink(links, "Vendedores", CARTAO_VENDEDORES, this::abrirListagemVendedores);
         adicionarLink(links, "Cadastrar vendedor", CARTAO_CADASTRO_VENDEDOR, this::abrirCadastroVendedor);
         adicionarLink(links, "Comissões", CARTAO_COMISSAO, this::abrirComissao);
-        lateral.add(links, BorderLayout.CENTER);
+        javax.swing.JScrollPane rolagemLinks = comRolagem(links, TemaVisual.AZUL_MARCA);
+        rolagemLinks.setOpaque(false);
+        lateral.add(rolagemLinks, BorderLayout.CENTER);
         lateral.add(texto("F2A  /  Tecnologia que conecta", 11, new java.awt.Color(150, 174, 197)), BorderLayout.SOUTH);
         selecionarNavegacao(CARTAO_INICIO);
         return lateral;
@@ -163,9 +165,17 @@ public class MenuPrincipalView extends JFrame {
 
     private void selecionarNavegacao(String chave) {
         navegacao.forEach((id, botao) -> {
-            botao.setBackground(id.equals(chave) ? new java.awt.Color(43, 68, 92) : TemaVisual.AZUL_MARCA);
-            botao.setForeground(id.equals(chave) ? java.awt.Color.WHITE : new java.awt.Color(187, 201, 215));
-            botao.setFont(id.equals(chave) ? TemaVisual.fonteNegrito(13) : TemaVisual.fonteNormal(13));
+            boolean selecionado = id.equals(chave);
+            // O botao aparece com fundo branco, entao o texto usa o azul escuro da marca
+            botao.setBackground(TemaVisual.BRANCO);
+            botao.setForeground(TemaVisual.AZUL_MARCA);
+            botao.setFont(selecionado ? TemaVisual.fonteNegrito(13) : TemaVisual.fonteNormal(13));
+            // O item selecionado ganha uma faixa verde-azulada a esquerda para se destacar
+            botao.setBorder(selecionado
+                    ? BorderFactory.createCompoundBorder(
+                            BorderFactory.createMatteBorder(0, 4, 0, 0, TemaVisual.AZUL_CLARO),
+                            BorderFactory.createEmptyBorder(10, 8, 10, 8))
+                    : BorderFactory.createEmptyBorder(10, 12, 10, 8));
         });
     }
 
@@ -173,6 +183,20 @@ public class MenuPrincipalView extends JFrame {
         atualizarIndicadores.forEach(Runnable::run);
         ((CardLayout) areaCentral.getLayout()).show(areaCentral, CARTAO_INICIO);
         selecionarNavegacao(CARTAO_INICIO);
+    }
+
+    /**
+     * Coloca o painel dentro de uma barra de rolagem vertical, para que o
+     * conteudo continue acessivel quando a janela for menor que ele.
+     */
+    private javax.swing.JScrollPane comRolagem(JPanel painel, java.awt.Color fundo) {
+        javax.swing.JScrollPane rolagem = new javax.swing.JScrollPane(painel,
+                javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
+                javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
+        rolagem.setBorder(BorderFactory.createEmptyBorder());
+        rolagem.getViewport().setBackground(fundo);
+        rolagem.getVerticalScrollBar().setUnitIncrement(18);
+        return rolagem;
     }
 
     private JLabel texto(String valor, int tamanho, java.awt.Color cor) {
@@ -227,7 +251,7 @@ public class MenuPrincipalView extends JFrame {
         JPanel indicadores = new JPanel(new GridLayout(1, 3, 16, 0));
         indicadores.setOpaque(false);
         indicadores.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
-        indicadores.add(indicador("VEÍCULOS CADASTRADOS", () -> String.valueOf(veiculoController.total()), "Seu estoque em um só lugar"));
+        indicadores.add(indicador("VEÍCULOS DISPONÍVEIS", () -> String.valueOf(veiculoController.totalDisponiveis()), "Prontos para venda"));
         indicadores.add(indicador("CLIENTES", () -> String.valueOf(clienteResumo.listarClientes().size()), "Relacionamentos que geram negócios"));
         indicadores.add(indicador("VENDAS REALIZADAS", () -> String.valueOf(vendaResumo.listarVendas().size()), "Negociações concluídas"));
         centro.add(indicadores);
