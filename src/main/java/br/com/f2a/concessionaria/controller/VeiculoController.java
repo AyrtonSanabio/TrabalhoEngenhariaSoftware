@@ -1,5 +1,6 @@
 package br.com.f2a.concessionaria.controller;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
@@ -9,6 +10,7 @@ import br.com.f2a.concessionaria.model.Combustivel;
 import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.repository.VeiculoRepository;
+import br.com.f2a.concessionaria.util.ConversorMonetario;
 import br.com.f2a.concessionaria.util.NormalizadorTexto;
 
 /**
@@ -35,6 +37,41 @@ public class VeiculoController {
      *
      * As REGRAS continuam aqui; o armazenamento foi para o repositorio.
      */
+    public void cadastrarFormulario(String chassi, String marca, String modelo,
+            CategoriaVeiculo categoria, Combustivel combustivel, String cor,
+            String anoFabricacao, String anoModelo, String valorCompra,
+            String valorVenda, String placa, String quilometragem) {
+        Veiculo veiculo = new Veiculo(chassi, marca, modelo, categoria, combustivel, cor,
+                lerInteiro(anoFabricacao, "Ano de fabricacao"),
+                lerInteiro(anoModelo, "Ano do modelo"),
+                lerValor(valorCompra, "Valor de compra"),
+                lerValor(valorVenda, "Valor de venda"));
+        if (!NormalizadorTexto.estaVazio(placa)) {
+            veiculo.setPlaca(placa.trim());
+        }
+        if (!NormalizadorTexto.estaVazio(quilometragem)) {
+            veiculo.setQuilometragem(lerInteiro(quilometragem, "Quilometragem"));
+        }
+        cadastrar(veiculo);
+    }
+
+    private int lerInteiro(String texto, String campo) {
+        try {
+            return Integer.parseInt(texto == null ? "" : texto.trim());
+        } catch (NumberFormatException erro) {
+            throw new IllegalArgumentException(campo + ": digite apenas numeros.");
+        }
+    }
+
+    private BigDecimal lerValor(String texto, String campo) {
+        try {
+            return ConversorMonetario.converter(texto == null ? "" : texto.trim());
+        } catch (NumberFormatException erro) {
+            throw new IllegalArgumentException(
+                    campo + ": valor invalido. Exemplos: 45000 ou 45.000,00");
+        }
+    }
+
     public void cadastrar(Veiculo veiculo) {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veiculo nao informado.");
