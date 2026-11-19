@@ -88,12 +88,12 @@ public class CadastroVendedorView extends JPanel {
 
     private void cadastrar() {
         try {
-            controller.cadastrarVendedor(campoCodigo.getText(), campoNome.getText(),
+            var resultado = controller.cadastrarVendedor(campoCodigo.getText(), campoNome.getText(),
                     campoCpf.getText(), campoTelefone.getText(), campoEmail.getText(),
                     campoSalario.getText(), campoComissao.getText());
             limparCampos();
-            mensagem.setForeground(TemaVisual.VERDE_SUCESSO);
-            mensagem.setText("Vendedor cadastrado com sucesso!");
+            TemaVisual.mostrarResultado(mensagem, resultado,
+                    "Vendedor cadastrado com sucesso!", "Vendedor cadastrado");
         } catch (IllegalArgumentException erro) {
             // Preserva os campos para o usuario corrigir os dados.
             mensagem.setForeground(TemaVisual.VERMELHO_ERRO);

@@ -60,17 +60,25 @@ public class ExportadorTxt {
         vendas.aoSalvar(this::exportarTudo);
     }
 
-    public void exportarTudo() {
+    /**
+     * Regrava todos os arquivos e devolve se deu certo.
+     *
+     * Falha ao gravar nao desfaz o cadastro, que ja esta na memoria; em vez
+     * de lancar excecao, devolve a falha para o controller repassar a tela.
+     */
+    public ResultadoGravacao exportarTudo() {
         try {
             Files.createDirectories(pasta);
             gravar("veiculos.txt", linhasVeiculos());
             gravar("clientes.txt", linhasClientes());
             gravar("vendedores.txt", linhasVendedores());
             gravar("vendas.txt", linhasVendas());
+            return ResultadoGravacao.SUCESSO;
         } catch (IOException erro) {
-            // Falha ao gravar o arquivo nao deve desfazer o cadastro, que ja
-            // esta na memoria. So avisa no console.
-            System.err.println("Nao foi possivel gravar os arquivos .txt: " + erro.getMessage());
+            // O console continua recebendo o detalhe tecnico para quem
+            // estiver investigando; o usuario recebe o aviso pela tela.
+            System.err.println("Nao foi possivel gravar os arquivos .txt: " + erro);
+            return ResultadoGravacao.falha(String.valueOf(erro.getMessage()));
         }
     }
 

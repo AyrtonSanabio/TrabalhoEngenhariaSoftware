@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.util.NormalizadorTexto;
@@ -25,11 +26,11 @@ public class VendedorRepository {
      */
     private final Map<String, Vendedor> vendedoresPorCodigo = new LinkedHashMap<>();
 
-    // O que fazer depois de cada salvar(). Por padrao nada; o Main liga a
-    // gravacao em .txt aqui.
-    private Runnable aoSalvar = () -> { };
+    // O que fazer depois de cada salvar(). Por padrao nada (os dados ficam so
+    // na memoria e nao ha o que falhar); o Main liga a gravacao em .txt aqui.
+    private Supplier<ResultadoGravacao> aoSalvar = () -> ResultadoGravacao.SUCESSO;
 
-    public void aoSalvar(Runnable acao) {
+    public void aoSalvar(Supplier<ResultadoGravacao> acao) {
         this.aoSalvar = acao;
     }
 
@@ -54,7 +55,7 @@ public class VendedorRepository {
      * criterio de aceite: salvar vendedores por codigo.
      * recusa codigo repetido.
      */
-    public void salvar(Vendedor vendedor) {
+    public ResultadoGravacao salvar(Vendedor vendedor) {
         if (vendedor == null) {
             throw new IllegalArgumentException("Vendedor não informado!");
         }
@@ -66,7 +67,7 @@ public class VendedorRepository {
         }
 
         vendedoresPorCodigo.put(codigo, vendedor);
-        aoSalvar.run();
+        return aoSalvar.get();
     }
 
     public Vendedor buscarPorCodigo(String codigo) {

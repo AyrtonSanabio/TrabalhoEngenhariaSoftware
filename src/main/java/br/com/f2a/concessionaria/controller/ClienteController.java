@@ -4,6 +4,7 @@ import java.util.List;
 
 import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.repository.ClienteRepository;
+import br.com.f2a.concessionaria.repository.ResultadoGravacao;
 import br.com.f2a.concessionaria.util.CpfNormalizado;
 
 
@@ -35,7 +36,11 @@ public class ClienteController {
         return repository.listarTodos();
     }
 
-    public void cadastrarCliente(String nome, String cpf, String telefone, String email){
+    /**
+     * Cadastra o cliente na memoria e devolve se ele tambem chegou ao arquivo,
+     * para a tela nao anunciar como salvo algo que so esta na memoria.
+     */
+    public ResultadoGravacao cadastrarCliente(String nome, String cpf, String telefone, String email){
         
         
         // Verificar os campos obrigatórios.
@@ -61,7 +66,7 @@ public class ClienteController {
         novoCliente.setEmail(email);
 
         //  Salvar no repository
-        repository.salvar(novoCliente);
+        return repository.salvar(novoCliente);
     }
 
 }

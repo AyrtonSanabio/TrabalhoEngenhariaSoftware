@@ -5,6 +5,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 import br.com.f2a.concessionaria.model.Vendedor;
+import br.com.f2a.concessionaria.repository.ResultadoGravacao;
 import br.com.f2a.concessionaria.repository.VendedorRepository;
 import br.com.f2a.concessionaria.util.ConversorMonetario;
 import br.com.f2a.concessionaria.util.CpfNormalizado;
@@ -38,8 +39,9 @@ public class VendedorController {
      *
      * @param salarioFixo texto do salario; em branco significa zero
      * @param comissao    texto do percentual; em branco significa zero
+     * @return se o vendedor tambem foi gravado no arquivo, alem da memoria
      */
-    public void cadastrarVendedor(String codigo, String nome, String cpf,
+    public ResultadoGravacao cadastrarVendedor(String codigo, String nome, String cpf,
                                   String telefone, String email,
                                   String salarioFixo, String comissao) {
 
@@ -77,7 +79,7 @@ public class VendedorController {
         novoVendedor.setSalarioFixo(converterValor(salarioFixo, "Salário"));
         novoVendedor.setComissaoPercentual(converterValor(comissao, "Comissão"));
 
-        repository.salvar(novoVendedor);
+        return repository.salvar(novoVendedor);
     }
 
     /**
