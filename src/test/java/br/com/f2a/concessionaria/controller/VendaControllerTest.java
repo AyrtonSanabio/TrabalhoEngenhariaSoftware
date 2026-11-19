@@ -5,6 +5,7 @@ import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -17,6 +18,7 @@ import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.repository.ClienteRepository;
+import br.com.f2a.concessionaria.repository.ResultadoGravacao;
 import br.com.f2a.concessionaria.repository.VendaRepositorio;
 import br.com.f2a.concessionaria.repository.VendedorRepository;
 
@@ -77,6 +79,55 @@ class VendaControllerTest {
 
         assertEquals(1, controller.listarVendas().size());
         assertEquals(StatusVeiculo.VENDIDO, veiculoController.buscarPorChassi("ABC123").getStatus());
+    }
+
+    /**
+     * Fluxo sincrono da venda: o callback de gravacao roda uma vez, dentro da
+     * mesma chamada, e ja enxerga a venda salva e o veiculo vendido.
+     */
+    @Test
+    void vendaValidaDisparaAGravacaoUmaVezComEstadoJaAtualizado() {
+        List<String> chamadas = new ArrayList<>();
+        vendaRepositorio.aoSalvar(() -> {
+            chamadas.add(vendaRepositorio.listarTodos().size() + " venda, veiculo "
+                    + veiculoController.buscarPorChassi("ABC123").getStatus());
+            return ResultadoGravacao.SUCESSO;
+        });
+
+        controller.registrarVenda("ABC123", "12345678900", "V001",
+                new BigDecimal("120000.00"), LocalDate.now());
+
+        assertEquals(List.of("1 venda, veiculo VENDIDO"), chamadas);
+    }
+
+    @Test
+    void naoDeveVenderVeiculoIndisponivelNemDispararGravacao() {
+        clienteController.cadastrarCliente("Bruno Lima", "11122233344", null, null);
+        controller.registrarVenda("ABC123", "12345678900", "V001",
+                new BigDecimal("120000.00"), LocalDate.now());
+        Veiculo reservado = novoVeiculo();
+        reservado.corrigirChassi("DEF456");
+        reservado.reservar();
+        veiculoController.cadastrar(reservado);
+
+        List<String> chamadas = new ArrayList<>();
+        vendaRepositorio.aoSalvar(() -> {
+            chamadas.add("gravou");
+            return ResultadoGravacao.SUCESSO;
+        });
+
+        assertThrows(IllegalStateException.class,
+                () -> controller.registrarVenda("ABC123", "11122233344", "V001",
+                        new BigDecimal("125000.00"), LocalDate.now()), "ja vendido");
+        assertThrows(IllegalStateException.class,
+                () -> controller.registrarVenda("DEF456", "11122233344", "V001",
+                        new BigDecimal("125000.00"), LocalDate.now()), "reservado");
+
+        assertEquals(1, controller.listarVendas().size());
+        assertEquals("Ana Silva", controller.listarVendas().get(0).getCliente().getNome());
+        assertEquals(StatusVeiculo.RESERVADO,
+                veiculoController.buscarPorChassi("DEF456").getStatus());
+        assertEquals(List.of(), chamadas);
     }
 
     @Test
