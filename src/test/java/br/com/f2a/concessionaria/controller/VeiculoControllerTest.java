@@ -55,4 +55,48 @@ class VeiculoControllerTest {
         return new Veiculo(chassi, marca, modelo, categoria, combustivel, "Preto",
                 2025, 2025, BigDecimal.ZERO, new BigDecimal("100000"));
     }
+
+    @Test
+    void deveCadastrarFormularioComValoresBrasileirosEOpcionaisVazios() {
+        cadastrarFormulario("NOVO1", "2025", "45.000,00", "", "");
+
+        Veiculo salvo = controller.buscarPorChassi("NOVO1");
+        assertEquals(new BigDecimal("45000.00"), salvo.getValorCompra());
+        assertEquals(0, salvo.getQuilometragem());
+        assertEquals(3, controller.total());
+    }
+
+    @Test
+    void devePreencherPlacaEQuilometragemPeloFormulario() {
+        cadastrarFormulario("NOVO1", "2025", "45000", " ABC1D23 ", "1500");
+
+        Veiculo salvo = controller.buscarPorChassi("NOVO1");
+        assertEquals("ABC1D23", salvo.getPlaca());
+        assertEquals(1500, salvo.getQuilometragem());
+    }
+
+    @Test
+    void naoDeveSalvarFormularioComAnoOuValorInvalido() {
+        assertThrows(IllegalArgumentException.class,
+                () -> cadastrarFormulario("NOVO1", "abc", "45000", "", ""));
+        assertThrows(IllegalArgumentException.class,
+                () -> cadastrarFormulario("NOVO1", "2025", "abc", "", ""));
+        assertEquals(2, controller.total());
+    }
+
+    @Test
+    void deveManterValidacaoDeChassiEPlacaNoFormulario() {
+        cadastrarFormulario("NOVO1", "2025", "45000", "ABC1D23", "");
+        assertThrows(IllegalArgumentException.class,
+                () -> cadastrarFormulario("NOVO1", "2025", "45000", "", ""));
+        assertThrows(IllegalArgumentException.class,
+                () -> cadastrarFormulario("NOVO2", "2025", "45000", "ABC1D23", ""));
+        assertEquals(3, controller.total());
+    }
+
+    private void cadastrarFormulario(String chassi, String ano, String compra,
+            String placa, String quilometragem) {
+        controller.cadastrarFormulario(chassi, "F2A", "City", CategoriaVeiculo.SEDA,
+                Combustivel.FLEX, "Preto", ano, "2025", compra, "60000", placa, quilometragem);
+    }
 }

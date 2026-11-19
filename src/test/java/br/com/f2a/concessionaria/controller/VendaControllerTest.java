@@ -22,6 +22,32 @@ import br.com.f2a.concessionaria.repository.VendedorRepository;
 
 class VendaControllerTest {
 
+    @Test
+    void deveRegistrarVendaComValorEDataDoFormulario() {
+        var venda = controller.registrarVendaFormulario("ABC123", "12345678900", "V001",
+                "R$ 120.000,00", "01/11/2026");
+
+        assertEquals(new BigDecimal("120000.00"), venda.getValor());
+        assertEquals(LocalDate.of(2026, 11, 1), venda.getData());
+        assertEquals(1, controller.listarVendas().size());
+        assertEquals(StatusVeiculo.VENDIDO,
+                veiculoController.buscarPorChassi("ABC123").getStatus());
+    }
+
+    @Test
+    void naoDeveAlterarEstoqueQuandoFormularioTemValorOuDataInvalida() {
+        assertThrows(IllegalArgumentException.class,
+                () -> controller.registrarVendaFormulario("ABC123", "12345678900", "V001",
+                        "abc", "01/11/2026"));
+        assertThrows(IllegalArgumentException.class,
+                () -> controller.registrarVendaFormulario("ABC123", "12345678900", "V001",
+                        "120000", "31/02/2026"));
+
+        assertEquals(0, controller.listarVendas().size());
+        assertEquals(StatusVeiculo.DISPONIVEL,
+                veiculoController.buscarPorChassi("ABC123").getStatus());
+    }
+
     private VeiculoController veiculoController;
     private ClienteController clienteController;
     private VendedorController vendedorController;
