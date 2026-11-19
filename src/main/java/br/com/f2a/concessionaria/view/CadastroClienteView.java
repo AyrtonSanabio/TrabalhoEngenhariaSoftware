@@ -79,11 +79,11 @@ public class CadastroClienteView extends JPanel {
 
     private void cadastrar() {
         try {
-            controller.cadastrarCliente(campoNome.getText(), campoCpf.getText(),
+            var resultado = controller.cadastrarCliente(campoNome.getText(), campoCpf.getText(),
                     campoTelefone.getText(), campoEmail.getText());
             limparCampos();
-            mensagem.setForeground(TemaVisual.VERDE_SUCESSO);
-            mensagem.setText("Cliente cadastrado com sucesso!");
+            TemaVisual.mostrarResultado(mensagem, resultado,
+                    "Cliente cadastrado com sucesso!", "Cliente cadastrado");
         } catch (IllegalArgumentException erro) {
             // Preserva os campos para o usuario corrigir os dados.
             mensagem.setForeground(TemaVisual.VERMELHO_ERRO);

@@ -11,6 +11,7 @@ import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Venda;
 import br.com.f2a.concessionaria.model.Vendedor;
+import br.com.f2a.concessionaria.repository.ResultadoGravacao;
 import br.com.f2a.concessionaria.repository.VendaRepositorio;
 import br.com.f2a.concessionaria.util.ConversorData;
 import br.com.f2a.concessionaria.util.ConversorMonetario;
@@ -32,14 +33,18 @@ public class VendaController {
         this.repositorio = repositorio;
     }
 
-    public Venda registrarVendaFormulario(String chassi, String cpfCliente,
+    public ResultadoGravacao registrarVendaFormulario(String chassi, String cpfCliente,
             String codigoVendedor, String valor, String data) {
         BigDecimal valorConvertido = ConversorMonetario.converter(valor);
         LocalDate dataConvertida = ConversorData.converter(data, "Data");
         return registrarVenda(chassi, cpfCliente, codigoVendedor, valorConvertido, dataConvertida);
     }
 
-    public Venda registrarVenda(String chassi, String cpfCliente, String codigoVendedor,
+    /**
+     * Registra a venda na memoria e devolve se ela tambem chegou ao arquivo.
+     * A venda consultada depois fica disponivel em listarVendas().
+     */
+    public ResultadoGravacao registrarVenda(String chassi, String cpfCliente, String codigoVendedor,
                                 BigDecimal valor, LocalDate data) {
         Veiculo veiculo = veiculoController.buscarPorChassi(chassi);
         if (veiculo == null) {
@@ -62,8 +67,7 @@ public class VendaController {
         }
 
         Venda venda = new Venda(cliente, veiculo, vendedor, valor, data);
-        repositorio.salvar(venda);
-        return venda;
+        return repositorio.salvar(venda);
     }
 
     public List<Venda> listarVendas() {

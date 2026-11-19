@@ -1,6 +1,8 @@
 package br.com.f2a.concessionaria.repository;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
@@ -84,6 +86,36 @@ class ExportadorTxtTest {
         // A venda regrava todos os arquivos, entao o status ja sai atualizado.
         assertTrue(ler(pasta, "veiculos.txt").get(1).contains(";Vendido;"),
                 ler(pasta, "veiculos.txt").get(1));
+    }
+
+    @Test
+    void deveAvisarQuandoNaoConsegueGravarEManterCadastroNaMemoria() throws IOException {
+        // Um arquivo comum no lugar da pasta faz a criacao da pasta falhar,
+        // simulando disco sem permissao.
+        Path naoEPasta = Files.createTempFile("f2a-dados", ".txt");
+        ClienteRepository clientes = new ClienteRepository();
+        new ExportadorTxt(naoEPasta, new VeiculoRepository(), clientes,
+                new VendedorRepository(), new VendaRepositorio()).ativar();
+        ClienteController controller = new ClienteController(clientes);
+
+        ResultadoGravacao resultado = controller.cadastrarCliente("Ana Silva", "12345678900",
+                null, null);
+
+        assertFalse(resultado.isGravado());
+        assertNotNull(resultado.getMotivo());
+        assertTrue(resultado.avisoDeFalha("Cliente cadastrado").contains("apenas na memória"));
+        assertEquals(1, controller.listarClientes().size(), "cadastro continua na memoria");
+    }
+
+    @Test
+    void deveInformarSucessoQuandoGrava() throws IOException {
+        Path pasta = Files.createTempDirectory("f2a-dados");
+        ClienteRepository clientes = new ClienteRepository();
+        new ExportadorTxt(pasta, new VeiculoRepository(), clientes,
+                new VendedorRepository(), new VendaRepositorio()).ativar();
+
+        assertTrue(new ClienteController(clientes)
+                .cadastrarCliente("Ana Silva", "12345678900", null, null).isGravado());
     }
 
     private static List<String> ler(Path pasta, String arquivo) throws IOException {

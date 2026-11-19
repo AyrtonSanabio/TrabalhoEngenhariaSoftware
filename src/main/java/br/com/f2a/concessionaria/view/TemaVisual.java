@@ -9,6 +9,8 @@ import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.border.Border;
 
+import br.com.f2a.concessionaria.repository.ResultadoGravacao;
+
 /**
  * Paleta de cores e fontes do sistema, tiradas da identidade visual da F2A.
  *
@@ -35,6 +37,29 @@ public final class TemaVisual {
 
     // Fontes. Se "Segoe UI" nao existir, o Java troca pela padrao sozinho.
     private static final String FAMILIA = "Segoe UI";
+
+    /**
+     * Mostra no rotulo o resultado de um salvamento.
+     *
+     * Gravou no arquivo: mensagem de sucesso em verde. Ficou so na memoria:
+     * aviso em vermelho, sem dizer que foi salvo. O aviso e longo, entao vai
+     * em HTML com largura fixa para quebrar em linhas em vez de ser cortado
+     * com "..." no rodape.
+     *
+     * @param sucesso       texto quando gravou, ex.: "Cliente cadastrado com sucesso!"
+     * @param acaoConcluida o que deu certo na memoria, ex.: "Cliente cadastrado"
+     */
+    public static void mostrarResultado(JLabel rotulo, ResultadoGravacao resultado,
+            String sucesso, String acaoConcluida) {
+        if (resultado.isGravado()) {
+            rotulo.setForeground(VERDE_SUCESSO);
+            rotulo.setText(sucesso);
+        } else {
+            rotulo.setForeground(VERMELHO_ERRO);
+            rotulo.setText("<html><div style='width:420px'>"
+                    + resultado.avisoDeFalha(acaoConcluida) + "</div></html>");
+        }
+    }
 
     public static Font fonteTitulo(float tamanho) {
         return new Font(FAMILIA, Font.BOLD, (int) tamanho);

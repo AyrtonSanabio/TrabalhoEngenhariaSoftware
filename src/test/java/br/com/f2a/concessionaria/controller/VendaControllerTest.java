@@ -24,8 +24,9 @@ class VendaControllerTest {
 
     @Test
     void deveRegistrarVendaComValorEDataDoFormulario() {
-        var venda = controller.registrarVendaFormulario("ABC123", "12345678900", "V001",
+        controller.registrarVendaFormulario("ABC123", "12345678900", "V001",
                 "R$ 120.000,00", "01/11/2026");
+        var venda = controller.listarVendas().get(0);
 
         assertEquals(new BigDecimal("120000.00"), venda.getValor());
         assertEquals(LocalDate.of(2026, 11, 1), venda.getData());
