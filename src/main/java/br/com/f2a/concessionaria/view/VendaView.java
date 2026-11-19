@@ -4,7 +4,6 @@ import java.awt.BorderLayout;
 import java.awt.GridLayout;
 import java.math.BigDecimal;
 import java.text.NumberFormat;
-import java.time.LocalDate;
 import java.util.Locale;
 
 import javax.swing.BorderFactory;
@@ -17,8 +16,6 @@ import br.com.f2a.concessionaria.controller.VendaController;
 import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Vendedor;
-import br.com.f2a.concessionaria.util.ConversorData;
-import br.com.f2a.concessionaria.util.ConversorMonetario;
 
 public class VendaView extends JPanel {
 
@@ -88,10 +85,8 @@ public class VendaView extends JPanel {
 
     private void registrar() {
         try {
-            BigDecimal valor = ConversorMonetario.converter(campoValor.getText());
-            LocalDate data = ConversorData.converter(campoData.getText(), "Data");
-            controller.registrarVenda(campoChassi.getText(), campoCpf.getText(),
-                    campoCodigo.getText(), valor, data);
+            controller.registrarVendaFormulario(campoChassi.getText(), campoCpf.getText(),
+                    campoCodigo.getText(), campoValor.getText(), campoData.getText());
             // Venda concluida: limpa o formulario para a proxima. A mensagem
             // vem depois porque limpar() tambem apaga o texto dela.
             limpar();

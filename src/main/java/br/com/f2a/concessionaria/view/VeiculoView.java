@@ -8,7 +8,6 @@ import java.awt.FlowLayout;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
-import java.math.BigDecimal;
 
 import javax.swing.BorderFactory;
 import javax.swing.DefaultListCellRenderer;
@@ -25,8 +24,6 @@ import javax.swing.ListCellRenderer;
 import br.com.f2a.concessionaria.controller.VeiculoController;
 import br.com.f2a.concessionaria.model.CategoriaVeiculo;
 import br.com.f2a.concessionaria.model.Combustivel;
-import br.com.f2a.concessionaria.model.Veiculo;
-import br.com.f2a.concessionaria.util.ConversorMonetario;
 
 /**
  * Tela de cadastro de veiculo.
@@ -221,48 +218,22 @@ public class VeiculoView extends JPanel {
 
 
     // Acao do botao Cadastrar
-    // Monta o veiculo com o que foi digitado e manda o controller cadastrar.
     private void cadastrar() {
         try {
-            Veiculo veiculo = new Veiculo(
-                    campoChassi.getText(),
-                    campoMarca.getText(),
-                    campoModelo.getText(),
+            controller.cadastrarFormulario(
+                    campoChassi.getText(), campoMarca.getText(), campoModelo.getText(),
                     (CategoriaVeiculo) comboCategoria.getSelectedItem(),
-                    (Combustivel) comboCombustivel.getSelectedItem(),
-                    campoCor.getText(),
-                    lerInteiro(campoAnoFabricacao, "Ano de fabricacao"),
-                    lerInteiro(campoAnoModelo, "Ano do modelo"),
-                    lerValor(campoValorCompra, "Valor de compra"),
-                    lerValor(campoValorVenda, "Valor de venda"));
-
-            // Placa em branco significa veiculo zero km: fica nula de
-            // proposito, e o controller sabe que nulo nao conta como duplicado.
-            String placa = campoPlaca.getText().trim();
-            if (!placa.isEmpty()) {
-                veiculo.setPlaca(placa);
-            }
-
-            // Quilometragem em branco vale zero, sem obrigar a digitar. O
-            // construtor do Veiculo ja inicia em zero, entao so mexe se veio
-            // algum numero.
-            String quilometragem = campoQuilometragem.getText().trim();
-            if (!quilometragem.isEmpty()) {
-                veiculo.setQuilometragem(lerInteiro(campoQuilometragem, "Quilometragem"));
-            }
-
-            controller.cadastrar(veiculo);
-
+                    (Combustivel) comboCombustivel.getSelectedItem(), campoCor.getText(),
+                    campoAnoFabricacao.getText(), campoAnoModelo.getText(),
+                    campoValorCompra.getText(), campoValorVenda.getText(),
+                    campoPlaca.getText(), campoQuilometragem.getText());
             exibirSucesso("Veiculo cadastrado!");
             limparFormulario();
-
         } catch (IllegalArgumentException erro) {
             exibirErro(erro.getMessage());
             avisarErro(erro.getMessage());
         }
     }
-
-
     // Alerta de erro
     private void avisarErro(String mensagem) {
         Color cor = TemaVisual.VERMELHO_ERRO;
@@ -279,32 +250,6 @@ public class VeiculoView extends JPanel {
 
         JOptionPane.showMessageDialog(this, corpo, "Nao foi possivel cadastrar",
                 JOptionPane.ERROR_MESSAGE);
-    }
-
-    // Leitura e conversao dos campos
-        /**
-     * Converte o texto em inteiro, trocando a mensagem tecnica do Java por
-     * uma que faca sentido para quem esta usando o sistema.
-     */
-    private int lerInteiro(JTextField campo, String nomeDoCampo) {
-        try {
-            return Integer.parseInt(campo.getText().trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(nomeDoCampo + ": digite apenas numeros.");
-        }
-    }
-
-    /**
-     * Converte o texto em valor monetario reaproveitando o ConversorMonetario
-     * do pacote util, entao aceita "45000", "45.000,00" e "R$ 45.000,00".
-     */
-    private BigDecimal lerValor(JTextField campo, String nomeDoCampo) {
-        try {
-            return ConversorMonetario.converter(campo.getText().trim());
-        } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(
-                    nomeDoCampo + ": valor invalido. Exemplos: 45000 ou 45.000,00");
-        }
     }
 
     // Mensagens do rodape e limpeza

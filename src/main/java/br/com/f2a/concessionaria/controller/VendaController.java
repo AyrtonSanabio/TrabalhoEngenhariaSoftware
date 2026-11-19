@@ -12,6 +12,8 @@ import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Venda;
 import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.repository.VendaRepositorio;
+import br.com.f2a.concessionaria.util.ConversorData;
+import br.com.f2a.concessionaria.util.ConversorMonetario;
 import br.com.f2a.concessionaria.util.NormalizadorTexto;
 import br.com.f2a.concessionaria.util.ValidadorPeriodo;
 
@@ -28,6 +30,13 @@ public class VendaController {
         this.clienteController = clienteController;
         this.vendedorController = vendedorController;
         this.repositorio = repositorio;
+    }
+
+    public Venda registrarVendaFormulario(String chassi, String cpfCliente,
+            String codigoVendedor, String valor, String data) {
+        BigDecimal valorConvertido = ConversorMonetario.converter(valor);
+        LocalDate dataConvertida = ConversorData.converter(data, "Data");
+        return registrarVenda(chassi, cpfCliente, codigoVendedor, valorConvertido, dataConvertida);
     }
 
     public Venda registrarVenda(String chassi, String cpfCliente, String codigoVendedor,
