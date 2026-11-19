@@ -220,14 +220,17 @@ public class VeiculoView extends JPanel {
     // Acao do botao Cadastrar
     private void cadastrar() {
         try {
-            controller.cadastrarFormulario(
+            var resultado = controller.cadastrarFormulario(
                     campoChassi.getText(), campoMarca.getText(), campoModelo.getText(),
                     (CategoriaVeiculo) comboCategoria.getSelectedItem(),
                     (Combustivel) comboCombustivel.getSelectedItem(), campoCor.getText(),
                     campoAnoFabricacao.getText(), campoAnoModelo.getText(),
                     campoValorCompra.getText(), campoValorVenda.getText(),
                     campoPlaca.getText(), campoQuilometragem.getText());
-            exibirSucesso("Veiculo cadastrado!");
+            TemaVisual.mostrarResultado(rotuloMensagem, resultado,
+                    "Veiculo cadastrado!", "Veiculo cadastrado");
+            rotuloTotal.setText("Cadastrados: " + controller.total());
+            atualizarRodape();
             limparFormulario();
         } catch (IllegalArgumentException erro) {
             exibirErro(erro.getMessage());
@@ -253,13 +256,6 @@ public class VeiculoView extends JPanel {
     }
 
     // Mensagens do rodape e limpeza
-    private void exibirSucesso(String mensagem) {
-        rotuloMensagem.setForeground(TemaVisual.VERDE_SUCESSO);
-        rotuloMensagem.setText(mensagem);
-        rotuloTotal.setText("Cadastrados: " + controller.total());
-        atualizarRodape();
-    }
-
     private void exibirErro(String mensagem) {
         rotuloMensagem.setForeground(TemaVisual.VERMELHO_ERRO);
         rotuloMensagem.setText(mensagem);

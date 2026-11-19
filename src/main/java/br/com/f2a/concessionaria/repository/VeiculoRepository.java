@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.util.NormalizadorTexto;
@@ -23,11 +24,11 @@ public class VeiculoRepository {
      */
     private final Map<String, Veiculo> veiculosPorChassi = new LinkedHashMap<>();
 
-    // O que fazer depois de cada salvar(). Por padrao nada; o Main liga a
-    // gravacao em .txt aqui.
-    private Runnable aoSalvar = () -> { };
+    // O que fazer depois de cada salvar(). Por padrao nada (os dados ficam so
+    // na memoria e nao ha o que falhar); o Main liga a gravacao em .txt aqui.
+    private Supplier<ResultadoGravacao> aoSalvar = () -> ResultadoGravacao.SUCESSO;
 
-    public void aoSalvar(Runnable acao) {
+    public void aoSalvar(Supplier<ResultadoGravacao> acao) {
         this.aoSalvar = acao;
     }
 
@@ -36,13 +37,13 @@ public class VeiculoRepository {
         return NormalizadorTexto.normalizar(chassi);
     }
 
-    public void salvar(Veiculo veiculo) {
+    public ResultadoGravacao salvar(Veiculo veiculo) {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veiculo nao informado.");
         }
 
         veiculosPorChassi.put(chave(veiculo.getChassi()), veiculo);
-        aoSalvar.run();
+        return aoSalvar.get();
     }
 
     public boolean existePorChassi(String chassi) {

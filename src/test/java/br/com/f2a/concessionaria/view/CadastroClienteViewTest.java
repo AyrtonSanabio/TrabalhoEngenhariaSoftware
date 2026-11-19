@@ -10,6 +10,7 @@ import javax.swing.*;
 import org.junit.jupiter.api.Test;
 import br.com.f2a.concessionaria.controller.ClienteController;
 import br.com.f2a.concessionaria.repository.ClienteRepository;
+import br.com.f2a.concessionaria.repository.ResultadoGravacao;
 
 class CadastroClienteViewTest {
     @Test
@@ -43,6 +44,25 @@ class CadastroClienteViewTest {
                     .map(JLabel.class::cast).anyMatch(l -> "Nenhum cliente encontrado.".equals(l.getText())));
             botao(consulta, "Listar todos").doClick();
             assertEquals(1, tabela.getRowCount());
+        });
+    }
+
+    @Test
+    void deveAvisarQuandoClienteFicaSoNaMemoria() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            ClienteRepository repository = new ClienteRepository();
+            repository.aoSalvar(() -> ResultadoGravacao.falha("Acesso negado"));
+            ClienteController controller = new ClienteController(repository);
+            CadastroClienteView view = new CadastroClienteView(controller);
+            campo(view, "nome").setText("Ana");
+            campo(view, "cpf").setText("12345678900");
+            botao(view, "Cadastrar").doClick();
+            String texto = mensagem(view).getText();
+            assertFalse(texto.contains("sucesso"), texto);
+            assertTrue(texto.contains("apenas na memória"), texto);
+            assertTrue(texto.contains("perdido ao fechar"), texto);
+            assertEquals(TemaVisual.VERMELHO_ERRO, mensagem(view).getForeground());
+            assertNotNull(controller.buscarClientePorCpf("12345678900"));
         });
     }
 
