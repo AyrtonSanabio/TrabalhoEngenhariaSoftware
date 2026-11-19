@@ -85,14 +85,15 @@ public class VendaView extends JPanel {
 
     private void registrar() {
         try {
-            controller.registrarVendaFormulario(campoChassi.getText(), campoCpf.getText(),
-                    campoCodigo.getText(), campoValor.getText(), campoData.getText());
+            var resultado = controller.registrarVendaFormulario(campoChassi.getText(),
+                    campoCpf.getText(), campoCodigo.getText(), campoValor.getText(),
+                    campoData.getText());
             // Venda concluida: limpa o formulario para a proxima. A mensagem
             // vem depois porque limpar() tambem apaga o texto dela.
             limpar();
             campoChassi.requestFocusInWindow();
-            mensagem.setForeground(TemaVisual.VERDE_SUCESSO);
-            mensagem.setText("Venda registrada com sucesso!");
+            TemaVisual.mostrarResultado(mensagem, resultado,
+                    "Venda registrada com sucesso!", "Venda registrada");
         } catch (RuntimeException erro) {
             mensagem.setForeground(TemaVisual.VERMELHO_ERRO);
             mensagem.setText(erro.getMessage());

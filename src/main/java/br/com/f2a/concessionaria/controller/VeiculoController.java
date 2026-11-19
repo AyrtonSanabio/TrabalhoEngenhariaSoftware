@@ -9,6 +9,7 @@ import br.com.f2a.concessionaria.model.CategoriaVeiculo;
 import br.com.f2a.concessionaria.model.Combustivel;
 import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
+import br.com.f2a.concessionaria.repository.ResultadoGravacao;
 import br.com.f2a.concessionaria.repository.VeiculoRepository;
 import br.com.f2a.concessionaria.util.ConversorMonetario;
 import br.com.f2a.concessionaria.util.NormalizadorTexto;
@@ -36,8 +37,10 @@ public class VeiculoController {
      * Cadastra o veiculo depois de conferir que chassi e placa nao se repetem.
      *
      * As REGRAS continuam aqui; o armazenamento foi para o repositorio.
+     *
+     * @return se o veiculo tambem foi gravado no arquivo, alem da memoria
      */
-    public void cadastrarFormulario(String chassi, String marca, String modelo,
+    public ResultadoGravacao cadastrarFormulario(String chassi, String marca, String modelo,
             CategoriaVeiculo categoria, Combustivel combustivel, String cor,
             String anoFabricacao, String anoModelo, String valorCompra,
             String valorVenda, String placa, String quilometragem) {
@@ -52,7 +55,7 @@ public class VeiculoController {
         if (!NormalizadorTexto.estaVazio(quilometragem)) {
             veiculo.setQuilometragem(lerInteiro(quilometragem, "Quilometragem"));
         }
-        cadastrar(veiculo);
+        return cadastrar(veiculo);
     }
 
     private int lerInteiro(String texto, String campo) {
@@ -72,7 +75,7 @@ public class VeiculoController {
         }
     }
 
-    public void cadastrar(Veiculo veiculo) {
+    public ResultadoGravacao cadastrar(Veiculo veiculo) {
         if (veiculo == null) {
             throw new IllegalArgumentException("Veiculo nao informado.");
         }
@@ -88,7 +91,7 @@ public class VeiculoController {
             throw new IllegalArgumentException("Placa duplicada!");
         }
 
-        repository.salvar(veiculo);
+        return repository.salvar(veiculo);
     }
 
     /**

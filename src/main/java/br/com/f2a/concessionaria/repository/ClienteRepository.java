@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.function.Supplier;
 
 import br.com.f2a.concessionaria.model.Cliente;
 
@@ -16,11 +17,11 @@ public class ClienteRepository {
      */
     private final Map<String, Cliente> clientesPorCpf = new LinkedHashMap<>();
 
-    // O que fazer depois de cada salvar(). Por padrao nada; o Main liga a
-    // gravacao em .txt aqui.
-    private Runnable aoSalvar = () -> { };
+    // O que fazer depois de cada salvar(). Por padrao nada (os dados ficam so
+    // na memoria e nao ha o que falhar); o Main liga a gravacao em .txt aqui.
+    private Supplier<ResultadoGravacao> aoSalvar = () -> ResultadoGravacao.SUCESSO;
 
-    public void aoSalvar(Runnable acao) {
+    public void aoSalvar(Supplier<ResultadoGravacao> acao) {
         this.aoSalvar = acao;
     }
 
@@ -33,7 +34,7 @@ public class ClienteRepository {
         return clientesPorCpf.containsKey(cpf.trim());
     }
 
-    public void salvar(Cliente cliente) {
+    public ResultadoGravacao salvar(Cliente cliente) {
         if (cliente == null) {
             throw new IllegalArgumentException("Cliente não informado!");
         }
@@ -46,7 +47,7 @@ public class ClienteRepository {
 
         // Inserção do objeto na hash
         clientesPorCpf.put(cpf, cliente);
-        aoSalvar.run();
+        return aoSalvar.get();
     }
 
     public Cliente buscarPorCpf(String cpf) {
