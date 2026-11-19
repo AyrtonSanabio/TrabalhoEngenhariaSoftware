@@ -14,6 +14,7 @@ import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import br.com.f2a.concessionaria.controller.ClienteController;
 import br.com.f2a.concessionaria.controller.VeiculoController;
@@ -116,6 +117,73 @@ class ExportadorTxtTest {
 
         assertTrue(new ClienteController(clientes)
                 .cadastrarCliente("Ana Silva", "12345678900", null, null).isGravado());
+    }
+
+    // -----------------------------------------------------------------
+    // Falha de escrita provocada de forma deterministica: uma PASTA com o
+    // nome do arquivo .txt. Gravar por cima de uma pasta falha em qualquer
+    // sistema operacional, ate rodando como administrador, ao contrario de
+    // marcar o arquivo como somente leitura.
+    // -----------------------------------------------------------------
+
+    @Test
+    void todosOsCadastrosSinalizamFalhaQuandoOArquivoNaoPodeSerEscrito(@TempDir Path pasta)
+            throws IOException {
+        Files.createDirectories(pasta.resolve("vendas.txt"));
+        VeiculoRepository veiculos = new VeiculoRepository();
+        ClienteRepository clientes = new ClienteRepository();
+        VendedorRepository vendedores = new VendedorRepository();
+        VendaRepositorio vendas = new VendaRepositorio();
+        new ExportadorTxt(pasta, veiculos, clientes, vendedores, vendas).ativar();
+        VeiculoController veiculoController = new VeiculoController(veiculos);
+        ClienteController clienteController = new ClienteController(clientes);
+        VendedorController vendedorController = new VendedorController(vendedores);
+        VendaController vendaController = new VendaController(veiculoController,
+                clienteController, vendedorController, vendas);
+
+        assertFalse(veiculoController.cadastrar(corolla("ABC123")).isGravado(), "veiculo");
+        assertFalse(clienteController.cadastrarCliente("Ana Silva", "12345678900", null, null)
+                .isGravado(), "cliente");
+        assertFalse(vendedorController.cadastrarVendedor("V001", "Carlos Souza", "98765432100",
+                null, null, "1500", "2").isGravado(), "vendedor");
+        ResultadoGravacao venda = vendaController.registrarVenda("ABC123", "12345678900", "V001",
+                new BigDecimal("120000.00"), LocalDate.of(2026, 10, 15));
+        assertFalse(venda.isGravado(), "venda");
+        assertTrue(venda.getMotivo().contains("vendas.txt"), venda.getMotivo());
+
+        // Nada foi desfeito: tudo continua utilizavel na memoria.
+        assertEquals(1, veiculoController.total());
+        assertEquals(1, clienteController.listarClientes().size());
+        assertEquals(1, vendedorController.total());
+        assertEquals(1, vendaController.listarVendas().size());
+    }
+
+    @Test
+    void voltaAGravarQuandoOProblemaEResolvido(@TempDir Path pasta) throws IOException {
+        Path bloqueio = Files.createDirectories(pasta.resolve("clientes.txt"));
+        ClienteRepository clientes = new ClienteRepository();
+        new ExportadorTxt(pasta, new VeiculoRepository(), clientes,
+                new VendedorRepository(), new VendaRepositorio()).ativar();
+        ClienteController controller = new ClienteController(clientes);
+
+        assertFalse(controller.cadastrarCliente("Ana Silva", "12345678900", null, null)
+                .isGravado());
+
+        Files.delete(bloqueio);
+        assertTrue(controller.cadastrarCliente("Bruno Lima", "11122233344", null, null)
+                .isGravado());
+
+        // O arquivo e regravado por inteiro, entao a cliente que tinha ficado
+        // so na memoria tambem chega ao disco.
+        List<String> linhas = ler(pasta, "clientes.txt");
+        assertEquals(3, linhas.size());
+        assertTrue(linhas.get(1).startsWith("Ana Silva;"), linhas.get(1));
+        assertTrue(linhas.get(2).startsWith("Bruno Lima;"), linhas.get(2));
+    }
+
+    private static Veiculo corolla(String chassi) {
+        return new Veiculo(chassi, "Toyota", "Corolla", CategoriaVeiculo.SEDA, Combustivel.FLEX,
+                "Prata", 2025, 2026, new BigDecimal("100000.00"), new BigDecimal("120000.00"));
     }
 
     private static List<String> ler(Path pasta, String arquivo) throws IOException {
