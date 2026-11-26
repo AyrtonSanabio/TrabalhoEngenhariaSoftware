@@ -13,6 +13,7 @@ import org.junit.jupiter.api.Test;
 import br.com.f2a.concessionaria.model.CategoriaVeiculo;
 import br.com.f2a.concessionaria.model.Combustivel;
 import br.com.f2a.concessionaria.model.ResumoComissao;
+import br.com.f2a.concessionaria.model.ResumoVendas;
 import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Vendedor;
@@ -128,6 +129,25 @@ class VendaControllerTest {
 
         assertEquals(1, resumo.getQuantidadeVendas());
         assertEquals(new BigDecimal("1000.00"), resumo.getTotalComissao());
+    }
+
+    @Test
+    void deveResumirSomenteVendasDoPeriodoIncluindoAsDatasLimite() {
+        veiculoController.cadastrar(novoVeiculo("DEF456"));
+        veiculoController.cadastrar(novoVeiculo("GHI789"));
+
+        controller.registrarVenda("ABC123", "12345678900", "V001",
+                new BigDecimal("100000.00"), LocalDate.of(2026, 5, 1));
+        controller.registrarVenda("DEF456", "12345678900", "V001",
+                new BigDecimal("50000.00"), LocalDate.of(2026, 5, 31));
+        controller.registrarVenda("GHI789", "12345678900", "V001",
+                new BigDecimal("80000.00"), LocalDate.of(2026, 6, 1));
+
+        ResumoVendas resumo = controller.consultarResumoVendas(
+                LocalDate.of(2026, 5, 1), LocalDate.of(2026, 5, 31));
+
+        assertEquals(2, resumo.getQuantidadeVendas());
+        assertEquals(new BigDecimal("150000.00"), resumo.getTotalVendido());
     }
 
     @Test
