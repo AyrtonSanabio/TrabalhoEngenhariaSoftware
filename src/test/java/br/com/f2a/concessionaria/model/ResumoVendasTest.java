@@ -3,11 +3,15 @@ package br.com.f2a.concessionaria.model;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
 
 import org.junit.jupiter.api.Test;
 
 class ResumoVendasTest {
+
+    private final Cliente cliente = new Cliente("Ana Silva", "12345678900");
+    private final Vendedor vendedor = new Vendedor("V001", "Carlos Souza", "98765432100");
 
     @Test
     void resumoSemVendasTemQuantidadeETotalZerados() {
@@ -15,5 +19,21 @@ class ResumoVendasTest {
 
         assertEquals(0, resumo.getQuantidadeVendas());
         assertEquals(BigDecimal.ZERO, resumo.getTotalVendido());
+    }
+
+    @Test
+    void resumoDeUmaVendaInformaQuantidadeEValor() {
+        ResumoVendas resumo = new ResumoVendas(List.of(venda("ABC123", "120000.00")));
+
+        assertEquals(1, resumo.getQuantidadeVendas());
+        assertEquals(new BigDecimal("120000.00"), resumo.getTotalVendido());
+    }
+
+    private Venda venda(String chassi, String valor) {
+        Veiculo veiculo = new Veiculo(chassi, "Toyota", "Corolla", CategoriaVeiculo.SEDA,
+                Combustivel.FLEX, "Prata", 2025, 2026,
+                new BigDecimal("90000.00"), new BigDecimal(valor));
+        return new Venda(cliente, veiculo, vendedor, new BigDecimal(valor),
+                LocalDate.of(2026, 5, 8));
     }
 }
