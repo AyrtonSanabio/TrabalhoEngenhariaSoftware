@@ -7,6 +7,7 @@ import java.util.List;
 
 import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.model.ResumoComissao;
+import br.com.f2a.concessionaria.model.ResumoVendas;
 import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Venda;
@@ -115,6 +116,11 @@ public class VendaController {
             }
         }
         return resultado;
+    }
+
+    /** Consolida quantidade e valor total das vendas dentro do período. */
+    public ResumoVendas consultarResumoVendas(LocalDate inicio, LocalDate fim) {
+        return new ResumoVendas(listarVendasPorPeriodo(inicio, fim));
     }
 
     /**
