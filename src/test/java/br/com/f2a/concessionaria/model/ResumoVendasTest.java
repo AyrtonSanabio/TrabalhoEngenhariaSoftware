@@ -29,6 +29,17 @@ class ResumoVendasTest {
         assertEquals(new BigDecimal("120000.00"), resumo.getTotalVendido());
     }
 
+    @Test
+    void resumoDeVariasVendasSomaTodosOsValores() {
+        ResumoVendas resumo = new ResumoVendas(List.of(
+                venda("ABC123", "120000.00"),
+                venda("DEF456", "85000.50"),
+                venda("GHI789", "69999.50")));
+
+        assertEquals(3, resumo.getQuantidadeVendas());
+        assertEquals(new BigDecimal("275000.00"), resumo.getTotalVendido());
+    }
+
     private Venda venda(String chassi, String valor) {
         Veiculo veiculo = new Veiculo(chassi, "Toyota", "Corolla", CategoriaVeiculo.SEDA,
                 Combustivel.FLEX, "Prata", 2025, 2026,

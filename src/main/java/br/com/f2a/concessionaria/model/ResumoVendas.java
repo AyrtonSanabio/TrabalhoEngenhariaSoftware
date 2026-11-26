@@ -6,17 +6,24 @@ import java.util.List;
 /** Resultado consolidado de uma consulta de vendas. */
 public final class ResumoVendas {
 
-    private final Venda venda;
+    private final List<Venda> vendas;
+    private final BigDecimal totalVendido;
 
     public ResumoVendas(List<Venda> vendas) {
-        this.venda = vendas.isEmpty() ? null : vendas.get(0);
+        this.vendas = List.copyOf(vendas);
+
+        BigDecimal soma = BigDecimal.ZERO;
+        for (Venda venda : this.vendas) {
+            soma = soma.add(venda.getValor());
+        }
+        this.totalVendido = soma;
     }
 
     public int getQuantidadeVendas() {
-        return venda == null ? 0 : 1;
+        return vendas.size();
     }
 
     public BigDecimal getTotalVendido() {
-        return venda == null ? BigDecimal.ZERO : venda.getValor();
+        return totalVendido;
     }
 }
