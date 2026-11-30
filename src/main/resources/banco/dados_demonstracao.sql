@@ -1,0 +1,61 @@
+INSERT INTO clientes (cpf, nome, telefone, email) VALUES
+('11111111111', 'Ana Martins', '(31) 99911-1001', 'ana.martins@example.com'),
+('22222222222', 'Bruno Almeida', '(31) 99922-2002', 'bruno.almeida@example.com'),
+('33333333333', 'Carla Souza', '(31) 99933-3003', 'carla.souza@example.com'),
+('44444444444', 'Daniel Ribeiro', '(31) 99944-4004', 'daniel.ribeiro@example.com'),
+('55555555555', 'Elisa Nunes', '(31) 99955-5005', 'elisa.nunes@example.com'),
+('66666666666', 'Fabio Costa', '(31) 99966-6006', 'fabio.costa@example.com'),
+('77777777777', 'Gabriela Lima', '(31) 99977-7007', 'gabriela.lima@example.com'),
+('88888888888', 'Henrique Melo', '(31) 99988-8008', 'henrique.melo@example.com'),
+('99999999999', 'Isabela Rocha', '(31) 99999-9009', 'isabela.rocha@example.com'),
+('10101010101', 'Joao Freitas', '(31) 99810-1010', 'joao.freitas@example.com'),
+('12121212121', 'Karen Lopes', NULL, 'karen.lopes@example.com'),
+('13131313131', 'Lucas Barros', NULL, NULL);
+
+INSERT INTO vendedores (codigo, nome, cpf, telefone, email, salario_fixo_centavos, comissao_percentual, ativo) VALUES
+('V001', 'Marcos Silva', '20101010101', '(31) 98801-0001', 'marcos@f2a.example', 180000, 2.50, 1),
+('V002', 'Beatriz Gomes', '20202020202', '(31) 98802-0002', 'beatriz@f2a.example', 200000, 2.00, 1),
+('V003', 'Rafael Dias', '20303030303', '(31) 98803-0003', 'rafael@f2a.example', 170000, 3.00, 1),
+('V004', 'Juliana Alves', '20404040404', '(31) 98804-0004', 'juliana@f2a.example', 220000, 1.50, 1),
+('V005', 'Paulo Castro', '20505050505', '(31) 98805-0005', 'paulo@f2a.example', 190000, 2.20, 1),
+('V006', 'Renata Moura', '20606060606', '(31) 98806-0006', 'renata@f2a.example', 210000, 1.80, 1),
+('V007', 'Sergio Reis', '20707070707', '(31) 98807-0007', 'sergio@f2a.example', 160000, 3.20, 1),
+('V008', 'Talita Campos', '20808080808', '(31) 98808-0008', 'talita@f2a.example', 230000, 1.40, 1),
+('V009', 'Vinicius Araujo', '20909090909', '(31) 98809-0009', 'vinicius@f2a.example', 175000, 2.80, 1),
+('V010', 'Yasmin Teixeira', '21010101010', '(31) 98810-0010', 'yasmin@f2a.example', 205000, 2.10, 0);
+
+INSERT INTO veiculos (chassi, placa, marca, modelo, categoria, combustivel, cor, ano_fabricacao,
+    ano_modelo, quilometragem, valor_compra_centavos, preco_anunciado_centavos, situacao, data_entrada, observacao) VALUES
+('CHASSI-DEMO-00001', 'DEM1A01', 'Toyota', 'Corolla XEi', 'SEDA', 'FLEX', 'Prata', 2023, 2024, 18000, 11200000, 13290000, 'VENDIDO', '2025-01-10', NULL),
+('CHASSI-DEMO-00002', 'DEM2A02', 'Chevrolet', 'Onix LT', 'HATCH', 'FLEX', 'Branco', 2022, 2023, 32000, 6100000, 7490000, 'VENDIDO', '2025-02-15', NULL),
+('CHASSI-DEMO-00003', 'DEM3A03', 'Jeep', 'Compass', 'SUV', 'FLEX', 'Preto', 2024, 2025, 9000, 16200000, 18990000, 'VENDIDO', '2025-03-05', NULL),
+('CHASSI-DEMO-00004', 'DEM4A04', 'Toyota', 'Hilux SRV', 'PICAPE', 'DIESEL', 'Cinza', 2022, 2023, 54000, 19800000, 22990000, 'VENDIDO', '2025-04-12', 'Revisada'),
+('CHASSI-DEMO-00005', 'DEM5A05', 'Hyundai', 'HB20', 'HATCH', 'FLEX', 'Vermelho', 2023, 2024, 21000, 6500000, 7990000, 'VENDIDO', '2025-05-18', NULL),
+('CHASSI-DEMO-00006', 'DEM6A06', 'Honda', 'Civic EXL', 'SEDA', 'FLEX', 'Azul', 2021, 2022, 47000, 10800000, 12850000, 'VENDIDO', '2025-06-22', NULL),
+('CHASSI-DEMO-00007', 'DEM7A07', 'Nissan', 'Kicks', 'SUV', 'FLEX', 'Branco', 2023, 2024, 22000, 9600000, 11290000, 'VENDIDO', '2025-07-08', NULL),
+('CHASSI-DEMO-00008', 'DEM8A08', 'Volkswagen', 'T-Cross', 'SUV', 'FLEX', 'Cinza', 2024, 2025, 12000, 13800000, 15990000, 'VENDIDO', '2025-08-14', NULL),
+('CHASSI-DEMO-00009', 'DEM9A09', 'Fiat', 'Strada', 'PICAPE', 'FLEX', 'Prata', 2023, 2024, 15000, 9400000, 10890000, 'VENDIDO', '2025-09-03', NULL),
+('CHASSI-DEMO-00010', 'DEM0A10', 'Honda', 'CG 160', 'MOTOCICLETA', 'FLEX', 'Preto', 2024, 2024, 6500, 1450000, 1790000, 'VENDIDO', '2025-10-01', NULL),
+('CHASSI-DEMO-00011', 'DEM1B11', 'Volkswagen', 'Polo Track', 'HATCH', 'FLEX', 'Branco', 2025, 2025, 9000, 7200000, 8290000, 'VENDIDO', '2026-01-12', NULL),
+('CHASSI-DEMO-00012', NULL, 'BYD', 'Dolphin', 'HATCH', 'ELETRICO', 'Azul', 2026, 2026, 0, 12800000, 14980000, 'VENDIDO', '2026-02-05', 'Zero km'),
+('CHASSI-DEMO-00013', 'DEM3B13', 'Jeep', 'Renegade', 'SUV', 'FLEX', 'Verde', 2022, 2023, 38000, 8800000, 9990000, 'EM_MANUTENCAO', '2026-03-20', NULL),
+('CHASSI-DEMO-00014', 'DEM4B14', 'Volkswagen', 'Saveiro', 'UTILITARIO', 'FLEX', 'Branco', 2023, 2023, 29000, 6800000, 7850000, 'RESERVADO', '2026-04-01', NULL),
+('CHASSI-DEMO-00015', NULL, 'Chevrolet', 'Tracker', 'SUV', 'FLEX', 'Azul', 2026, 2026, 0, 13200000, 15190000, 'DISPONIVEL', '2026-05-22', 'Zero km'),
+('CHASSI-DEMO-00016', 'DEM6B16', 'Honda', 'HR-V', 'SUV', 'FLEX', 'Cinza', 2023, 2023, 36000, 11800000, 13450000, 'DISPONIVEL', '2026-06-03', NULL),
+('CHASSI-DEMO-00017', 'DEM7B17', 'Fiat', 'Toro', 'PICAPE', 'DIESEL', 'Vermelho', 2024, 2024, 28000, 13900000, 15890000, 'DISPONIVEL', '2026-07-10', NULL),
+('CHASSI-DEMO-00018', NULL, 'Volkswagen', 'Nivus', 'SUV', 'FLEX', 'Branco', 2026, 2026, 0, 12100000, 13990000, 'DISPONIVEL', '2026-08-18', 'Zero km');
+
+INSERT INTO vendas (cliente_cpf, veiculo_chassi, vendedor_codigo, valor_venda_centavos, data_venda,
+    comissao_percentual, valor_comissao_centavos) VALUES
+('11111111111', 'CHASSI-DEMO-00001', 'V001', 13000000, '2025-02-10', 2.50, 325000),
+('22222222222', 'CHASSI-DEMO-00002', 'V002', 7300000, '2025-03-23', 2.00, 146000),
+('33333333333', 'CHASSI-DEMO-00003', 'V003', 18500000, '2025-04-17', 3.00, 555000),
+('11111111111', 'CHASSI-DEMO-00004', 'V004', 22500000, '2025-05-11', 1.50, 337500),
+('44444444444', 'CHASSI-DEMO-00005', 'V005', 7800000, '2025-06-29', 2.20, 171600),
+('55555555555', 'CHASSI-DEMO-00006', 'V006', 12600000, '2025-08-05', 1.80, 226800),
+('66666666666', 'CHASSI-DEMO-00007', 'V007', 11000000, '2025-09-14', 3.20, 352000),
+('77777777777', 'CHASSI-DEMO-00008', 'V008', 15800000, '2025-10-21', 1.40, 221200),
+('22222222222', 'CHASSI-DEMO-00009', 'V009', 10700000, '2026-01-03', 2.80, 299600),
+('88888888888', 'CHASSI-DEMO-00010', 'V001', 1750000, '2026-02-26', 2.50, 43750),
+('33333333333', 'CHASSI-DEMO-00011', 'V002', 8100000, '2026-07-10', 2.00, 162000),
+('99999999999', 'CHASSI-DEMO-00012', 'V003', 14700000, '2026-10-10', 3.00, 441000);

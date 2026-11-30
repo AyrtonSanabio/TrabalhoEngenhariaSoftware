@@ -165,4 +165,37 @@ public class VeiculoController {
     private boolean contem(String valor, String busca) {
         return valor != null && valor.toLowerCase().contains(busca);
     }
+
+    public ResultadoGravacao atualizarFormulario(String chassi, String marca, String modelo,
+            CategoriaVeiculo categoria, Combustivel combustivel, String cor,
+            String anoFabricacao, String anoModelo, String valorCompra,
+            String valorVenda, String placa, String quilometragem, String observacao) {
+        Veiculo atual = buscarPorChassi(chassi);
+        if (atual == null) {
+            throw new IllegalArgumentException("Veículo não encontrado.");
+        }
+
+        Veiculo alterado = new Veiculo(atual.getChassi(), marca, modelo, categoria, combustivel, cor,
+                lerInteiro(anoFabricacao, "Ano de fabricação"),
+                lerInteiro(anoModelo, "Ano do modelo"),
+                lerValor(valorCompra, "Valor de compra"),
+                lerValor(valorVenda, "Preço anunciado"));
+        if (!NormalizadorTexto.estaVazio(placa)) {
+            alterado.setPlaca(placa.trim());
+        }
+        alterado.setQuilometragem(lerInteiro(quilometragem, "Quilometragem"));
+        alterado.corrigirDataEntrada(atual.getDataEntradaEstoque());
+        alterado.setObservacao(observacao);
+        if (atual.getStatus() == StatusVeiculo.RESERVADO) alterado.reservar();
+        if (atual.getStatus() == StatusVeiculo.EM_MANUTENCAO) alterado.enviarParaManutencao();
+        if (atual.getStatus() == StatusVeiculo.VENDIDO) alterado.marcarComoVendido();
+        return repository.atualizar(alterado);
+    }
+
+    public ResultadoGravacao excluirVeiculo(String chassi) {
+        if (NormalizadorTexto.estaVazio(chassi)) {
+            throw new IllegalArgumentException("Informe o chassi.");
+        }
+        return repository.excluir(chassi.trim());
+    }
 }

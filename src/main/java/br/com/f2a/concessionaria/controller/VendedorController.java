@@ -145,4 +145,28 @@ public class VendedorController {
     public int total() {
         return repository.listarTodos().size();
     }
+
+    public ResultadoGravacao atualizarVendedor(String codigo, String nome, String cpf,
+            String telefone, String email, String salarioFixo, String comissao, boolean ativo) {
+        Vendedor existente = buscarVendedorPorCodigo(codigo);
+        if (existente == null) {
+            throw new IllegalArgumentException("Vendedor não encontrado.");
+        }
+        Vendedor atualizado = new Vendedor(existente.getCodigo(), nome, CpfNormalizado.normalizar(cpf));
+        atualizado.setTelefone(telefone);
+        atualizado.setEmail(email);
+        atualizado.setSalarioFixo(converterValor(salarioFixo, "Salário"));
+        atualizado.setComissaoPercentual(converterValor(comissao, "Comissão"));
+        if (!ativo) {
+            atualizado.inativar();
+        }
+        return repository.atualizar(atualizado);
+    }
+
+    public ResultadoGravacao excluirVendedor(String codigo) {
+        if (NormalizadorTexto.estaVazio(codigo)) {
+            throw new IllegalArgumentException("Informe o código.");
+        }
+        return repository.excluir(codigo.trim());
+    }
 }

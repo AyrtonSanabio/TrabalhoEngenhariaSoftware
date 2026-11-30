@@ -12,6 +12,7 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.JOptionPane;
 import javax.swing.table.AbstractTableModel;
 
 import br.com.f2a.concessionaria.controller.ClienteController;
@@ -24,6 +25,7 @@ public class ListaClientesView extends JPanel {
     private final JTextField campoCpf = TemaVisual.comFontePadrao(new JTextField());
     private final ModeloTabela modeloTabela = new ModeloTabela();
     private final JLabel rotuloResultado = new JLabel();
+    private final JTable tabela = new JTable(modeloTabela);
 
     public ListaClientesView(ClienteController controller) {
         this.controller = controller;
@@ -62,7 +64,6 @@ public class ListaClientesView extends JPanel {
     }
 
     private JScrollPane montarTabela() {
-        JTable tabela = new JTable(modeloTabela);
         tabela.setFont(TemaVisual.fonteNormal(12f));
         tabela.setRowHeight(30);
         tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -98,7 +99,64 @@ public class ListaClientesView extends JPanel {
         painel.add(campoCpf);
         painel.add(buscar);
         painel.add(listarTodos);
+
+        JButton editar = TemaVisual.botaoSecundario("Editar selecionado");
+        editar.addActionListener(e -> editarSelecionado());
+        painel.add(editar);
+
+        JButton excluir = TemaVisual.botaoSecundario("Excluir selecionado");
+        excluir.addActionListener(e -> excluirSelecionado());
+        painel.add(excluir);
         return painel;
+    }
+
+    private Cliente selecionado() {
+        int linha = tabela.getSelectedRow();
+        if (linha < 0) {
+            throw new IllegalArgumentException("Selecione um cliente na tabela.");
+        }
+        return modeloTabela.getCliente(tabela.convertRowIndexToModel(linha));
+    }
+
+    private void editarSelecionado() {
+        try {
+            Cliente cliente = selecionado();
+            JTextField nome = new JTextField(cliente.getNome(), 22);
+            JTextField telefone = new JTextField(cliente.getTelefone() == null ? "" : cliente.getTelefone(), 22);
+            JTextField email = new JTextField(cliente.getEmail() == null ? "" : cliente.getEmail(), 22);
+            JPanel formulario = new JPanel(new java.awt.GridLayout(0, 2, 8, 8));
+            formulario.add(new JLabel("CPF (não editável):"));
+            formulario.add(new JLabel(cliente.getCpf()));
+            formulario.add(new JLabel("Nome:")); formulario.add(nome);
+            formulario.add(new JLabel("Telefone:")); formulario.add(telefone);
+            formulario.add(new JLabel("E-mail:")); formulario.add(email);
+            if (JOptionPane.showConfirmDialog(this, formulario, "Editar cliente",
+                    JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+                controller.atualizarCliente(cliente.getCpf(), nome.getText(), telefone.getText(), email.getText());
+                atualizarListagem();
+                JOptionPane.showMessageDialog(this, "Cliente atualizado com sucesso.");
+            }
+        } catch (IllegalArgumentException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Não foi possível editar",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void excluirSelecionado() {
+        try {
+            Cliente cliente = selecionado();
+            int resposta = JOptionPane.showConfirmDialog(this,
+                    "Excluir o cliente " + cliente.getNome() + "?", "Confirmar exclusão",
+                    JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE);
+            if (resposta == JOptionPane.YES_OPTION) {
+                controller.excluirCliente(cliente.getCpf());
+                atualizarListagem();
+                JOptionPane.showMessageDialog(this, "Cliente excluído com sucesso.");
+            }
+        } catch (IllegalArgumentException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Não foi possível excluir",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void buscarCliente() {
@@ -138,6 +196,10 @@ public class ListaClientesView extends JPanel {
         void setClientes(List<Cliente> clientes) {
             this.clientes = clientes;
             fireTableDataChanged();
+        }
+
+        Cliente getCliente(int linha) {
+            return clientes.get(linha);
         }
 
         @Override

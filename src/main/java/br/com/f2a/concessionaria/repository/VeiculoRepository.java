@@ -88,4 +88,25 @@ public class VeiculoRepository {
     public int total() {
         return veiculosPorChassi.size();
     }
+
+    public ResultadoGravacao atualizar(Veiculo veiculo) {
+        if (veiculo == null || !existePorChassi(veiculo.getChassi())) {
+            throw new IllegalArgumentException("Veículo não encontrado.");
+        }
+        for (Veiculo atual : veiculosPorChassi.values()) {
+            if (!chave(atual.getChassi()).equals(chave(veiculo.getChassi()))
+                    && NormalizadorTexto.saoIguais(atual.getPlaca(), veiculo.getPlaca())) {
+                throw new IllegalArgumentException("Placa duplicada!");
+            }
+        }
+        veiculosPorChassi.put(chave(veiculo.getChassi()), veiculo);
+        return aoSalvar.get();
+    }
+
+    public ResultadoGravacao excluir(String chassi) {
+        if (veiculosPorChassi.remove(chave(chassi)) == null) {
+            throw new IllegalArgumentException("Veículo não encontrado.");
+        }
+        return aoSalvar.get();
+    }
 }

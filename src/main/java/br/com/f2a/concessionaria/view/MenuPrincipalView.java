@@ -16,6 +16,7 @@ import br.com.f2a.concessionaria.controller.ClienteController;
 import br.com.f2a.concessionaria.controller.VeiculoController;
 import br.com.f2a.concessionaria.controller.VendedorController;
 import br.com.f2a.concessionaria.controller.VendaController;
+import br.com.f2a.concessionaria.controller.RelatorioController;
 
 /**
  * Janela principal do sistema.
@@ -36,6 +37,7 @@ public class MenuPrincipalView extends JFrame {
     private static final String CARTAO_COMISSAO = "comissao";
     private static final String CARTAO_VENDA = "venda";
     private static final String CARTAO_HISTORICO_VENDAS = "historico-vendas";
+    private static final String CARTAO_RELATORIOS = "relatorios";
 
     // Sempre o mesmo objeto, entao a lista de veiculos sobrevive a trocar de
     // tela quantas vezes for.
@@ -53,9 +55,11 @@ public class MenuPrincipalView extends JFrame {
     private final ComissaoVendedorView telaComissao;
     private final VendaView telaVenda;
     private final HistoricoVendasView telaHistoricoVendas;
+    private final RelatoriosView telaRelatorios;
 
     public MenuPrincipalView(VeiculoController veiculoController, ClienteController clienteController,
-                             VendedorController vendedorController, VendaController vendaController) {
+                             VendedorController vendedorController, VendaController vendaController,
+                             RelatorioController relatorioController) {
         this.veiculoController = veiculoController;
         this.clienteResumo = clienteController;
         this.vendaResumo = vendaController;
@@ -68,6 +72,7 @@ public class MenuPrincipalView extends JFrame {
         this.telaComissao = new ComissaoVendedorView(vendaController);
         this.telaVenda = new VendaView(vendaController);
         this.telaHistoricoVendas = new HistoricoVendasView(vendaController);
+        this.telaRelatorios = new RelatoriosView(relatorioController);
 
         setTitle("F2A Tecnologia - Sistema de Concessionaria");
         setSize(1360, 900);
@@ -103,6 +108,7 @@ public class MenuPrincipalView extends JFrame {
         areaCentral.add(telaComissao, CARTAO_COMISSAO);
         areaCentral.add(telaVenda, CARTAO_VENDA);
         areaCentral.add(telaHistoricoVendas, CARTAO_HISTORICO_VENDAS);
+        areaCentral.add(telaRelatorios, CARTAO_RELATORIOS);
         return areaCentral;
     }
 
@@ -135,6 +141,7 @@ public class MenuPrincipalView extends JFrame {
         adicionarLink(links, "Cadastrar cliente", CARTAO_CADASTRO_CLIENTE, this::abrirCadastroCliente);
         adicionarLink(links, "Registrar venda", CARTAO_VENDA, this::abrirVenda);
         adicionarLink(links, "Histórico de vendas", CARTAO_HISTORICO_VENDAS, this::abrirHistoricoVendas);
+        adicionarLink(links, "Relatórios SQL", CARTAO_RELATORIOS, this::abrirRelatorios);
         links.add(Box.createVerticalStrut(22));
         JLabel equipe = texto("EQUIPE COMERCIAL", 10, new java.awt.Color(150, 174, 197));
         equipe.setAlignmentX(LEFT_ALIGNMENT);
@@ -427,5 +434,12 @@ public class MenuPrincipalView extends JFrame {
         troca.show(areaCentral, CARTAO_HISTORICO_VENDAS);
         selecionarNavegacao(CARTAO_HISTORICO_VENDAS);
         telaHistoricoVendas.prepararParaUso();
+    }
+
+    private void abrirRelatorios() {
+        CardLayout troca = (CardLayout) areaCentral.getLayout();
+        troca.show(areaCentral, CARTAO_RELATORIOS);
+        selecionarNavegacao(CARTAO_RELATORIOS);
+        telaRelatorios.prepararParaUso();
     }
 }

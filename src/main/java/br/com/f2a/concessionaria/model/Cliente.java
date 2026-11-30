@@ -47,6 +47,13 @@ public class Cliente {
 
     // Funções Setters
 
+    public void setNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("Nome é obrigatório.");
+        }
+        this.nome = nome.trim();
+    }
+
     // Como telefone e e-mail são opcionais, entradas em branco permanecem nulas.
     public void setTelefone(String telefone) {
         if (telefone == null || telefone.isBlank()) {

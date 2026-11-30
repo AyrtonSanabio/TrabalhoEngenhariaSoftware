@@ -27,22 +27,19 @@ public final class ResumoComissao {
         this.vendas = List.copyOf(vendas);
 
         BigDecimal soma = BigDecimal.ZERO;
+        BigDecimal somaComissoes = BigDecimal.ZERO;
         for (Venda venda : this.vendas) {
             soma = soma.add(venda.getValor());
+            somaComissoes = somaComissoes.add(venda.getValorComissao());
         }
         this.totalVendido = soma;
-
-        // calcularComissao recusa valor zero, entao quem nao vendeu nada
-        // fica com comissao zero direto.
-        this.totalComissao = soma.signum() == 0
-                ? BigDecimal.ZERO
-                : vendedor.calcularComissao(soma);
-        this.salarioFinal = vendedor.calcularSalarioFinal(soma);
+        this.totalComissao = somaComissoes;
+        this.salarioFinal = vendedor.getSalarioFixo().add(somaComissoes);
     }
 
     /** Comissao de uma venda especifica, para mostrar linha a linha. */
     public BigDecimal comissaoDa(Venda venda) {
-        return vendedor.calcularComissao(venda.getValor());
+        return venda.getValorComissao();
     }
 
     public Vendedor getVendedor() {

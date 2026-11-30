@@ -23,3 +23,8 @@ Thumbs.db
 # Arquivos locais
 *.log
 .env
+
+# Banco local de uso do aluno; a base fictícia em dados/demo é parte da entrega.
+/dados/concessionaria.db
+/dados/concessionaria.db-wal
+/dados/concessionaria.db-shm

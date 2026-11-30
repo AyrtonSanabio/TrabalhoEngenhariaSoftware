@@ -69,6 +69,25 @@ public class ClienteController {
         return repository.salvar(novoCliente);
     }
 
+    public ResultadoGravacao atualizarCliente(String cpf, String nome, String telefone, String email) {
+        Cliente cliente = buscarClientePorCpf(cpf);
+        if (cliente == null) {
+            throw new IllegalArgumentException("Cliente não encontrado.");
+        }
+        Cliente atualizado = new Cliente(nome, cliente.getCpf());
+        atualizado.setTelefone(telefone);
+        atualizado.setEmail(email);
+        return repository.atualizar(atualizado);
+    }
+
+    public ResultadoGravacao excluirCliente(String cpf) {
+        String normalizado = CpfNormalizado.normalizar(cpf);
+        if (normalizado.isBlank()) {
+            throw new IllegalArgumentException("Informe o CPF.");
+        }
+        return repository.excluir(normalizado);
+    }
+
 }
 
 
