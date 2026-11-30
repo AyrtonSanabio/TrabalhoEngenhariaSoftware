@@ -136,7 +136,7 @@ public class ExportadorTxt {
                     v.getVeiculo().getMarca() + " " + v.getVeiculo().getModelo(),
                     v.getCliente().getCpf(), v.getCliente().getNome(),
                     v.getVendedor().getCodigo(), v.getVendedor().getNome(), valor(v.getValor()),
-                    valor(v.getVendedor().calcularComissao(v.getValor()))));
+                    valor(v.getValorComissao())));
         }
         return linhas;
     }

@@ -61,4 +61,19 @@ public class ClienteRepository {
     public List<Cliente> listarTodos() {
         return new ArrayList<>(clientesPorCpf.values());
     }
+
+    public ResultadoGravacao atualizar(Cliente cliente) {
+        if (cliente == null || !existePorCpf(cliente.getCpf())) {
+            throw new IllegalArgumentException("Cliente não encontrado.");
+        }
+        clientesPorCpf.put(cliente.getCpf().trim(), cliente);
+        return aoSalvar.get();
+    }
+
+    public ResultadoGravacao excluir(String cpf) {
+        if (clientesPorCpf.remove(cpf == null ? null : cpf.trim()) == null) {
+            throw new IllegalArgumentException("Cliente não encontrado.");
+        }
+        return aoSalvar.get();
+    }
 }

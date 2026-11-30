@@ -20,6 +20,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListCellRenderer;
 import javax.swing.ListSelectionModel;
+import javax.swing.JOptionPane;
 import javax.swing.table.AbstractTableModel;
 import javax.swing.table.DefaultTableCellRenderer;
 
@@ -41,6 +42,7 @@ public class ListaVeiculosView extends JPanel {
     private final JComboBox<Object> comboStatus = criarCombo(StatusVeiculo.values());
     private final ModeloTabela modeloTabela = new ModeloTabela();
     private final JLabel rotuloResultado = new JLabel();
+    private final JTable tabela = new JTable(modeloTabela);
 
     public ListaVeiculosView(VeiculoController controller) {
         this.controller = controller;
@@ -83,7 +85,6 @@ public class ListaVeiculosView extends JPanel {
     }
 
     private JScrollPane montarTabela() {
-        JTable tabela = new JTable(modeloTabela);
         tabela.setFont(TemaVisual.fonteNormal(12f));
         tabela.setRowHeight(30);
         tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -134,31 +135,114 @@ public class ListaVeiculosView extends JPanel {
     }
 
     private JPanel montarFiltros() {
-        JPanel painel = new JPanel(new java.awt.GridLayout(2, 5, 10, 8));
+        JPanel painel = new JPanel(new BorderLayout(8, 8));
         painel.setBackground(TemaVisual.BRANCO);
         painel.setBorder(BorderFactory.createCompoundBorder(
                 BorderFactory.createLineBorder(TemaVisual.CINZA_BORDA),
                 BorderFactory.createEmptyBorder(10, 12, 10, 12)));
 
+        JPanel filtros = new JPanel(new java.awt.GridLayout(2, 5, 10, 8));
+        filtros.setOpaque(false);
+
         campoBusca.setPreferredSize(new java.awt.Dimension(220, 30));
-        painel.add(new JLabel("Buscar:"));
+        filtros.add(new JLabel("Buscar:"));
 
-        painel.add(new JLabel("Categoria:"));
+        filtros.add(new JLabel("Categoria:"));
 
-        painel.add(new JLabel("Combustivel:"));
+        filtros.add(new JLabel("Combustivel:"));
 
-        painel.add(new JLabel("Status:"));
+        filtros.add(new JLabel("Status:"));
 
 
         JButton limpar = TemaVisual.botaoSecundario("Limpar filtros");
         limpar.addActionListener(e -> limparFiltros());
-        painel.add(new JLabel(" "));
-        painel.add(campoBusca);
-        painel.add(comboCategoria);
-        painel.add(comboCombustivel);
-        painel.add(comboStatus);
-        painel.add(limpar);
+        filtros.add(new JLabel(" "));
+        filtros.add(campoBusca);
+        filtros.add(comboCategoria);
+        filtros.add(comboCombustivel);
+        filtros.add(comboStatus);
+        filtros.add(limpar);
+
+        JPanel acoes = new JPanel(new FlowLayout(FlowLayout.RIGHT, 8, 0));
+        acoes.setOpaque(false);
+        JButton editar = TemaVisual.botaoSecundario("Editar selecionado");
+        editar.addActionListener(e -> editarSelecionado());
+        JButton excluir = TemaVisual.botaoSecundario("Excluir selecionado");
+        excluir.addActionListener(e -> excluirSelecionado());
+        acoes.add(editar);
+        acoes.add(excluir);
+        painel.add(filtros, BorderLayout.CENTER);
+        painel.add(acoes, BorderLayout.SOUTH);
         return painel;
+    }
+
+    private Veiculo selecionado() {
+        int linha = tabela.getSelectedRow();
+        if (linha < 0) throw new IllegalArgumentException("Selecione um veículo na tabela.");
+        return modeloTabela.getVeiculo(tabela.convertRowIndexToModel(linha));
+    }
+
+    private void editarSelecionado() {
+        try {
+            Veiculo v = selecionado();
+            JTextField placa = new JTextField(v.getPlaca() == null ? "" : v.getPlaca());
+            JTextField marca = new JTextField(v.getMarca());
+            JTextField modelo = new JTextField(v.getModelo());
+            JComboBox<CategoriaVeiculo> categoria = new JComboBox<>(CategoriaVeiculo.values());
+            categoria.setSelectedItem(v.getCategoria());
+            JComboBox<Combustivel> combustivel = new JComboBox<>(Combustivel.values());
+            combustivel.setSelectedItem(v.getCombustivel());
+            JTextField cor = new JTextField(v.getCor());
+            JTextField fabricacao = new JTextField(String.valueOf(v.getAnoFabricacao()));
+            JTextField anoModelo = new JTextField(String.valueOf(v.getAnoModelo()));
+            JTextField km = new JTextField(String.valueOf(v.getQuilometragem()));
+            JTextField compra = new JTextField(v.getValorCompra().toPlainString());
+            JTextField anunciado = new JTextField(v.getValorVenda().toPlainString());
+            JTextField observacao = new JTextField(v.getObservacao() == null ? "" : v.getObservacao());
+            JPanel formulario = new JPanel(new java.awt.GridLayout(0, 2, 8, 6));
+            formulario.add(new JLabel("Chassi (não editável):")); formulario.add(new JLabel(v.getChassi()));
+            formulario.add(new JLabel("Placa:")); formulario.add(placa);
+            formulario.add(new JLabel("Marca:")); formulario.add(marca);
+            formulario.add(new JLabel("Modelo:")); formulario.add(modelo);
+            formulario.add(new JLabel("Categoria:")); formulario.add(categoria);
+            formulario.add(new JLabel("Combustível:")); formulario.add(combustivel);
+            formulario.add(new JLabel("Cor:")); formulario.add(cor);
+            formulario.add(new JLabel("Ano fabricação:")); formulario.add(fabricacao);
+            formulario.add(new JLabel("Ano modelo:")); formulario.add(anoModelo);
+            formulario.add(new JLabel("Quilometragem:")); formulario.add(km);
+            formulario.add(new JLabel("Valor de compra:")); formulario.add(compra);
+            formulario.add(new JLabel("Preço anunciado:")); formulario.add(anunciado);
+            formulario.add(new JLabel("Observação:")); formulario.add(observacao);
+            if (JOptionPane.showConfirmDialog(this, formulario, "Editar veículo",
+                    JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+                controller.atualizarFormulario(v.getChassi(), marca.getText(), modelo.getText(),
+                        (CategoriaVeiculo) categoria.getSelectedItem(),
+                        (Combustivel) combustivel.getSelectedItem(), cor.getText(),
+                        fabricacao.getText(), anoModelo.getText(), compra.getText(), anunciado.getText(),
+                        placa.getText(), km.getText(), observacao.getText());
+                atualizarTabela();
+                JOptionPane.showMessageDialog(this, "Veículo atualizado com sucesso.");
+            }
+        } catch (IllegalArgumentException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Não foi possível editar",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void excluirSelecionado() {
+        try {
+            Veiculo v = selecionado();
+            if (JOptionPane.showConfirmDialog(this,
+                    "Excluir " + v.getMarca() + " " + v.getModelo() + "?", "Confirmar exclusão",
+                    JOptionPane.YES_NO_OPTION, JOptionPane.WARNING_MESSAGE) == JOptionPane.YES_OPTION) {
+                controller.excluirVeiculo(v.getChassi());
+                atualizarTabela();
+                JOptionPane.showMessageDialog(this, "Veículo excluído com sucesso.");
+            }
+        } catch (IllegalArgumentException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Não foi possível excluir",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void atualizarTabela() {
@@ -233,6 +317,10 @@ public class ListaVeiculosView extends JPanel {
         void setVeiculos(List<Veiculo> veiculos) {
             this.veiculos = veiculos;
             fireTableDataChanged();
+        }
+
+        Veiculo getVeiculo(int linha) {
+            return veiculos.get(linha);
         }
 
         @Override

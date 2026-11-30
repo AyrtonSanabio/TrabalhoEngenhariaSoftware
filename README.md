@@ -1,6 +1,6 @@
 # Sistema de Controle de Vendas para Concessionária
 
-Projeto acadêmico da software house **F2A**, desenvolvido na disciplina de Engenharia de Software.
+Projeto acadêmico da equipe F2A para integrar os trabalhos de Engenharia de Software e Banco de Dados.
 
 ## Equipe
 
@@ -8,102 +8,111 @@ Projeto acadêmico da software house **F2A**, desenvolvido na disciplina de Enge
 - Ayrton Sanabio
 - Felipe Dias
 
-## Visão do produto
+## O que o sistema faz
 
-Para vendedores e gestores de concessionárias que precisam acompanhar veículos, clientes e negociações, o Sistema de Controle de Vendas é uma aplicação que centraliza o estoque e o histórico das vendas. Diferentemente de controles feitos em papéis ou planilhas isoladas, o sistema relaciona cada venda ao veículo e ao cliente, reduzindo erros e facilitando consultas.
+A aplicação Swing controla clientes, veículos, vendedores e vendas de uma concessionária. Ela permite cadastrar, pesquisar, editar e excluir clientes, veículos e vendedores; registrar uma venda; retirar automaticamente o veículo vendido da disponibilidade; consultar histórico, resumo por período, comissões e doze relatórios SQL.
 
-## Problema
+O banco SQLite é a fonte principal. Os arquivos da pasta `dados` com extensão `.txt` foram preservados como legado e não são carregados automaticamente.
 
-Uma concessionária precisa saber com clareza:
+## Tecnologias
 
-- quais veículos estão disponíveis;
-- quais veículos já foram vendidos;
-- quem comprou cada veículo;
-- quem realizou a venda;
-- quanto e quando foi vendido;
-- como consultar o histórico das negociações.
+- Java 21;
+- Maven;
+- Swing;
+- SQLite com JDBC;
+- JUnit 5;
+- organização em Model, View, Controller e Repository.
 
-## Usuários
+SQLite foi escolhido porque nenhum SGBD obrigatório foi encontrado nos materiais disponíveis, funciona sem servidor e sem internet e é simples para uma apresentação acadêmica. Essa escolha é uma decisão desta implementação, não uma afirmação sobre exigência do professor.
 
-- **Vendedor:** consulta o estoque e registra clientes e vendas.
-- **Gestor:** acompanha o estoque, as vendas e o histórico das operações.
+## Regras principais
 
-## Objetivo do MVP
+- toda venda referencia um cliente, um veículo e um vendedor existentes;
+- somente veículo disponível pode ser vendido;
+- o registro da venda e a mudança do veículo para `VENDIDO` ocorrem na mesma transação;
+- chassi é único e placa preenchida também é única;
+- cada veículo pode aparecer em apenas uma venda;
+- valor de venda deve ser positivo e data futura é recusada;
+- vendedor inativo não registra nova venda;
+- registros usados em vendas não podem ser apagados;
+- comissão percentual e valor da comissão ficam registrados na venda, preservando o histórico;
+- valores monetários são `BigDecimal` no Java e centavos inteiros no banco.
 
-O MVP deverá permitir o fluxo completo mais importante:
+## Execução rápida
 
-1. cadastrar um veículo;
-2. cadastrar um cliente;
-3. consultar os veículos disponíveis;
-4. registrar uma venda, informando veículo, cliente, vendedor, valor e data;
-5. marcar automaticamente o veículo vendido como indisponível;
-6. consultar o histórico de vendas.
+Pré-requisitos: JDK 21 e Maven 3.9 ou superior.
 
-### Fora do MVP
-
-Para manter o projeto viável, os itens abaixo não fazem parte da primeira versão:
-
-- integração bancária ou aprovação real de financiamento;
-- emissão fiscal;
-- integração com DETRAN;
-- aplicativo para celular;
-- múltiplas filiais;
-- inteligência artificial para precificação;
-- controle contábil completo.
-
-## Regras de negócio iniciais
-
-- Uma venda deve estar associada a um cliente, um veículo e um vendedor.
-- Somente um veículo disponível pode ser vendido.
-- Ao concluir uma venda, o veículo deve deixar de aparecer como disponível.
-- Placa ou chassi não podem identificar mais de um veículo.
-- O valor da venda deve ser maior que zero.
-- Uma venda deve registrar a data em que ocorreu.
-
-
-## Backlog inicial
-
-| Prioridade | História de usuário | Critério de aceite resumido |
-| --- | --- | --- |
-| 1 | Como vendedor, quero cadastrar um veículo para incluí-lo no estoque. | O sistema salva os dados obrigatórios e impede placa duplicada. |
-| 2 | Como vendedor, quero listar veículos disponíveis para saber o que posso oferecer. | A consulta não mostra veículos já vendidos. |
-| 3 | Como vendedor, quero cadastrar um cliente para vinculá-lo a uma negociação. | O sistema salva os dados obrigatórios do cliente. |
-| 4 | Como vendedor, quero registrar uma venda para manter o histórico da concessionária. | A venda relaciona cliente, veículo, vendedor, valor e data. |
-| 5 | Como gestor, quero consultar as vendas para acompanhar as operações realizadas. | A consulta apresenta os dados principais de cada venda. |
-| 6 | Como gestor, quero ver um resumo de vendas para acompanhar os resultados. | O sistema informa quantidade e valor total vendido no período. |
-
-## Tecnologia e arquitetura
-
-- **Linguagem:** Java 21
-- **Organização do projeto:** Maven
-- **Arquitetura:** MVC (Model-View-Controller), com Repository no cadastro de clientes
-- **Interface:** Swing
-- **Persistência atual:** em memória (`ClienteRepository` para clientes e `VeiculoController` para veículos); os dados são perdidos ao encerrar a aplicação
-
-
-### Estrutura de pastas
-
-```text
-TrabalhoEngenhariaSoftware/
-|-- Ideias/                         # propostas iniciais dos integrantes
-|-- src/
-|   |-- main/java/br/com/f2a/concessionaria/
-|   |   |-- controller/            # recebe ações da interface e coordena o fluxo
-|   |   |-- model/                 # entidades e regras do domínio
-|   |   |-- repository/            # armazenamento e consulta de dados
-|   |   |-- util/                  # funções utilitárias compartilhadas
-|   |   |-- view/                  # interação com o usuário
-|   |   `-- Main.java              # ponto de entrada da aplicação
-|   `-- test/java/br/com/f2a/concessionaria/
-|                                     # testes automatizados
-|-- .gitignore
-|-- pom.xml
-`-- README.md
+```powershell
+cd C:\Users\admin\Documents\QuartoPeriodo\eng-software
+mvn test
 ```
 
-No MVC adotado pelo projeto:
+Criar novamente a base fictícia de apresentação:
 
-- o **Model** representa os dados e as regras de negócio;
-- a **View** apresenta informações e recebe a entrada do usuário;
-- o **Controller** coordena as ações entre View e Model;
-- o **Repository** centraliza o armazenamento e a recuperação dos dados.
+```powershell
+mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.repository.jdbc.PrepararBancoDemo" "-Dexec.args=dados/demo/concessionaria_demo.db"
+```
+
+Abrir a aplicação usando a base de demonstração:
+
+```powershell
+mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.Main" "-Dconcessionaria.db=dados/demo/concessionaria_demo.db"
+```
+
+Abrir com a base local normal, criada automaticamente se ainda não existir:
+
+```powershell
+mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.Main"
+```
+
+O caminho do banco pode ser configurado pela propriedade `concessionaria.db` ou pela variável `CONCESSIONARIA_DB`. O padrão é `dados/concessionaria.db`.
+
+## Banco de demonstração
+
+A base [concessionaria_demo.db](dados/demo/concessionaria_demo.db) é exclusivamente fictícia. Ela contém:
+
+| Tabela | Registros |
+| --- | ---: |
+| clientes | 12 |
+| vendedores | 10 |
+| veiculos | 18 |
+| vendas | 12 |
+
+Os scripts reproduzíveis são:
+
+- [estrutura.sql](src/main/resources/banco/estrutura.sql);
+- [dados_demonstracao.sql](src/main/resources/banco/dados_demonstracao.sql).
+
+Conferência automática de contagens e relatórios:
+
+```powershell
+mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.repository.jdbc.VerificarBancoDemo" "-Dexec.args=dados/demo/concessionaria_demo.db"
+```
+
+## Relatórios SQL
+
+A tela **Relatórios SQL** oferece doze consultas independentes:
+
+- junções: J01, J02 e J03;
+- agrupamentos/agregações: G01, G02 e G03;
+- funções de datas: D01, D02 e D03;
+- consultas aninhadas: S01, S02 e S03.
+
+O catálogo completo está em [docs/04_catalogo_de_consultas.md](docs/04_catalogo_de_consultas.md).
+
+## Documentação
+
+- [Requisitos e casos de uso](docs/01_requisitos_e_casos_de_uso.md)
+- [Modelagem e normalização](docs/02_modelagem_e_normalizacao.md)
+- [Dicionário de dados](docs/03_dicionario_de_dados.md)
+- [Catálogo das consultas](docs/04_catalogo_de_consultas.md)
+- [Configuração e execução](docs/05_configuracao_execucao.md)
+- [Testes e verificações](docs/06_testes_e_verificacoes.md)
+- [Checklist e rastreabilidade](docs/07_checklist_e_rastreabilidade.md)
+- [Roteiro de apresentação](docs/08_roteiro_de_apresentacao.md)
+
+## Limites conhecidos
+
+Não foi localizado um enunciado completo adicional das disciplinas no checkout nem na pasta acadêmica pesquisada. A implementação segue os requisitos fornecidos nesta atividade e os requisitos já registrados no projeto. Integração bancária, emissão fiscal, DETRAN, aplicativo móvel, múltiplas filiais, precificação por IA e contabilidade completa permanecem fora do escopo.
+
+Nenhum commit, push, publicação ou envio ao Classroom faz parte desta entrega local.

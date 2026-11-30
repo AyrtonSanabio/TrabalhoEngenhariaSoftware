@@ -9,11 +9,14 @@ import java.util.Objects;
  */
 public class Venda {
 
+    private final Long id;
     private final Cliente cliente;
     private final Veiculo veiculo;
     private final Vendedor vendedor;
     private final BigDecimal valor;
     private final LocalDate data;
+    private final BigDecimal comissaoPercentual;
+    private final BigDecimal valorComissao;
 
     /**
      * Registra uma venda e retira o veiculo do estoque.
@@ -21,13 +24,36 @@ public class Venda {
     public Venda(Cliente cliente, Veiculo veiculo, Vendedor vendedor,
                  BigDecimal valor, LocalDate data) {
         validarDados(cliente, veiculo, vendedor, valor, data);
-
+        this.id = null;
         this.cliente = cliente;
         this.veiculo = veiculo;
         this.vendedor = vendedor;
         this.valor = valor;
         this.data = data;
+        this.comissaoPercentual = vendedor.getComissaoPercentual();
+        this.valorComissao = vendedor.calcularComissao(valor);
         veiculo.marcarComoVendido();
+    }
+
+    private Venda(Long id, Cliente cliente, Veiculo veiculo, Vendedor vendedor,
+                  BigDecimal valor, LocalDate data, BigDecimal comissaoPercentual,
+                  BigDecimal valorComissao) {
+        this.id = id;
+        this.cliente = Objects.requireNonNull(cliente);
+        this.veiculo = Objects.requireNonNull(veiculo);
+        this.vendedor = Objects.requireNonNull(vendedor);
+        this.valor = Objects.requireNonNull(valor);
+        this.data = Objects.requireNonNull(data);
+        this.comissaoPercentual = Objects.requireNonNull(comissaoPercentual);
+        this.valorComissao = Objects.requireNonNull(valorComissao);
+    }
+
+    /** Reconstitui uma venda existente sem tentar vender o veículo novamente. */
+    public static Venda reconstituir(long id, Cliente cliente, Veiculo veiculo, Vendedor vendedor,
+                                     BigDecimal valor, LocalDate data,
+                                     BigDecimal comissaoPercentual, BigDecimal valorComissao) {
+        return new Venda(id, cliente, veiculo, vendedor, valor, data,
+                comissaoPercentual, valorComissao);
     }
 
     private static void validarDados(Cliente cliente, Veiculo veiculo,
@@ -69,5 +95,17 @@ public class Venda {
 
     public LocalDate getData() {
         return data;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public BigDecimal getComissaoPercentual() {
+        return comissaoPercentual;
+    }
+
+    public BigDecimal getValorComissao() {
+        return valorComissao;
     }
 }

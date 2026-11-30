@@ -23,6 +23,7 @@ import br.com.f2a.concessionaria.controller.VendaController;
 import br.com.f2a.concessionaria.util.ConversorData;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Venda;
+import br.com.f2a.concessionaria.model.ResumoVendas;
 
 /** Tela com o histórico das vendas registradas. */
 public class HistoricoVendasView extends JPanel {
@@ -32,6 +33,7 @@ public class HistoricoVendasView extends JPanel {
     private final JTextField campoDataFinal = criarCampoData("dataFinalHistorico");
     private final ModeloTabela modeloTabela = new ModeloTabela();
     private final JLabel rotuloResultado = new JLabel();
+    private final JLabel rotuloResumo = new JLabel(" ");
 
     public HistoricoVendasView(VendaController controller) {
         this.controller = controller;
@@ -65,6 +67,9 @@ public class HistoricoVendasView extends JPanel {
         painel.setOpaque(false);
         painel.add(titulo, BorderLayout.WEST);
         painel.add(rotuloResultado, BorderLayout.EAST);
+        rotuloResumo.setFont(TemaVisual.fonteNegrito(12f));
+        rotuloResumo.setForeground(TemaVisual.AZUL_MARCA);
+        painel.add(rotuloResumo, BorderLayout.SOUTH);
         return painel;
     }
 
@@ -121,6 +126,7 @@ public class HistoricoVendasView extends JPanel {
 
             List<Venda> vendas = controller.listarVendasPorPeriodo(inicio, fim);
             modeloTabela.setVendas(vendas);
+            atualizarResumo(vendas);
             rotuloResultado.setForeground(TemaVisual.CINZA_TEXTO);
 
             if (vendas.isEmpty()) {
@@ -133,6 +139,7 @@ public class HistoricoVendasView extends JPanel {
         } catch (IllegalArgumentException erro) {
             // Mensagens vindas do ConversorData e do ValidadorPeriodo.
             modeloTabela.setVendas(List.of());
+            rotuloResumo.setText(" ");
             rotuloResultado.setForeground(TemaVisual.VERMELHO_ERRO);
             rotuloResultado.setText(erro.getMessage());
         }
@@ -179,6 +186,7 @@ public class HistoricoVendasView extends JPanel {
         rotuloResultado.setForeground(TemaVisual.CINZA_TEXTO);
         List<Venda> vendas = controller.listarVendas();
         modeloTabela.setVendas(vendas);
+        atualizarResumo(vendas);
 
         if (vendas.isEmpty()) {
             rotuloResultado.setText("Nenhuma venda registrada.");
@@ -186,6 +194,13 @@ public class HistoricoVendasView extends JPanel {
             rotuloResultado.setText(vendas.size()
                     + (vendas.size() == 1 ? " venda registrada" : " vendas registradas"));
         }
+    }
+
+    private void atualizarResumo(List<Venda> vendas) {
+        ResumoVendas resumo = new ResumoVendas(vendas);
+        NumberFormat moeda = NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
+        rotuloResumo.setText("Resumo: " + resumo.getQuantidadeVendas()
+                + " venda(s) | total efetivamente vendido: " + moeda.format(resumo.getTotalVendido()));
     }
 
     private static final class ModeloTabela extends AbstractTableModel {

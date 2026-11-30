@@ -82,4 +82,19 @@ public class VendedorRepository {
     public List<Vendedor> listarTodos() {
         return new ArrayList<>(vendedoresPorCodigo.values());
     }
+
+    public ResultadoGravacao atualizar(Vendedor vendedor) {
+        if (vendedor == null || !existePorCodigo(vendedor.getCodigo())) {
+            throw new IllegalArgumentException("Vendedor não encontrado.");
+        }
+        vendedoresPorCodigo.put(chave(vendedor.getCodigo()), vendedor);
+        return aoSalvar.get();
+    }
+
+    public ResultadoGravacao excluir(String codigo) {
+        if (vendedoresPorCodigo.remove(chave(codigo)) == null) {
+            throw new IllegalArgumentException("Vendedor não encontrado.");
+        }
+        return aoSalvar.get();
+    }
 }

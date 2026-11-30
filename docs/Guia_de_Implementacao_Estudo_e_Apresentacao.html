@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Guia de Implementação, Estudo e Apresentação</title>
+<style>
+@page { size: A4; margin: 2cm; }
+body { font-family: Calibri, Arial, sans-serif; color: #1f2933; font-size: 11pt; line-height: 1.35; }
+h1 { color: #17365d; font-size: 24pt; margin-top: 28px; border-bottom: 2px solid #2b7a78; padding-bottom: 6px; }
+h2 { color: #24557a; font-size: 17pt; margin-top: 24px; }
+h3 { color: #2b7a78; font-size: 13pt; margin-top: 18px; }
+p { margin: 7px 0; }
+li { margin: 4px 0; }
+table { width: 100%; border-collapse: collapse; margin: 10px 0 16px 0; }
+th { background: #17365d; color: white; text-align: left; }
+th, td { border: 1px solid #9ca9b5; padding: 6px; vertical-align: top; }
+tr:nth-child(even) td { background: #f3f6f8; }
+pre { font-family: Consolas, monospace; font-size: 8.5pt; background: #f3f6f8; border: 1px solid #c8d1da; padding: 9px; white-space: pre-wrap; }
+code { font-family: Consolas, monospace; }
+.capa { text-align: center; margin-top: 150px; }
+.capa h1 { border: 0; font-size: 30pt; }
+.subtitulo { color: #2b7a78; font-size: 16pt; }
+.nota { background: #eaf4f4; border-left: 5px solid #2b7a78; padding: 10px; margin: 12px 0; }
+.alerta { background: #fff5e6; border-left: 5px solid #c77700; padding: 10px; margin: 12px 0; }
+.pagebreak { page-break-before: always; }
+.check { font-family: "Segoe UI Symbol", Arial; }
+</style>
+</head>
+<body>
+
+<div class="capa">
+<h1>Guia de Implementação, Estudo e Apresentação</h1>
+<p class="subtitulo">Sistema de Controle de Vendas para Concessionária</p>
+<p>Integração dos trabalhos de Engenharia de Software e Banco de Dados</p>
+<p><strong>Equipe F2A</strong><br>André Nogueira Oliveira<br>Ayrton Sanabio<br>Felipe Dias</p>
+<p>Versão local preparada em 30/11/2026</p>
+</div>
+
+<div class="pagebreak"></div>
+<h1>Como usar este guia</h1>
+<p>Este documento ensina o projeto na ordem em que ele faz sentido: problema, dados, código, operação, consultas, testes e apresentação. O caminho do projeto nesta máquina é <code>C:\Users\admin\Documents\QuartoPeriodo\eng-software</code>. O código continua portátil; o caminho absoluto aparece apenas para facilitar o estudo.</p>
+<div class="nota"><strong>Limite importante:</strong> não foi localizado um enunciado completo adicional das disciplinas. O projeto atende aos requisitos fornecidos para esta implementação e aos requisitos existentes no repositório, mas este guia não promete atendimento a exigências desconhecidas.</div>
+<h2>Mapa de estudo</h2>
+<ol>
+<li>Entender o problema.</li><li>Comparar antes e depois.</li><li>Entender os dados.</li>
+<li>Entender a normalização.</li><li>Criar e consultar o banco.</li><li>Entender a arquitetura Java.</li>
+<li>Entender o CRUD.</li><li>Entender a venda e a transação.</li><li>Estudar os 12 relatórios.</li>
+<li>Conferir a entrega.</li><li>Preparar a apresentação.</li>
+</ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 1 — Entender o problema</h1>
+<h3>Objetivo</h3><p>Explicar por que o sistema existe, quem o utiliza e qual é o fluxo principal que une Engenharia de Software e Banco de Dados.</p>
+<h3>Pré-requisitos</h3><p>Nenhum conhecimento técnico. Basta conhecer a ideia de uma concessionária.</p>
+<h3>Arquivos ou telas a abrir</h3><ul><li><code>README.md</code>;</li><li><code>docs/01_requisitos_e_casos_de_uso.md</code>;</li><li>tela inicial da aplicação.</li></ul>
+<h3>Ações na ordem correta</h3>
+<ol><li>Leia a visão geral do README.</li><li>Separe os atores: vendedor e gestor.</li><li>Memorize o MVP: cadastrar veículo e cliente, consultar estoque, registrar venda e consultar histórico.</li><li>Associe ao banco: os cadastros viram tabelas e a venda vira o relacionamento central.</li><li>Observe o que ficou fora do escopo: financiamento real, nota fiscal, DETRAN, aplicativo, filiais, IA e contabilidade completa.</li></ol>
+<h3>Resultado esperado</h3><p>Você deve conseguir explicar: “O vendedor registra os envolvidos e a negociação; o gestor consulta estoque, histórico, comissões e relatórios. O banco preserva os dados e as regras de integridade”.</p>
+<h3>Por que isso importa</h3><p>Uma apresentação técnica fica confusa quando começa em classes ou SQL sem explicar o problema. O professor precisa reconhecer que cada decisão do código responde a um requisito.</p>
+<h3>Exercício curto</h3><p>Explique em 30 segundos o fluxo que começa em um veículo disponível e termina em uma venda persistida.</p>
+<h3>Perguntas de compreensão</h3><ol><li>Qual é a operação mais crítica do sistema?</li><li>Por que a venda precisa de três referências?</li><li>Quais itens não devem ser demonstrados como se existissem?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 2 — Comparar antes e depois</h1>
+<h3>Objetivo</h3><p>Distinguir o projeto que já existia das mudanças realizadas para o trabalho de Banco de Dados.</p>
+<h3>Pré-requisitos</h3><p>Ter lido a Etapa 1.</p>
+<h3>Arquivos ou telas a abrir</h3><ul><li><code>Main.java</code>;</li><li>pacotes <code>repository</code> e <code>repository.jdbc</code>;</li><li>pasta <code>dados</code>;</li><li>histórico do Git sem alterar nada: <code>git log --oneline -8</code>.</li></ul>
+<h3>Antes</h3>
+<ul><li>Java 21, Maven, Swing, MVC e Repository já existiam.</li><li>Clientes, veículos, vendedores, venda, histórico, filtros, comissão e testes já existiam.</li><li>A fonte principal era memória e os dados eram exportados/importados por TXT.</li><li>Não havia edição e exclusão disponíveis ao usuário nas três entidades.</li><li>Não havia banco relacional nem área com 12 consultas SQL.</li></ul>
+<h3>Depois</h3>
+<ul><li>SQLite/JDBC passou a ser a fonte principal.</li><li>Há CRUD completo de clientes, veículos e vendedores.</li><li>A venda usa transação e rollback.</li><li>O banco reforça unicidade, relacionamentos, valores e datas.</li><li>Existem quatro grupos de relatórios, três consultas em cada.</li><li>Scripts, base demo, testes JDBC e documentação foram acrescentados.</li></ul>
+<h3>Ações na ordem correta</h3><ol><li>Compare o antigo pacote <code>repository</code> com <code>repository.jdbc</code>.</li><li>Abra o <code>Main</code> e identifique onde os repositórios JDBC são injetados.</li><li>Confirme que os TXT continuam presentes, mas não são carregados no <code>Main</code>.</li><li>Abra as listas e localize os botões editar/excluir.</li><li>Abra a opção Relatórios SQL no menu.</li></ol>
+<h3>Resultado esperado</h3><p>Você deve saber quais funcionalidades foram preservadas e quais foram integradas, sem dizer que o projeto inteiro foi refeito.</p>
+<h3>Por que isso importa</h3><p>A integração reaproveita regras e telas existentes. Reescrever tudo aumentaria o risco e apagaria contribuições anteriores da equipe.</p>
+<h3>Exercício curto</h3><p>Escolha uma funcionalidade antiga e mostre como ela passou a usar o banco sem mudar o objetivo da tela.</p>
+<h3>Perguntas de compreensão</h3><ol><li>Os TXT foram apagados?</li><li>O banco demo é carregado em toda inicialização?</li><li>Quais são as principais pendências reais?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 3 — Entender os dados</h1>
+<h3>Objetivo</h3><p>Compreender entidades, atributos, chaves, relacionamentos e cardinalidades.</p>
+<h3>Pré-requisitos</h3><p>Saber o que é cadastro e venda.</p>
+<h3>Arquivos ou telas a abrir</h3><ul><li><code>docs/02_modelagem_e_normalizacao.md</code>;</li><li><code>docs/03_dicionario_de_dados.md</code>;</li><li><code>src/main/resources/banco/estrutura.sql</code>.</li></ul>
+<h3>Entidades e chaves</h3>
+<table><tr><th>Entidade</th><th>Chave</th><th>Papel</th></tr><tr><td>Cliente</td><td>CPF</td><td>Comprador.</td></tr><tr><td>Vendedor</td><td>Código</td><td>Responsável pela operação.</td></tr><tr><td>Veículo</td><td>Chassi</td><td>Item do estoque.</td></tr><tr><td>Venda</td><td>ID</td><td>Fato comercial que une os três cadastros.</td></tr></table>
+<h3>Cardinalidades</h3><ul><li>Cliente 1 para 0..N vendas.</li><li>Vendedor 1 para 0..N vendas.</li><li>Veículo 1 para 0..1 venda.</li><li>Toda venda exige exatamente um de cada cadastro.</li></ul>
+<h3>Exemplo pequeno</h3><p>Ana Martins (<code>11111111111</code>) compra o Toyota Corolla (<code>CHASSI-DEMO-00001</code>) de Marcos Silva (<code>V001</code>). A venda guarda essas três chaves, data, R$ 130.000,00 e R$ 3.250,00 de comissão. Os nomes continuam nas tabelas de cadastro.</p>
+<h3>Ações na ordem correta</h3><ol><li>Localize as PKs no script.</li><li>Localize as três FKs em vendas.</li><li>Localize o <code>UNIQUE</code> do chassi na venda.</li><li>Localize <code>ON DELETE RESTRICT</code>.</li><li>Observe a diferença entre <code>preco_anunciado_centavos</code> e <code>valor_venda_centavos</code>.</li></ol>
+<h3>Resultado esperado</h3><p>Você deve desenhar as quatro caixas e ligar Venda às outras três sem consultar o documento.</p>
+<h3>Por que isso importa</h3><p>As chaves garantem que uma venda não aponte para objetos inexistentes e que o histórico não seja destruído pela exclusão de um cadastro.</p>
+<h3>Exercício curto</h3><p>Monte uma linha fictícia de venda usando apenas as chaves e explique como recuperar os nomes com JOIN.</p>
+<h3>Perguntas de compreensão</h3><ol><li>Por que venda usa ID em vez de valor/data como chave?</li><li>Por que placa pode ser nula?</li><li>Onde fica garantido que o veículo não é vendido duas vezes?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 4 — Entender a normalização</h1>
+<h3>Objetivo</h3><p>Explicar 1FN, 2FN e 3FN aplicadas ao modelo real, e não apenas repetir definições.</p>
+<h3>Pré-requisitos</h3><p>Ter entendido as quatro tabelas e suas chaves.</p>
+<h3>Arquivos a abrir</h3><p><code>docs/02_modelagem_e_normalizacao.md</code> e <code>estrutura.sql</code>.</p>
+<h3>Aplicação</h3>
+<table><tr><th>Forma</th><th>Como aparece no projeto</th><th>Problema evitado</th></tr><tr><td>1FN</td><td>Cada célula contém um valor; venda não guarda listas nem um texto misturando cliente, veículo e vendedor.</td><td>Campos impossíveis de consultar separadamente.</td></tr><tr><td>2FN</td><td>As PKs têm uma coluna e cada atributo depende da chave completa.</td><td>Dependência de parte de chave composta.</td></tr><tr><td>3FN</td><td>Nome e contato ficam no cadastro; venda guarda FKs.</td><td>Repetição e atualização contraditória.</td></tr></table>
+<div class="nota"><strong>Comissão histórica:</strong> o percentual atual pertence ao vendedor; o percentual e o valor usados no dia pertencem à venda. Esses campos não existem para repetir cadastro, mas para impedir que uma alteração futura reescreva o passado.</div>
+<h3>Ações na ordem correta</h3><ol><li>Imagine uma tabela única com nome do cliente, telefone, veículo e vendedor repetidos.</li><li>Identifique as anomalias de atualização e exclusão.</li><li>Separe os três cadastros.</li><li>Substitua os textos repetidos por FKs em venda.</li><li>Justifique os fatos históricos de comissão.</li></ol>
+<h3>Resultado esperado</h3><p>Você deve defender por que o modelo está normalizado e explicar conscientemente a preservação da comissão.</p>
+<h3>Por que isso importa</h3><p>Normalização reduz inconsistência, mas histórico exige distinguir “regra atual” de “fato ocorrido”.</p>
+<h3>Exercício curto</h3><p>Explique o que daria errado se o telefone do cliente fosse repetido em todas as vendas.</p>
+<h3>Perguntas de compreensão</h3><ol><li>Qual forma normal exige valores atômicos?</li><li>Por que 2FN é simples aqui?</li><li>A comissão histórica viola automaticamente 3FN?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 5 — Criar e consultar o banco</h1>
+<h3>Objetivo</h3><p>Reproduzir a base demo, conferir contagens e executar consultas sem depender de dados pessoais.</p>
+<h3>Pré-requisitos</h3><p>JDK 21, Maven e terminal PowerShell.</p>
+<h3>Arquivos a abrir</h3><ul><li><code>estrutura.sql</code>;</li><li><code>dados_demonstracao.sql</code>;</li><li><code>PrepararBancoDemo.java</code>;</li><li><code>VerificarBancoDemo.java</code>.</li></ul>
+<h3>Comandos na ordem correta</h3>
+<pre>cd C:\Users\admin\Documents\QuartoPeriodo\eng-software
+mvn test
+mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.repository.jdbc.PrepararBancoDemo" "-Dexec.args=dados/demo/concessionaria_demo.db"
+mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.repository.jdbc.VerificarBancoDemo" "-Dexec.args=dados/demo/concessionaria_demo.db"</pre>
+<h3>Resultado esperado</h3><p>12 clientes, 10 vendedores, 18 veículos e 12 vendas. Todos os relatórios devem informar uma quantidade de linhas sem lançar erro.</p>
+<h3>Por que isso importa</h3><p>O script permite ao professor reproduzir o trabalho. A base física permite demonstrar sem depender de inserções longas durante a aula.</p>
+<h3>Consultas manuais essenciais</h3>
+<pre>SELECT COUNT(*) FROM clientes;
+SELECT COUNT(*) FROM vendedores;
+SELECT COUNT(*) FROM veiculos;
+SELECT COUNT(*) FROM vendas;
+
+SELECT ve.id, c.nome, v.marca, v.modelo, d.nome
+FROM vendas ve
+JOIN clientes c ON c.cpf = ve.cliente_cpf
+JOIN veiculos v ON v.chassi = ve.veiculo_chassi
+JOIN vendedores d ON d.codigo = ve.vendedor_codigo;</pre>
+<h3>Exercício curto</h3><p>Recrie a base e explique por que o comando só permite apagar automaticamente um arquivo cujo nome contém “demo”.</p>
+<h3>Perguntas de compreensão</h3><ol><li>A aplicação popula exemplos ao abrir?</li><li>Por que a base demo tem mais veículos do que vendas?</li><li>Como escolher outro arquivo de banco sem editar o código?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 6 — Entender a arquitetura Java</h1>
+<h3>Objetivo</h3><p>Seguir uma ação desde a tela até o SQL e de volta à mensagem do usuário.</p>
+<h3>Pré-requisitos</h3><p>Noções de classe, objeto, método e pacote.</p>
+<h3>Arquivos a abrir</h3><ul><li><code>Main.java</code>;</li><li><code>CadastroClienteView.java</code>;</li><li><code>ClienteController.java</code>;</li><li><code>Cliente.java</code>;</li><li><code>JdbcClienteRepository.java</code>;</li><li><code>ConexaoBanco.java</code>.</li></ul>
+<h3>Responsabilidades</h3>
+<table><tr><th>Camada</th><th>Responsabilidade</th><th>Exemplo</th></tr><tr><td>Model</td><td>Entidade e regra local.</td><td><code>Venda</code> recusa valor não positivo e data futura.</td></tr><tr><td>View</td><td>Campos, tabelas, botões e mensagens.</td><td><code>ListaClientesView</code>.</td></tr><tr><td>Controller</td><td>Validação e coordenação do fluxo.</td><td><code>ClienteController</code>.</td></tr><tr><td>Repository</td><td>SQL e transformação entre linha e objeto.</td><td><code>JdbcClienteRepository</code>.</td></tr><tr><td>Conexão</td><td>Caminho, abertura e PRAGMAs.</td><td><code>ConexaoBanco</code>.</td></tr></table>
+<h3>Percurso real</h3><ol><li><code>CadastroClienteView.cadastrar()</code> lê os campos.</li><li><code>ClienteController.cadastrarCliente()</code> normaliza CPF e cria o Model.</li><li><code>JdbcClienteRepository.salvar()</code> executa <code>INSERT</code> com parâmetros.</li><li>SQLite aplica PK, CHECK e NOT NULL.</li><li>O resultado volta à View, que atualiza mensagem/lista.</li></ol>
+<h3>Resultado esperado</h3><p>Você deve apontar onde colocar uma regra de negócio e onde colocar uma consulta SQL sem misturar responsabilidades.</p>
+<h3>Por que isso importa</h3><p>A separação permite trocar a persistência sem redesenhar todas as telas e facilita testar regras sem abrir a janela.</p>
+<h3>Exercício curto</h3><p>Siga o cadastro de veículo desde <code>VeiculoView</code> até <code>JdbcVeiculoRepository</code>.</p>
+<h3>Perguntas de compreensão</h3><ol><li>A View deve montar SQL?</li><li>Quem escolhe o caminho do banco?</li><li>Por que o Main cria e injeta os objetos?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 7 — Entender o CRUD</h1>
+<h3>Objetivo</h3><p>Demonstrar Create, Read, Update e Delete reais em clientes, veículos e vendedores.</p>
+<h3>Pré-requisitos</h3><p>Aplicação aberta com uma cópia da base demo.</p>
+<h3>Telas a abrir</h3><p>Cadastrar cliente/veículo/vendedor e as três telas de listagem.</p>
+<h3>Fluxo e SQL</h3>
+<table><tr><th>Operação</th><th>Ação</th><th>SQL</th><th>Validação</th></tr><tr><td>Create</td><td>Preencher cadastro e salvar.</td><td><code>INSERT INTO ... VALUES (?, ...)</code></td><td>Obrigatórios, duplicidade, valores.</td></tr><tr><td>Read</td><td>Abrir lista/pesquisar.</td><td><code>SELECT ... WHERE ...</code></td><td>Parâmetro normalizado.</td></tr><tr><td>Update</td><td>Selecionar e editar formulário preenchido.</td><td><code>UPDATE ... SET ... WHERE chave=?</code></td><td>Mesmas regras do cadastro.</td></tr><tr><td>Delete</td><td>Selecionar, confirmar e excluir.</td><td><code>DELETE FROM ... WHERE chave=?</code></td><td>FK impede vínculo histórico.</td></tr></table>
+<h3>Ações na ordem correta</h3><ol><li>Cadastre um cliente fictício.</li><li>Pesquise o CPF.</li><li>Selecione a linha; edite telefone.</li><li>Selecione novamente; confirme exclusão.</li><li>Tente excluir Ana Martins e leia a mensagem de vínculo.</li><li>Repita o raciocínio para um veículo disponível sem venda e para um vendedor sem venda.</li></ol>
+<h3>Resultado esperado</h3><p>Listas são atualizadas após cada operação. Exclusão sem vínculo remove fisicamente. Exclusão com vínculo falha sem alterar o banco.</p>
+<h3>Por que isso importa</h3><p>Ter setters no Model não é CRUD disponível ao usuário. O trabalho exige seleção, formulário preenchido, confirmação, SQL e atualização visual.</p>
+<h3>Exercícios</h3><ul><li>Cliente: alterar e-mail.</li><li>Veículo: alterar cor e preço anunciado.</li><li>Vendedor: alterar comissão e inativar.</li><li>Exclusão: criar um registro descartável e apagá-lo.</li></ul>
+<h3>Perguntas de compreensão</h3><ol><li>Inativar é o mesmo que DELETE?</li><li>Por que as chaves não são editadas na interface?</li><li>Quem transforma erro de FK em mensagem clara?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 8 — Entender a venda e a transação</h1>
+<h3>Objetivo</h3><p>Explicar por que venda e estoque precisam ser confirmados juntos.</p>
+<h3>Pré-requisitos</h3><p>Conhecer FK, commit e rollback.</p>
+<h3>Arquivos a abrir</h3><ul><li><code>VendaController.java</code>;</li><li><code>Venda.java</code>;</li><li><code>JdbcVendaRepositorio.java</code>;</li><li><code>PersistenciaJdbcTest.java</code>.</li></ul>
+<h3>Sequência</h3><ol><li>Buscar veículo, cliente e vendedor.</li><li>Validar vendedor ativo, valor positivo e data não futura.</li><li>Criar Venda e calcular comissão histórica.</li><li>Abrir conexão e desligar autocommit.</li><li>Executar <code>UPDATE veiculos SET situacao='VENDIDO' WHERE chassi=? AND situacao='DISPONIVEL'</code>.</li><li>Exigir exatamente uma linha atualizada.</li><li>Executar o <code>INSERT</code> em vendas.</li><li>Executar <code>commit</code>.</li><li>Em qualquer erro, executar <code>rollback</code> e não mostrar sucesso.</li></ol>
+<h3>Proteções contra duplicidade</h3><ul><li>validação do status no Model;</li><li>UPDATE condicional no banco;</li><li><code>UNIQUE</code> em <code>vendas.veiculo_chassi</code>;</li><li>FKs dos três envolvidos.</li></ul>
+<h3>Resultado esperado</h3><p>Ou venda e estoque mudam juntos, ou nenhum dos dois muda. Não existe estado confirmado pela metade.</p>
+<h3>Por que isso importa</h3><p>Sem transação, uma falha entre UPDATE e INSERT poderia sumir com o veículo disponível sem criar histórico da venda.</p>
+<h3>Exercício curto</h3><p>Leia o teste <code>desfazMudancaDoEstoqueQuandoInsercaoDaVendaFalha</code> e explique como um vendedor inexistente força a FK a falhar.</p>
+<h3>Perguntas de compreensão</h3><ol><li>O que o autocommit faria?</li><li>Por que conferir a quantidade de linhas do UPDATE?</li><li>Onde a comissão histórica é definida?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 9 — Estudar os 12 relatórios</h1>
+<h3>Objetivo</h3><p>Relacionar perguntas de negócio, categorias SQL, parâmetros e resultados verificáveis.</p>
+<h3>Pré-requisitos</h3><p>Saber SELECT, JOIN, GROUP BY e subconsulta em nível introdutório.</p>
+<h3>Arquivos ou telas a abrir</h3><ul><li>tela **Relatórios SQL**;</li><li><code>RelatorioRepository.java</code>;</li><li><code>docs/04_catalogo_de_consultas.md</code>.</li></ul>
+<h3>Roteiro de estudo</h3>
+<table><tr><th>Código</th><th>Pergunta e comandos principais</th><th>Parâmetro/resultado demo</th><th>Conferência</th></tr>
+<tr><td>J01</td><td>Quem comprou qual veículo? JOIN vendas, clientes e veículos.</td><td>Nenhum; 12 linhas.</td><td>Compare FKs e PKs.</td></tr>
+<tr><td>J02</td><td>Quem vendeu e qual comissão? JOIN com vendedores.</td><td>Nenhum; 12 linhas.</td><td>147000 × 3% = 4410.</td></tr>
+<tr><td>J03</td><td>Quais vendidos e compradores? Dois JOINs e filtro VENDIDO.</td><td>Nenhum; 12 linhas.</td><td>Conte veículos vendidos.</td></tr>
+<tr><td>G01</td><td>Desempenho por vendedor? LEFT JOIN, COUNT, SUM.</td><td>10 linhas.</td><td>Rafael: 185000 + 147000.</td></tr>
+<tr><td>G02</td><td>Totais por marca? GROUP BY marca.</td><td>9 marcas.</td><td>Toyota: 130000 + 225000.</td></tr>
+<tr><td>G03</td><td>Clientes recorrentes? GROUP BY e HAVING &gt; 1.</td><td>3 clientes.</td><td>Conte J01 por cliente.</td></tr>
+<tr><td>D01</td><td>Vendas do mês? strftime em mês e ano.</td><td>2/2025; 1 linha.</td><td>Data 2025-02-10.</td></tr>
+<tr><td>D02</td><td>Dias no estoque? date e julianday.</td><td>18 linhas.</td><td>Subtraia duas datas.</td></tr>
+<tr><td>D03</td><td>Totais mensais? strftime + GROUP BY.</td><td>12 grupos.</td><td>Soma das quantidades = 12.</td></tr>
+<tr><td>S01</td><td>Preço acima da média? Subconsulta AVG.</td><td>10 veículos.</td><td>Compare com AVG separado.</td></tr>
+<tr><td>S02</td><td>Vendedor acima da média? CTE + subconsulta AVG.</td><td>2 vendedores.</td><td>Compare com totais G01.</td></tr>
+<tr><td>S03</td><td>Cliente sem compra? NOT EXISTS correlacionado.</td><td>3 clientes.</td><td>CPF não aparece em vendas.</td></tr></table>
+<h3>SQL real resumido</h3>
+<pre>-- J01: JOIN
+SELECT ve.id, c.nome, v.marca || ' ' || v.modelo,
+       ve.valor_venda_centavos / 100.0
+FROM vendas ve JOIN clientes c ON c.cpf=ve.cliente_cpf
+JOIN veiculos v ON v.chassi=ve.veiculo_chassi;
+
+-- G03: GROUP BY e HAVING
+SELECT c.cpf, c.nome, COUNT(ve.id), SUM(ve.valor_venda_centavos)/100.0
+FROM clientes c JOIN vendas ve ON ve.cliente_cpf=c.cpf
+GROUP BY c.cpf, c.nome HAVING COUNT(ve.id)&gt;1;
+
+-- D01: funções de data e parâmetros
+SELECT id, data_venda, valor_venda_centavos/100.0 FROM vendas
+WHERE CAST(strftime('%m',data_venda) AS INTEGER)=?
+AND CAST(strftime('%Y',data_venda) AS INTEGER)=?;
+
+-- S03: subconsulta
+SELECT c.cpf, c.nome FROM clientes c
+WHERE NOT EXISTS (SELECT 1 FROM vendas ve WHERE ve.cliente_cpf=c.cpf);</pre>
+<p>O SQL integral dos doze relatórios, com aliases e ordenação reais, está no catálogo técnico e na classe <code>RelatorioRepository</code>. Durante o estudo, abra um código por vez, cubra o restante e tente prever o resultado antes de executar.</p>
+<h3>Resultado esperado</h3><p>Você deve explicar ao menos um exemplo de cada categoria e saber por que D01–D03 usam funções de datas, não apenas BETWEEN.</p>
+<h3>Por que isso importa</h3><p>As consultas respondem perguntas reais e são acessíveis pela aplicação; não são comandos soltos criados apenas para contagem.</p>
+<h3>Exercício curto</h3><p>Execute J01, G03, D01 e S03. Para cada resultado, explique uma linha sem ler a descrição.</p>
+<h3>Perguntas de compreensão</h3><ol><li>Por que G01 usa LEFT JOIN?</li><li>Qual consulta usa HAVING?</li><li>Qual diferença entre JOIN e subconsulta em S03?</li><li>Por que valores são divididos por 100 somente no relatório?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 10 — Conferir a entrega</h1>
+<h3>Objetivo</h3><p>Reproduzir o projeto a partir das instruções e localizar evidências de cada requisito.</p>
+<h3>Pré-requisitos</h3><p>Projeto completo e terminal na pasta raiz.</p>
+<h3>Arquivos a abrir</h3><ul><li><code>README.md</code>;</li><li><code>docs/06_testes_e_verificacoes.md</code>;</li><li><code>docs/07_checklist_e_rastreabilidade.md</code>;</li><li>relatórios do Maven em <code>target/surefire-reports</code>.</li></ul>
+<h3>Ações na ordem correta</h3><ol><li>Execute <code>git status --short</code> e confirme que não houve commit/push.</li><li>Execute <code>mvn test</code>.</li><li>Recrie e verifique a base demo.</li><li>Abra a aplicação com a propriedade do banco demo.</li><li>Faça o CRUD manual de um registro descartável.</li><li>Tente excluir um registro vinculado.</li><li>Registre uma venda e confira estoque/histórico.</li><li>Feche e reabra.</li><li>Execute os 12 relatórios.</li><li>Compare script, modelo, dicionário e código.</li></ol>
+<h3>Resultado esperado</h3><p>Testes verdes; contagens 12/10/18/12; persistência após reabertura; relatórios com resultados; nenhuma senha ou dado pessoal real.</p>
+<h3>Por que isso importa</h3><p>“O código parece certo” não é evidência. A entrega acadêmica precisa ser reproduzível e coerente.</p>
+<h3>Exercício curto</h3><p>Escolha BD06 na matriz de rastreabilidade e localize requisito, implementação e teste.</p>
+<h3>Perguntas de compreensão</h3><ol><li>Qual teste prova rollback?</li><li>Onde ficam os scripts?</li><li>Qual arquivo prova a quantidade por tabela?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Etapa 11 — Preparar a apresentação</h1>
+<h3>Objetivo</h3><p>Apresentar problema, solução, banco e evidências em uma sequência segura.</p>
+<h3>Pré-requisitos</h3><p>Ter realizado ao menos uma vez o roteiro manual completo.</p>
+<h3>Arquivos ou telas a abrir</h3><p>README, diagrama, aplicação, <code>JdbcVendaRepositorio</code>, catálogo e resultado dos testes.</p>
+<h3>Roteiro sequencial</h3><ol><li>Problema e MVP.</li><li>Arquitetura MVC + Repository.</li><li>Modelo de quatro tabelas e normalização.</li><li>CRUD com exclusão permitida e bloqueada.</li><li>Venda transacional e estoque.</li><li>Resumo por período.</li><li>Um relatório de cada categoria.</li><li>Testes e limitações.</li></ol>
+<h3>Resultado esperado</h3><p>Uma demonstração de 12 a 15 minutos, sem improvisar dados nem afirmar requisitos desconhecidos.</p>
+<h3>Por que isso importa</h3><p>A ordem acompanha o raciocínio do professor: requisito, modelo, implementação, comportamento e evidência.</p>
+<h3>Exercício curto</h3><p>Cronometre a apresentação. Se passar de 15 minutos, reduza detalhes de telas, não as evidências de transação e SQL.</p>
+<h3>Perguntas de compreensão</h3><ol><li>Como responder “por que SQLite”?</li><li>Como provar que DELETE é físico?</li><li>Como explicar centavos inteiros e BigDecimal?</li><li>Como responder sobre requisitos desconhecidos?</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Respostas das perguntas de compreensão</h1>
+<h2>Etapa 1</h2><ol><li>Registrar venda, pois conecta três entidades e muda o estoque.</li><li>Para saber comprador, item e responsável, mantendo integridade.</li><li>Financiamento, nota fiscal, DETRAN, app, filiais, IA e contabilidade completa.</li></ol>
+<h2>Etapa 2</h2><ol><li>Não; foram preservados.</li><li>Não; o povoamento só ocorre por comando explícito.</li><li>Enunciado completo não localizado, sem cancelamento de venda e sem importação automática de TXT.</li></ol>
+<h2>Etapa 3</h2><ol><li>Porque valor/data não garantem identidade e podem repetir.</li><li>Veículo zero km pode ainda não possuir placa.</li><li>Em <code>UNIQUE(vendas.veiculo_chassi)</code>, no status e no UPDATE condicional.</li></ol>
+<h2>Etapa 4</h2><ol><li>1FN.</li><li>As chaves primárias são simples, então não há dependência parcial.</li><li>Não: é fato histórico da operação, documentado para não depender da regra atual.</li></ol>
+<h2>Etapa 5</h2><ol><li>Não.</li><li>Para haver vendas e também estoque disponível, além de reservado/manutenção.</li><li>Com <code>-Dconcessionaria.db=...</code> ou <code>CONCESSIONARIA_DB</code>.</li></ol>
+<h2>Etapa 6</h2><ol><li>Não; SQL pertence ao Repository.</li><li><code>ConexaoBanco</code>.</li><li>Para montar dependências uma vez e manter as camadas desacopladas.</li></ol>
+<h2>Etapa 7</h2><ol><li>Não; DELETE remove a linha, inativação mantém.</li><li>São chaves usadas por referências e não devem mudar no fluxo comum.</li><li><code>ErroBanco</code>, chamado pelos repositórios JDBC.</li></ol>
+<h2>Etapa 8</h2><ol><li>Confirmaria cada comando sozinho e poderia deixar operação pela metade.</li><li>Zero linhas significa indisponível ou concorrência; não se deve inserir a venda.</li><li>No construtor de <code>Venda</code> e nas colunas históricas da tabela.</li></ol>
+<h2>Etapa 9</h2><ol><li>Para mostrar também vendedores sem vendas.</li><li>G03.</li><li>JOIN combina linhas existentes; NOT EXISTS testa ausência de correspondência.</li><li>O armazenamento continua exato em centavos; a divisão serve só para leitura em reais.</li></ol>
+<h2>Etapa 10</h2><ol><li><code>desfazMudancaDoEstoqueQuandoInsercaoDaVendaFalha</code>.</li><li><code>src/main/resources/banco</code>.</li><li><code>VerificarBancoDemo</code> e o teste de contagens.</li></ol>
+<h2>Etapa 11</h2><ol><li>Não havia SGBD exigido; SQLite é relacional, offline, simples e usa JDBC.</li><li>Excluir cadastro sem vínculo e mostrar que a linha desapareceu; o teste também confirma.</li><li>BigDecimal evita aproximação no domínio e centavos inteiros preservam valor exato no SQLite.</li><li>Dizer que foram atendidos os requisitos fornecidos e registrar que o enunciado completo não foi encontrado.</li></ol>
+
+<div class="pagebreak"></div>
+<h1>Checklist final de estudo</h1>
+<p class="check">☐ Consigo explicar o problema e o MVP.<br>☐ Desenho as quatro tabelas e três relacionamentos.<br>☐ Justifico 1FN, 2FN e 3FN.<br>☐ Recrio a base demo e confiro contagens.<br>☐ Sigo uma ação da View ao banco.<br>☐ Demonstro CRUD completo e bloqueio por vínculo.<br>☐ Explico commit e rollback da venda.<br>☐ Explico uma consulta de cada categoria.<br>☐ Sei localizar testes e evidências.<br>☐ Apresento limitações sem inventar requisitos.</p>
+<div class="alerta"><strong>Antes da aula:</strong> use uma cópia da base demo, execute os comandos uma vez, confira Java/Maven e leve a documentação junto com o projeto. Se compactar, use ZIP; não use RAR.</div>
+
+</body>
+</html>

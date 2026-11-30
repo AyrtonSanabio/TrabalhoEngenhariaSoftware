@@ -14,6 +14,8 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
+import javax.swing.JOptionPane;
+import javax.swing.JCheckBox;
 import javax.swing.table.AbstractTableModel;
 
 import br.com.f2a.concessionaria.controller.VendedorController;
@@ -26,6 +28,7 @@ public class ListaVendedoresView extends JPanel {
     private final JTextField campoCodigo = TemaVisual.comFontePadrao(new JTextField());
     private final ModeloTabela modeloTabela = new ModeloTabela();
     private final JLabel rotuloResultado = new JLabel();
+    private final JTable tabela = new JTable(modeloTabela);
 
     public ListaVendedoresView(VendedorController controller) {
         this.controller = controller;
@@ -65,7 +68,6 @@ public class ListaVendedoresView extends JPanel {
     }
 
     private JScrollPane montarTabela() {
-        JTable tabela = new JTable(modeloTabela);
         tabela.setFont(TemaVisual.fonteNormal(12f));
         tabela.setRowHeight(30);
         tabela.setSelectionMode(ListSelectionModel.SINGLE_SELECTION);
@@ -101,7 +103,69 @@ public class ListaVendedoresView extends JPanel {
         painel.add(campoCodigo);
         painel.add(buscar);
         painel.add(listarTodos);
+
+        JButton editar = TemaVisual.botaoSecundario("Editar selecionado");
+        editar.addActionListener(e -> editarSelecionado());
+        painel.add(editar);
+
+        JButton excluir = TemaVisual.botaoSecundario("Excluir selecionado");
+        excluir.addActionListener(e -> excluirSelecionado());
+        painel.add(excluir);
         return painel;
+    }
+
+    private Vendedor selecionado() {
+        int linha = tabela.getSelectedRow();
+        if (linha < 0) throw new IllegalArgumentException("Selecione um vendedor na tabela.");
+        return modeloTabela.getVendedor(tabela.convertRowIndexToModel(linha));
+    }
+
+    private void editarSelecionado() {
+        try {
+            Vendedor v = selecionado();
+            JTextField nome = new JTextField(v.getNome());
+            JTextField cpf = new JTextField(v.getCpf());
+            JTextField telefone = new JTextField(v.getTelefone() == null ? "" : v.getTelefone());
+            JTextField email = new JTextField(v.getEmail() == null ? "" : v.getEmail());
+            JTextField salario = new JTextField(v.getSalarioFixo().toPlainString());
+            JTextField comissao = new JTextField(v.getComissaoPercentual().toPlainString());
+            JCheckBox ativo = new JCheckBox("Vendedor ativo", v.isAtivo());
+            JPanel formulario = new JPanel(new java.awt.GridLayout(0, 2, 8, 8));
+            formulario.add(new JLabel("Código (não editável):")); formulario.add(new JLabel(v.getCodigo()));
+            formulario.add(new JLabel("Nome:")); formulario.add(nome);
+            formulario.add(new JLabel("CPF:")); formulario.add(cpf);
+            formulario.add(new JLabel("Telefone:")); formulario.add(telefone);
+            formulario.add(new JLabel("E-mail:")); formulario.add(email);
+            formulario.add(new JLabel("Salário fixo:")); formulario.add(salario);
+            formulario.add(new JLabel("Comissão %:")); formulario.add(comissao);
+            formulario.add(new JLabel("Situação:")); formulario.add(ativo);
+            if (JOptionPane.showConfirmDialog(this, formulario, "Editar vendedor",
+                    JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+                controller.atualizarVendedor(v.getCodigo(), nome.getText(), cpf.getText(), telefone.getText(),
+                        email.getText(), salario.getText(), comissao.getText(), ativo.isSelected());
+                atualizarListagem();
+                JOptionPane.showMessageDialog(this, "Vendedor atualizado com sucesso.");
+            }
+        } catch (IllegalArgumentException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Não foi possível editar",
+                    JOptionPane.ERROR_MESSAGE);
+        }
+    }
+
+    private void excluirSelecionado() {
+        try {
+            Vendedor v = selecionado();
+            if (JOptionPane.showConfirmDialog(this, "Excluir o vendedor " + v.getNome() + "?",
+                    "Confirmar exclusão", JOptionPane.YES_NO_OPTION,
+                    JOptionPane.WARNING_MESSAGE) == JOptionPane.YES_OPTION) {
+                controller.excluirVendedor(v.getCodigo());
+                atualizarListagem();
+                JOptionPane.showMessageDialog(this, "Vendedor excluído com sucesso.");
+            }
+        } catch (IllegalArgumentException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Não foi possível excluir",
+                    JOptionPane.ERROR_MESSAGE);
+        }
     }
 
     private void buscarVendedor() {
@@ -147,6 +211,10 @@ public class ListaVendedoresView extends JPanel {
         void setVendedores(List<Vendedor> vendedores) {
             this.vendedores = vendedores;
             fireTableDataChanged();
+        }
+
+        Vendedor getVendedor(int linha) {
+            return vendedores.get(linha);
         }
 
         @Override
