@@ -100,7 +100,7 @@ public class VendaView extends JPanel {
         }
     }
 
-    private void limpar() {
+    void limpar() {
         campoChassi.setText("");
         campoCpf.setText("");
         campoCodigo.setText("");

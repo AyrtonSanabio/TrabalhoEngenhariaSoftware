@@ -16,6 +16,8 @@ import br.com.f2a.concessionaria.repository.jdbc.JdbcVendaRepositorio;
 import br.com.f2a.concessionaria.repository.jdbc.JdbcVendedorRepository;
 import br.com.f2a.concessionaria.repository.jdbc.RelatorioRepository;
 import br.com.f2a.concessionaria.view.MenuPrincipalView;
+import br.com.f2a.concessionaria.view.JanelaVendedorView;
+import br.com.f2a.concessionaria.view.PainelVendedorView;
 
 public class Main {
 
@@ -39,9 +41,16 @@ public class Main {
         // invokeLater joga a criacao da janela para a thread grafica do Swing.
         // Essa e a forma recomendada em Java: todo componente visual deve ser
         // criado e alterado nessa thread, nunca direto na main.
-        SwingUtilities.invokeLater(
-                () -> new MenuPrincipalView(veiculoController, clienteController, vendedorController,
-                    vendaController, relatorioController).setVisible(true));
+        boolean modoVendedor = java.util.Arrays.asList(args).contains("--vendedor");
+        SwingUtilities.invokeLater(() -> {
+            if (modoVendedor) {
+                new JanelaVendedorView(new PainelVendedorView(veiculoController,
+                        clienteController, vendaController)).setVisible(true);
+            } else {
+                new MenuPrincipalView(veiculoController, clienteController, vendedorController,
+                        vendaController, relatorioController).setVisible(true);
+            }
+        });
     }
 
     /**
