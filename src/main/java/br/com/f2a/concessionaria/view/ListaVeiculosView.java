@@ -43,9 +43,15 @@ public class ListaVeiculosView extends JPanel {
     private final ModeloTabela modeloTabela = new ModeloTabela();
     private final JLabel rotuloResultado = new JLabel();
     private final JTable tabela = new JTable(modeloTabela);
+    private final boolean permitirAlteracoes;
 
     public ListaVeiculosView(VeiculoController controller) {
+        this(controller, true);
+    }
+
+    public ListaVeiculosView(VeiculoController controller, boolean permitirAlteracoes) {
         this.controller = controller;
+        this.permitirAlteracoes = permitirAlteracoes;
 
         setLayout(new BorderLayout(0, 12));
         setBackground(TemaVisual.FUNDO);
@@ -172,7 +178,7 @@ public class ListaVeiculosView extends JPanel {
         acoes.add(editar);
         acoes.add(excluir);
         painel.add(filtros, BorderLayout.CENTER);
-        painel.add(acoes, BorderLayout.SOUTH);
+        if (permitirAlteracoes) painel.add(acoes, BorderLayout.SOUTH);
         return painel;
     }
 

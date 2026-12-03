@@ -11,6 +11,12 @@ import javax.swing.BorderFactory;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTabbedPane;
+
+import br.com.f2a.concessionaria.controller.ClienteController;
+import br.com.f2a.concessionaria.controller.ConsultaComissaoVendedor;
+import br.com.f2a.concessionaria.controller.VeiculoController;
+import br.com.f2a.concessionaria.controller.VendaController;
 
 /** Painel compartilhado pelos vendedores, sem rotas para a administracao. */
 public final class PainelVendedorView extends JPanel {
@@ -19,6 +25,51 @@ public final class PainelVendedorView extends JPanel {
     private final Map<String, JButton> navegacao = new LinkedHashMap<>();
     private final Map<String, Runnable> preparar = new LinkedHashMap<>();
     private final Runnable limparComissao;
+
+    public PainelVendedorView(VeiculoController veiculos, ClienteController clientes,
+            VendaController vendas) {
+        this(veiculos, clientes, vendas, ConsultaComissaoVendedor.indisponivel());
+    }
+
+    public PainelVendedorView(VeiculoController veiculos, ClienteController clientes,
+            VendaController vendas, ConsultaComissaoVendedor consultaComissao) {
+        this(new ListaVeiculosView(veiculos, false), new ListaClientesView(clientes, false),
+                new CadastroClienteView(clientes), new VendaView(vendas),
+                new HistoricoVendasView(vendas), new AcessoComissaoVendedorView(consultaComissao));
+    }
+
+    private PainelVendedorView(ListaVeiculosView carros, ListaClientesView clientes,
+            CadastroClienteView cadastroCliente, VendaView venda, HistoricoVendasView historico,
+            AcessoComissaoVendedorView comissao) {
+        this(carros, abas("Consultar clientes", clientes, "Cadastrar cliente", cadastroCliente,
+                        clientes::prepararParaUso),
+                abas("Registrar venda", venda, "Histórico", historico,
+                        historico::prepararParaUso), comissao, () -> {
+                    comissao.limpar();
+                    venda.limpar();
+                });
+        aoAbrir("carros", carros::prepararParaUso);
+        aoAbrir("clientes", () -> {
+            clientes.prepararParaUso();
+            cadastroCliente.prepararParaUso();
+        });
+        aoAbrir("vendas", () -> {
+            venda.prepararParaUso();
+            historico.prepararParaUso();
+        });
+        prepararParaUso();
+    }
+
+    private static JPanel abas(String primeiroNome, JPanel primeira, String segundoNome,
+            JPanel segunda, Runnable atualizar) {
+        JTabbedPane abas = new JTabbedPane();
+        abas.addTab(primeiroNome, primeira);
+        abas.addTab(segundoNome, segunda);
+        abas.addChangeListener(e -> atualizar.run());
+        JPanel area = new JPanel(new BorderLayout());
+        area.add(abas, BorderLayout.CENTER);
+        return area;
+    }
 
     PainelVendedorView(JPanel carros, JPanel clientes, JPanel vendas, JPanel comissao,
             Runnable limparComissao) {

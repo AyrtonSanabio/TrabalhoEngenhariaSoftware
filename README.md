@@ -2,6 +2,27 @@
 
 Projeto acadêmico da equipe F2A para integrar os trabalhos de Engenharia de Software e Banco de Dados.
 
+## Painel do vendedor
+
+Para abrir somente o painel compartilhado dos vendedores:
+
+```powershell
+mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.Main" "-Dexec.args=--vendedor"
+```
+
+O painel tem Carros, Clientes, Vendas e Comissão. Carros e clientes permitem
+consulta, clientes também podem ser cadastrados e vendas podem ser registradas
+com o código do responsável. As listagens do painel não oferecem edição ou
+exclusão administrativa. Sem `--vendedor`, o menu de gestão continua disponível
+como antes. O modo vendedor não instancia esse menu e não tem botão para abri-lo.
+
+A consulta de comissão exige código e senha a cada consulta. A integração real
+de credenciais e consulta protegida depende das tarefas #88, #89 e #92: até lá,
+o serviço padrão recusa a consulta e não mostra valores. O contrato
+`ConsultaComissaoVendedor` é o ponto de integração para validar as credenciais
+no controller e devolver apenas o resumo do vendedor autenticado.
+Ao trocar de área, os dados da consulta e do formulário de venda são limpos.
+
 ## Equipe
 
 - André Nogueira Oliveira
