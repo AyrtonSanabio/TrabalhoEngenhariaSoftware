@@ -1,6 +1,7 @@
 package br.com.f2a.concessionaria.model;
 
 import java.math.BigDecimal;
+import java.math.RoundingMode;
 import java.util.List;
 
 /** Resultado consolidado de uma consulta de vendas. */
@@ -28,6 +29,6 @@ public final class ResumoVendas {
     }
 
     public BigDecimal getTicketMedio() {
-        return new BigDecimal("0.00");
+        return totalVendido.setScale(2, RoundingMode.HALF_UP);
     }
 }
