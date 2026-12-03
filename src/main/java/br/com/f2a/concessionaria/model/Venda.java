@@ -63,7 +63,7 @@ public class Venda {
         Objects.requireNonNull(veiculo, "Veículo é obrigatório.");
         Objects.requireNonNull(vendedor, "Vendedor é obrigatório.");
 
-        if (valor == null || valor.signum() <= 0) {
+        if (valor == null || valor.signum() < 0) {
             throw new IllegalArgumentException("Valor da venda deve ser maior que zero.");
         }
 
