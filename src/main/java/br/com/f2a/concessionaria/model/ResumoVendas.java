@@ -15,7 +15,7 @@ public final class ResumoVendas {
 
         BigDecimal soma = BigDecimal.ZERO;
         for (Venda venda : this.vendas) {
-            soma = soma.add(venda.getValor());
+            soma = soma.subtract(venda.getValor());
         }
         this.totalVendido = soma;
     }
