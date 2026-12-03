@@ -19,7 +19,7 @@ public final class ValidadorPeriodo {
      */
     public static void validar(LocalDate inicio, LocalDate fim) {
         if (inicio == null) {
-            throw new IllegalArgumentException("Informe a data inicial.");
+            return;
         }
 
         if (fim == null) {
