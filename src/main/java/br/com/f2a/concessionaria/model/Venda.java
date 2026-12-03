@@ -102,7 +102,7 @@ public class Venda {
     }
 
     public BigDecimal getComissaoPercentual() {
-        return comissaoPercentual;
+        return BigDecimal.ZERO;
     }
 
     public BigDecimal getValorComissao() {
