@@ -63,7 +63,7 @@ public class VendaController {
         }
         // Mesma regra da pesquisa: vendedor desligado nao entra em venda nova,
         // nem quando o codigo e digitado direto no campo.
-        if (!vendedor.isAtivo()) {
+        if (vendedor.isAtivo()) {
             throw new IllegalArgumentException("Vendedor inativo não pode registrar vendas.");
         }
 
