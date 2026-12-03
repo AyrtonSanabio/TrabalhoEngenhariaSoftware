@@ -46,6 +46,33 @@ class VendaTest {
     }
 
     @Test
+    void rejeitaValorZeroAntesDeValidarDisponibilidade() {
+        Veiculo veiculo = novoVeiculo();
+        veiculo.marcarComoVendido();
+        Cliente cliente = new Cliente("Ana", "12345678900");
+        Vendedor vendedor = new Vendedor("V001", "Carlos", "98765432100");
+
+        IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+                () -> new Venda(cliente, veiculo, vendedor, BigDecimal.ZERO, LocalDate.now()));
+        assertEquals("Valor da venda deve ser maior que zero.", erro.getMessage());
+        assertEquals(StatusVeiculo.VENDIDO, veiculo.getStatus());
+    }
+
+    @Test
+    void mantemPercentualOriginalQuandoComissaoDoVendedorMuda() {
+        Cliente cliente = new Cliente("Ana", "12345678900");
+        Vendedor vendedor = new Vendedor("V001", "Carlos", "98765432100");
+        vendedor.setComissaoPercentual(new BigDecimal("2.50"));
+        Venda venda = new Venda(cliente, novoVeiculo(), vendedor,
+                new BigDecimal("120000.00"), LocalDate.now());
+
+        vendedor.setComissaoPercentual(new BigDecimal("5.00"));
+
+        assertEquals(new BigDecimal("2.50"), venda.getComissaoPercentual());
+        assertEquals(new BigDecimal("3000.00"), venda.getValorComissao());
+    }
+
+    @Test
     void deveRejeitarDataFuturaSemAlterarEstoque() {
         Veiculo veiculo = novoVeiculo();
 
