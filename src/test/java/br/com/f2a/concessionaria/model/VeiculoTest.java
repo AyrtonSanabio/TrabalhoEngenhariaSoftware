@@ -20,6 +20,38 @@ class VeiculoTest {
         assertEquals(0, veiculo.getQuilometragem());
     }
 
+    // Valor-limite apontado no estudo dirigido (E27-28): -1, 0 e 1.
+    @Test
+    void quilometragemNegativaNaFronteiraEhRecusada() {
+        Veiculo veiculo = novoVeiculo("ABC123");
+        veiculo.setQuilometragem(500);
+
+        IllegalArgumentException erro = assertThrows(IllegalArgumentException.class,
+                () -> veiculo.setQuilometragem(-1));
+
+        assertEquals("Quilometragem não pode ser negativa.", erro.getMessage());
+        assertEquals(500, veiculo.getQuilometragem());
+    }
+
+    @Test
+    void quilometragemZeroEhAceita() {
+        Veiculo veiculo = novoVeiculo("ABC123");
+        veiculo.setQuilometragem(500);
+
+        veiculo.setQuilometragem(0);
+
+        assertEquals(0, veiculo.getQuilometragem());
+    }
+
+    @Test
+    void quilometragemUmEhAceita() {
+        Veiculo veiculo = novoVeiculo("ABC123");
+
+        veiculo.setQuilometragem(1);
+
+        assertEquals(1, veiculo.getQuilometragem());
+    }
+
     @Test
     void deveControlarMudancasDeStatus() {
         Veiculo veiculo = novoVeiculo("ABC123");
