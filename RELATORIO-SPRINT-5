@@ -1,0 +1,11 @@
+# Relatório da Sprint 5 — CP5
+
+## Linha de base
+
+- Código de partida: `4ed06a2`.
+- A primeira execução teve 145 testes aprovados e uma falha no teste de integração da data da venda. O teste usava a data local e o gatilho do SQLite usava UTC. Os dados do teste agora são relativos à mesma data do SQLite, e cada rejeição confere a mensagem do gatilho esperado.
+- Após ajustar o teste: 146 testes aprovados.
+- JaCoCo 0.8.14, suíte inteira com classes recompiladas (`mvn -P cobertura verify`, em 02/12/2026):
+  - C0 (instruções): 8.100 de 15.399, **52,60%**.
+  - C1 (ramos): 397 de 742, **53,50%**.
+- Cobertura do estudo dirigido (E27–28): pendente de confirmação na folha da equipe. Diferença com o estudo dirigido: pendente do valor original e da métrica correspondente.

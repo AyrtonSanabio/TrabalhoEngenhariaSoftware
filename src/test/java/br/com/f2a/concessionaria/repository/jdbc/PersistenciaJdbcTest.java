@@ -152,13 +152,15 @@ class PersistenciaJdbcTest {
     void bancoReforcaDataFuturaEVendedorInativo() throws Exception {
         String sql = "INSERT INTO vendas (cliente_cpf, veiculo_chassi, vendedor_codigo, "
                 + "valor_venda_centavos, data_venda, comissao_percentual, valor_comissao_centavos) "
-                + "VALUES (?, ?, ?, ?, ?, ?, ?)";
+                + "VALUES (?, ?, ?, ?, date('now', ?), ?, ?)";
         try (Connection conexao = banco.abrir(); PreparedStatement comando = conexao.prepareStatement(sql)) {
-            preencherVendaDireta(comando, "V001", LocalDate.now().plusDays(1).toString());
-            assertThrows(SQLException.class, comando::executeUpdate);
+            preencherVendaDireta(comando, "V001", "+1 day");
+            SQLException dataFutura = assertThrows(SQLException.class, comando::executeUpdate);
+            assertTrue(dataFutura.getMessage().contains("data da venda nao pode ser futura"));
 
-            preencherVendaDireta(comando, "V010", LocalDate.now().toString());
-            assertThrows(SQLException.class, comando::executeUpdate);
+            preencherVendaDireta(comando, "V010", "+0 days");
+            SQLException vendedorInativo = assertThrows(SQLException.class, comando::executeUpdate);
+            assertTrue(vendedorInativo.getMessage().contains("vendedor inativo nao pode registrar venda"));
         }
         assertEquals(StatusVeiculo.DISPONIVEL,
                 veiculos.buscarPorChassi("CHASSI-DEMO-00015").getStatus());
@@ -173,13 +175,13 @@ class PersistenciaJdbcTest {
     }
 
     private static void preencherVendaDireta(PreparedStatement comando, String vendedor,
-                                               String data) throws SQLException {
+                                               String deslocamentoData) throws SQLException {
         comando.clearParameters();
         comando.setString(1, "10101010101");
         comando.setString(2, "CHASSI-DEMO-00015");
         comando.setString(3, vendedor);
         comando.setLong(4, 15000000);
-        comando.setString(5, data);
+        comando.setString(5, deslocamentoData);
         comando.setBigDecimal(6, new BigDecimal("2.00"));
         comando.setLong(7, 300000);
     }
