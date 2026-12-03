@@ -9,3 +9,51 @@
   - C0 (instruções): 8.100 de 15.399, **52,60%**.
   - C1 (ramos): 397 de 742, **53,50%**.
 - Cobertura do estudo dirigido (E27–28): pendente de confirmação na folha da equipe. Diferença com o estudo dirigido: pendente do valor original e da métrica correspondente.
+
+## TDD
+
+Comportamento novo: calcular o ticket médio das vendas que aparecem no Histórico de Vendas. O resumo mostra a média do histórico completo ou do período selecionado, conforme o filtro da tela. O cálculo divide o total pelo número de vendas e arredonda para centavos, com meio centavo arredondado para cima.
+
+| Ciclo | Teste escrito primeiro | Falha observada | Resultado após a implementação |
+| --- | --- | --- | --- |
+| 1 | `ticketMedioSemVendasEhZeroComDuasCasas` | Método ainda não implementado | Retorna 0,00 para o histórico vazio |
+| 2 | `ticketMedioDeUmaVendaEhOValorDaVenda` | Esperava 120.000,17 e recebeu 0,00 | Retorna o valor da única venda |
+| 3 | `ticketMedioDeVariasVendasDivideOTotalEArredondaParaCentavos` | Esperava 100.000,01 e recebeu a soma, 200.000,01 | Divide pelo número de vendas e arredonda |
+
+O teste da tela passou com o novo resumo. A captura do painel com o banco de demonstração mostrou 12 vendas, R$ 1.437.500,00 de total e R$ 119.791,67 de ticket médio.
+
+Hash do primeiro commit de TDD: `61641eb6447e0259d86f19efb6bc639b02304313`.
+
+## Dublê
+
+- Dependência usada na Sprint 5: SQLite, acessado por `JdbcVendaRepositorio`. A escolha da folha do estudo dirigido não estava disponível.
+- O dublê substitui `listarTodos()` e devolve somente duas vendas controladas: 10/02/2025 por R$ 130.000,00 e 23/03/2025 por R$ 73.000,00.
+- Com o filtro de fevereiro de 2025, o teste com o banco e o teste com o dublê conferem 1 venda, total de R$ 130.000,00 e ticket médio de R$ 130.000,00. Os dois passaram nas duas execuções seguidas.
+- Tempos registrados pelo Surefire por teste: primeira execução, 0,283 s com SQLite e 0,005 s com dublê. Segunda, 0,373 s e 0,005 s. O tempo do teste com SQLite inclui criar e popular o banco temporário.
+
+## Depois
+
+### Rodada do sabotador
+
+Os cinco defeitos foram aplicados em cópia isolada. A suíte de 151 testes rodou após cada aplicação acumulada e também com cada defeito isolado para atribuir as falhas corretamente. Os dois defeitos sobreviventes ganharam testes no código íntegro. Cada teste novo também foi executado com seu defeito reaplicado e falhou pelo motivo esperado.
+
+| Sabotador | Alteração | Resultado inicial | Teste que detectou ou foi acrescentado |
+| --- | --- | --- | --- |
+| Mover a fronteira | `Venda.validarDados`: `<= 0` passa a `< 0` | Sobreviveu | Novo: `VendaTest.rejeitaValorZeroAntesDeValidarDisponibilidade` |
+| Inverter a condição | `VendaController.registrarVenda`: inverte a verificação de vendedor ativo | Detectado | `VendaControllerTest.naoDeveRegistrarVendaComVendedorInativo` e outros |
+| Fixar o retorno | `Venda.getComissaoPercentual`: sempre devolve zero | Sobreviveu | Novo: `VendaTest.mantemPercentualOriginalQuandoComissaoDoVendedorMuda` |
+| Engolir o erro | `ValidadorPeriodo.validar`: retorna silenciosamente quando falta a data inicial | Detectado | `ValidadorPeriodoTest.deveExigirAsDuasDatas` |
+| Trocar o operador | `ResumoVendas`: subtrai o valor em vez de somar | Detectado | `ResumoVendasTest.resumoDeVariasVendasSomaTodosOsValores` e outros |
+
+Commits na branch `sabotagem`, na ordem da tabela: `cb6a072`, `bb94030`, `56cdc52`, `68c1c5b`, `2f618f5`.
+
+Nos testes acumulados após os cinco commits, houve 0, 10, 10, 11 e 17 testes com falha ou erro, respectivamente. A classificação individual na tabela vem das execuções isoladas.
+
+### Suíte e cobertura finais
+
+- `mvn -P cobertura verify`: **153 testes aprovados**, sem falhas, erros ou testes ignorados.
+- JaCoCo 0.8.14, em 02/12/2026:
+  - C0 (instruções): 8.127 de 15.426, **52,68%**, alta de 0,08 ponto percentual.
+  - C1 (ramos): 399 de 744, **53,63%**, alta de aproximadamente 0,125 ponto percentual.
+- Relatório gerado em `target/site/jacoco/index.html`.
+- A tag `sprint-5` identifica o fechamento da Sprint 5 na `main`. A branch `sabotagem` preserva os cinco defeitos experimentais.
