@@ -26,4 +26,8 @@ public final class ResumoVendas {
     public BigDecimal getTotalVendido() {
         return totalVendido;
     }
+
+    public BigDecimal getTicketMedio() {
+        return new BigDecimal("0.00");
+    }
 }
