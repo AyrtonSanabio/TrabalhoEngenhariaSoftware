@@ -68,6 +68,7 @@ public class HistoricoVendasView extends JPanel {
         painel.add(titulo, BorderLayout.WEST);
         painel.add(rotuloResultado, BorderLayout.EAST);
         rotuloResumo.setFont(TemaVisual.fonteNegrito(12f));
+        rotuloResumo.setName("resumoHistoricoVendas");
         rotuloResumo.setForeground(TemaVisual.AZUL_MARCA);
         painel.add(rotuloResumo, BorderLayout.SOUTH);
         return painel;
@@ -200,7 +201,8 @@ public class HistoricoVendasView extends JPanel {
         ResumoVendas resumo = new ResumoVendas(vendas);
         NumberFormat moeda = NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
         rotuloResumo.setText("Resumo: " + resumo.getQuantidadeVendas()
-                + " venda(s) | total efetivamente vendido: " + moeda.format(resumo.getTotalVendido()));
+                + " venda(s) | total vendido: " + moeda.format(resumo.getTotalVendido())
+                + " | ticket médio: " + moeda.format(resumo.getTicketMedio()));
     }
 
     private static final class ModeloTabela extends AbstractTableModel {

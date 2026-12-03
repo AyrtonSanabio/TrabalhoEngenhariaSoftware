@@ -44,6 +44,15 @@ class ResumoVendasTest {
     }
 
     @Test
+    void ticketMedioDeVariasVendasDivideOTotalEArredondaParaCentavos() {
+        ResumoVendas resumo = new ResumoVendas(List.of(
+                venda("ABC123", "100000.00"),
+                venda("DEF456", "100000.01")));
+
+        assertEquals(new BigDecimal("100000.01"), resumo.getTicketMedio());
+    }
+
+    @Test
     void resumoDeVariasVendasSomaTodosOsValores() {
         ResumoVendas resumo = new ResumoVendas(List.of(
                 venda("ABC123", "120000.00"),
