@@ -29,6 +29,13 @@ class ResumoVendasTest {
     }
 
     @Test
+    void ticketMedioDeUmaVendaEhOValorDaVenda() {
+        ResumoVendas resumo = new ResumoVendas(List.of(venda("ABC123", "120000.17")));
+
+        assertEquals(new BigDecimal("120000.17"), resumo.getTicketMedio());
+    }
+
+    @Test
     void resumoDeUmaVendaInformaQuantidadeEValor() {
         ResumoVendas resumo = new ResumoVendas(List.of(venda("ABC123", "120000.00")));
 
