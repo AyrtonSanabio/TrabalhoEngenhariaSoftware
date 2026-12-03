@@ -29,6 +29,9 @@ public final class ResumoVendas {
     }
 
     public BigDecimal getTicketMedio() {
-        return totalVendido.setScale(2, RoundingMode.HALF_UP);
+        if (vendas.isEmpty()) {
+            return BigDecimal.ZERO.setScale(2);
+        }
+        return totalVendido.divide(BigDecimal.valueOf(vendas.size()), 2, RoundingMode.HALF_UP);
     }
 }

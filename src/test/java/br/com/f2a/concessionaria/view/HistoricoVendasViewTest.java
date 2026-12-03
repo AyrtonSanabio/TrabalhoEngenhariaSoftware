@@ -72,6 +72,8 @@ class HistoricoVendasViewTest {
             assertEquals("Carlos Souza", tabela.getValueAt(0, 3));
             assertEquals("R$ 120.000,00", normalizarEspacos(tabela.getValueAt(0, 4)));
             assertEquals("1 venda registrada", resultado(view).getText());
+            assertEquals("Resumo: 1 venda(s) | total vendido: R$ 120.000,00 | ticket médio: R$ 120.000,00",
+                    normalizarEspacos(resumo(view).getText()));
         });
     }
 
@@ -170,6 +172,14 @@ class HistoricoVendasViewTest {
     private static JLabel resultado(Container raiz) {
         return componentes(raiz).stream()
                 .filter(c -> "resultadoHistoricoVendas".equals(c.getName()))
+                .map(JLabel.class::cast)
+                .findFirst()
+                .orElseThrow();
+    }
+
+    private static JLabel resumo(Container raiz) {
+        return componentes(raiz).stream()
+                .filter(c -> "resumoHistoricoVendas".equals(c.getName()))
                 .map(JLabel.class::cast)
                 .findFirst()
                 .orElseThrow();
