@@ -17,6 +17,8 @@ CREATE TABLE IF NOT EXISTS vendedores (
     salario_fixo_centavos INTEGER NOT NULL DEFAULT 0 CHECK (salario_fixo_centavos >= 0),
     comissao_percentual NUMERIC NOT NULL DEFAULT 0 CHECK (comissao_percentual >= 0),
     ativo INTEGER NOT NULL DEFAULT 1 CHECK (ativo IN (0, 1)),
+    -- So hash PBKDF2 com salt; nulo = cadastro antigo ainda sem senha.
+    credencial TEXT CHECK (credencial IS NULL OR credencial LIKE 'pbkdf2-sha256$%'),
     CHECK (length(cpf) = 11 AND cpf NOT GLOB '*[^0-9]*')
 );
 

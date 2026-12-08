@@ -2,6 +2,7 @@ package br.com.f2a.concessionaria.controller;
 
 import java.math.BigDecimal;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 import br.com.f2a.concessionaria.model.Vendedor;
@@ -160,7 +161,56 @@ public class VendedorController {
         if (!ativo) {
             atualizado.inativar();
         }
+        // Editar os dados cadastrais nao pode apagar a senha ja definida.
+        atualizado.restaurarCredencial(existente.getCredencial());
         return repository.atualizar(atualizado);
+    }
+
+    // -----------------------------------------------------------------
+    // Senha de acesso a comissao
+    // -----------------------------------------------------------------
+
+    /**
+     * Define ou troca a senha do vendedor. Guarda so o hash com salt.
+     *
+     * Os arrays recebidos nao sao alterados: a tela que os criou e quem
+     * deve limpa-los depois. Nenhuma mensagem repete a senha.
+     */
+    public ResultadoGravacao definirSenha(String codigo, char[] senha, char[] confirmacao) {
+        Vendedor vendedor = buscarVendedorPorCodigo(codigo);
+        if (vendedor == null) {
+            throw new IllegalArgumentException("Vendedor não encontrado.");
+        }
+        if (senha == null || confirmacao == null || !Arrays.equals(senha, confirmacao)) {
+            throw new IllegalArgumentException("A confirmação não confere com a senha.");
+        }
+        vendedor.definirSenha(senha);
+        return repository.atualizar(vendedor);
+    }
+
+    /**
+     * Confere codigo e senha e devolve o vendedor autenticado.
+     *
+     * Codigo inexistente e senha errada recebem a mesma mensagem, para a tela
+     * nao revelar quais codigos existem. Cadastro antigo sem senha fica
+     * bloqueado ate o gerente definir uma.
+     */
+    public Vendedor autenticar(String codigo, char[] senha) {
+        if (NormalizadorTexto.estaVazio(codigo) || senha == null || senha.length == 0) {
+            throw new IllegalArgumentException("Informe o código e a senha.");
+        }
+        Vendedor vendedor = repository.buscarPorCodigo(codigo.trim());
+        if (vendedor == null) {
+            throw new IllegalArgumentException("Código ou senha inválidos.");
+        }
+        if (!vendedor.possuiSenha()) {
+            throw new IllegalArgumentException(
+                    "Vendedor sem senha definida. Peça ao gerente para cadastrar a senha.");
+        }
+        if (!vendedor.confereSenha(senha)) {
+            throw new IllegalArgumentException("Código ou senha inválidos.");
+        }
+        return vendedor;
     }
 
     public ResultadoGravacao excluirVendedor(String codigo) {

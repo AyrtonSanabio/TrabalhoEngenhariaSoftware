@@ -15,6 +15,31 @@ public final class BancoDados {
 
     public static void criarEstrutura(ConexaoBanco banco) {
         executarRecurso(banco, "/banco/estrutura.sql");
+        migrarCredencialVendedor(banco);
+    }
+
+    /**
+     * Banco criado antes da senha do vendedor nao tem a coluna credencial
+     * (o CREATE TABLE IF NOT EXISTS nao altera tabela existente). Acrescenta a
+     * coluna vazia: os vendedores antigos continuam la, apenas sem senha.
+     */
+    private static void migrarCredencialVendedor(ConexaoBanco banco) {
+        try (Connection conexao = banco.abrir(); Statement comando = conexao.createStatement()) {
+            boolean temColuna = false;
+            try (java.sql.ResultSet colunas = comando.executeQuery("PRAGMA table_info(vendedores)")) {
+                while (colunas.next()) {
+                    if ("credencial".equalsIgnoreCase(colunas.getString("name"))) {
+                        temColuna = true;
+                    }
+                }
+            }
+            if (!temColuna) {
+                comando.execute("ALTER TABLE vendedores ADD COLUMN credencial TEXT "
+                        + "CHECK (credencial IS NULL OR credencial LIKE 'pbkdf2-sha256$%')");
+            }
+        } catch (SQLException erro) {
+            throw new IllegalStateException("Falha ao atualizar o banco: " + erro.getMessage(), erro);
+        }
     }
 
     public static void popularDemonstracao(ConexaoBanco banco) {

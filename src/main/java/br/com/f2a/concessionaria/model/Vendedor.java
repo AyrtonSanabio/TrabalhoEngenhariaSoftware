@@ -41,6 +41,14 @@ public class Vendedor {
      */
     private boolean ativo = true;
 
+    /*
+     * Senha de acesso a comissao, guardada so como hash (ver CredencialVendedor).
+     * Fica nula em cadastros antigos: o vendedor continua valido para vendas,
+     * mas nao consulta a propria comissao ate o gerente definir a senha.
+     * Nao existe senha padrao: sem credencial, nenhuma senha confere.
+     */
+    private CredencialVendedor credencial;
+
     /**
      * Cria um vendedor com os dados obrigatórios.
      */
@@ -101,6 +109,36 @@ public class Vendedor {
 
     public void reativar() {
         this.ativo = true;
+    }
+
+    /**
+     * Define (ou troca) a senha. Guarda so o hash com salt; a senha recebida
+     * nao fica em nenhum campo. Recusa senha curta, igual ao codigo ou padrao.
+     */
+    public void definirSenha(char[] senha) {
+        this.credencial = CredencialVendedor.criar(codigo, senha);
+    }
+
+    public boolean possuiSenha() {
+        return credencial != null;
+    }
+
+    /** Sem senha definida, nenhuma tentativa confere. */
+    public boolean confereSenha(char[] senha) {
+        return credencial != null && credencial.confere(senha);
+    }
+
+    /** Usado pelos repositorios para gravar a credencial ja protegida. */
+    public CredencialVendedor getCredencial() {
+        return credencial;
+    }
+
+    /**
+     * Usado pelos repositorios ao ler do banco ou do .txt: recoloca a
+     * credencial ja protegida, sem recalcular nada. Nulo = sem senha.
+     */
+    public void restaurarCredencial(CredencialVendedor credencial) {
+        this.credencial = credencial;
     }
 
     // Funções getters

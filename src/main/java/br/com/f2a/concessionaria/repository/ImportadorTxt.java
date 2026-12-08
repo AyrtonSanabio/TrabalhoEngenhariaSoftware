@@ -11,6 +11,7 @@ import java.util.List;
 import br.com.f2a.concessionaria.model.CategoriaVeiculo;
 import br.com.f2a.concessionaria.model.Cliente;
 import br.com.f2a.concessionaria.model.Combustivel;
+import br.com.f2a.concessionaria.model.CredencialVendedor;
 import br.com.f2a.concessionaria.model.StatusVeiculo;
 import br.com.f2a.concessionaria.model.Veiculo;
 import br.com.f2a.concessionaria.model.Venda;
@@ -28,6 +29,8 @@ import br.com.f2a.concessionaria.util.ConversorData;
 public class ImportadorTxt {
 
     private static final String SEPARADOR = ";";
+    // Posicao da credencial em vendedores.txt (ultima coluna, opcional).
+    private static final int COLUNA_CREDENCIAL = 8;
 
     private final Path pasta;
     private final VeiculoRepository veiculos;
@@ -121,6 +124,17 @@ public class ImportadorTxt {
                 if ("Inativo".equalsIgnoreCase(c[7].trim())) {
                     vendedor.inativar();
                 }
+                // Arquivo antigo nao tem a coluna 8: o vendedor entra sem senha.
+                if (c.length > COLUNA_CREDENCIAL && !c[COLUNA_CREDENCIAL].isBlank()) {
+                    try {
+                        vendedor.restaurarCredencial(CredencialVendedor.deTexto(c[COLUNA_CREDENCIAL]));
+                    } catch (IllegalArgumentException erro) {
+                        // Falha fechada: credencial fora do formato (inclusive senha em
+                        // texto puro digitada no arquivo) e descartada, sem ser exibida.
+                        System.err.println("Credencial inválida para o vendedor " + vendedor.getCodigo()
+                                + " em vendedores.txt: acesso à comissão bloqueado até definir nova senha.");
+                    }
+                }
                 vendedores.salvar(vendedor);
             } catch (RuntimeException erro) {
                 avisar("vendedores.txt", c, erro);
@@ -207,7 +221,13 @@ public class ImportadorTxt {
     }
 
     private static void avisar(String arquivo, String[] colunas, RuntimeException erro) {
-        System.err.println("Linha ignorada em " + arquivo + " (" + String.join(SEPARADOR, colunas)
+        String[] visiveis = colunas.clone();
+        // O aviso repete a linha inteira; a coluna da credencial nao entra no log.
+        if ("vendedores.txt".equals(arquivo) && visiveis.length > COLUNA_CREDENCIAL
+                && !visiveis[COLUNA_CREDENCIAL].isBlank()) {
+            visiveis[COLUNA_CREDENCIAL] = "(protegida)";
+        }
+        System.err.println("Linha ignorada em " + arquivo + " (" + String.join(SEPARADOR, visiveis)
                 + "): " + erro.getMessage());
     }
 }

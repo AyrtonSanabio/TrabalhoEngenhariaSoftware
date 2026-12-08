@@ -149,4 +149,14 @@ public class VendaController {
         }
         return new ResumoComissao(vendedor, doVendedor);
     }
+
+    /**
+     * Consulta feita pelo proprio vendedor: so devolve a comissao depois de
+     * conferir codigo e senha. Cadastro sem senha definida fica bloqueado.
+     */
+    public ResumoComissao consultarComissao(String codigoVendedor, char[] senha,
+                                            LocalDate inicio, LocalDate fim) {
+        Vendedor autenticado = vendedorController.autenticar(codigoVendedor, senha);
+        return consultarComissao(autenticado.getCodigo(), inicio, fim);
+    }
 }

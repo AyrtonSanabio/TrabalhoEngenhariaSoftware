@@ -8,13 +8,14 @@ import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
 
+import br.com.f2a.concessionaria.model.CredencialVendedor;
 import br.com.f2a.concessionaria.model.Vendedor;
 import br.com.f2a.concessionaria.repository.ResultadoGravacao;
 import br.com.f2a.concessionaria.repository.VendedorRepository;
 
 public class JdbcVendedorRepository extends VendedorRepository {
 
-    private static final String COLUNAS = "codigo, nome, cpf, telefone, email, salario_fixo_centavos, comissao_percentual, ativo";
+    private static final String COLUNAS = "codigo, nome, cpf, telefone, email, salario_fixo_centavos, comissao_percentual, ativo, credencial";
     private final ConexaoBanco banco;
 
     public JdbcVendedorRepository(ConexaoBanco banco) {
@@ -28,7 +29,7 @@ public class JdbcVendedorRepository extends VendedorRepository {
 
     @Override
     public ResultadoGravacao salvar(Vendedor vendedor) {
-        String sql = "INSERT INTO vendedores (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        String sql = "INSERT INTO vendedores (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conexao = banco.abrir(); PreparedStatement comando = conexao.prepareStatement(sql)) {
             preencher(comando, vendedor);
             comando.executeUpdate();
@@ -72,7 +73,7 @@ public class JdbcVendedorRepository extends VendedorRepository {
     @Override
     public ResultadoGravacao atualizar(Vendedor vendedor) {
         String sql = "UPDATE vendedores SET nome=?, cpf=?, telefone=?, email=?, salario_fixo_centavos=?, "
-                + "comissao_percentual=?, ativo=? WHERE codigo=?";
+                + "comissao_percentual=?, ativo=?, credencial=? WHERE codigo=?";
         try (Connection conexao = banco.abrir(); PreparedStatement comando = conexao.prepareStatement(sql)) {
             comando.setString(1, vendedor.getNome());
             comando.setString(2, vendedor.getCpf());
@@ -81,7 +82,8 @@ public class JdbcVendedorRepository extends VendedorRepository {
             comando.setLong(5, DinheiroBanco.paraCentavos(vendedor.getSalarioFixo()));
             comando.setBigDecimal(6, vendedor.getComissaoPercentual());
             comando.setInt(7, vendedor.isAtivo() ? 1 : 0);
-            comando.setString(8, vendedor.getCodigo());
+            comando.setString(8, credencialEmTexto(vendedor));
+            comando.setString(9, vendedor.getCodigo());
             if (comando.executeUpdate() == 0) {
                 throw new IllegalArgumentException("Vendedor não encontrado.");
             }
@@ -114,6 +116,11 @@ public class JdbcVendedorRepository extends VendedorRepository {
         comando.setLong(6, DinheiroBanco.paraCentavos(vendedor.getSalarioFixo()));
         comando.setBigDecimal(7, vendedor.getComissaoPercentual());
         comando.setInt(8, vendedor.isAtivo() ? 1 : 0);
+        comando.setString(9, credencialEmTexto(vendedor));
+    }
+
+    private static String credencialEmTexto(Vendedor vendedor) {
+        return vendedor.getCredencial() == null ? null : vendedor.getCredencial().emTexto();
     }
 
     static Vendedor ler(ResultSet resultado) throws SQLException {
@@ -125,6 +132,17 @@ public class JdbcVendedorRepository extends VendedorRepository {
         vendedor.setComissaoPercentual(decimal(resultado, "comissao_percentual"));
         if (resultado.getInt("ativo") == 0) {
             vendedor.inativar();
+        }
+        String credencial = resultado.getString("credencial");
+        if (credencial != null && !credencial.isBlank()) {
+            try {
+                vendedor.restaurarCredencial(CredencialVendedor.deTexto(credencial));
+            } catch (IllegalArgumentException erro) {
+                // Falha fechada: credencial corrompida vira "sem senha" (sem acesso),
+                // e o vendedor continua aparecendo nas listagens e vendas.
+                System.err.println("Credencial inválida para o vendedor " + vendedor.getCodigo()
+                        + ": acesso à comissão bloqueado até definir nova senha.");
+            }
         }
         return vendedor;
     }

@@ -3,6 +3,7 @@ package br.com.f2a.concessionaria.view;
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
 import java.text.NumberFormat;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Locale;
 
@@ -15,10 +16,12 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.ListSelectionModel;
 import javax.swing.JOptionPane;
+import javax.swing.JPasswordField;
 import javax.swing.JCheckBox;
 import javax.swing.table.AbstractTableModel;
 
 import br.com.f2a.concessionaria.controller.VendedorController;
+import br.com.f2a.concessionaria.model.CredencialVendedor;
 import br.com.f2a.concessionaria.model.Vendedor;
 
 /** Tela de listagem e busca de vendedores por codigo. */
@@ -111,7 +114,51 @@ public class ListaVendedoresView extends JPanel {
         JButton excluir = TemaVisual.botaoSecundario("Excluir selecionado");
         excluir.addActionListener(e -> excluirSelecionado());
         painel.add(excluir);
+
+        JButton senha = TemaVisual.botaoSecundario("Definir senha");
+        senha.addActionListener(e -> definirSenhaSelecionado());
+        painel.add(senha);
         return painel;
+    }
+
+    /**
+     * Gerente define ou troca a senha de acesso a comissao do vendedor.
+     * A senha nunca aparece na tela nem nas mensagens, e os campos e arrays
+     * sao apagados assim que o dialogo fecha.
+     */
+    private void definirSenhaSelecionado() {
+        JPasswordField senha = new JPasswordField(16);
+        JPasswordField confirmacao = new JPasswordField(16);
+        senha.setName("novaSenha");
+        confirmacao.setName("confirmacaoSenha");
+        char[] digitada = null;
+        char[] repetida = null;
+        try {
+            Vendedor v = selecionado();
+            JPanel formulario = new JPanel(new java.awt.GridLayout(0, 2, 8, 8));
+            formulario.add(new JLabel("Vendedor:")); formulario.add(new JLabel(v.getCodigo() + " - " + v.getNome()));
+            formulario.add(new JLabel("Nova senha:")); formulario.add(senha);
+            formulario.add(new JLabel("Confirmar senha:")); formulario.add(confirmacao);
+            formulario.add(new JLabel("Regras:"));
+            formulario.add(new JLabel("<html>Mínimo de " + CredencialVendedor.TAMANHO_MINIMO
+                    + " caracteres, diferente do código<br>e sem senhas óbvias.</html>"));
+            if (JOptionPane.showConfirmDialog(this, formulario, "Definir senha do vendedor",
+                    JOptionPane.OK_CANCEL_OPTION) == JOptionPane.OK_OPTION) {
+                digitada = senha.getPassword();
+                repetida = confirmacao.getPassword();
+                controller.definirSenha(v.getCodigo(), digitada, repetida);
+                atualizarListagem();
+                JOptionPane.showMessageDialog(this, "Senha definida para o vendedor " + v.getCodigo() + ".");
+            }
+        } catch (IllegalArgumentException erro) {
+            JOptionPane.showMessageDialog(this, erro.getMessage(), "Não foi possível definir a senha",
+                    JOptionPane.ERROR_MESSAGE);
+        } finally {
+            if (digitada != null) Arrays.fill(digitada, '\0');
+            if (repetida != null) Arrays.fill(repetida, '\0');
+            senha.setText("");
+            confirmacao.setText("");
+        }
     }
 
     private Vendedor selecionado() {
@@ -200,7 +247,7 @@ public class ListaVendedoresView extends JPanel {
 
     private static final class ModeloTabela extends AbstractTableModel {
         private static final String[] COLUNAS = {"Código", "Nome", "CPF", "Telefone",
-                "E-mail", "Salário fixo", "Comissão", "Situação"};
+                "E-mail", "Salário fixo", "Comissão", "Situação", "Senha"};
 
         // Locale.of em vez de new Locale: o construtor esta depreciado.
         private final NumberFormat moeda =
@@ -244,6 +291,8 @@ public class ListaVendedoresView extends JPanel {
                 case 5 -> moeda.format(vendedor.getSalarioFixo());
                 case 6 -> vendedor.getComissaoPercentual().toPlainString() + "%";
                 case 7 -> vendedor.isAtivo() ? "Ativo" : "Inativo";
+                // So o estado: a senha e o hash nunca aparecem na listagem.
+                case 8 -> vendedor.possuiSenha() ? "Definida" : "Pendente";
                 default -> throw new IndexOutOfBoundsException("Coluna invalida: " + coluna);
             };
         }

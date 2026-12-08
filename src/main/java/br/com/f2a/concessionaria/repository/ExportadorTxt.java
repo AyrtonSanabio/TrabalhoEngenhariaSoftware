@@ -116,12 +116,15 @@ public class ExportadorTxt {
     private List<String> linhasVendedores() {
         List<String> linhas = new ArrayList<>();
         linhas.add(linha("Codigo", "Nome", "CPF", "Telefone", "E-mail",
-                "Salario fixo", "Comissao %", "Situacao"));
+                "Salario fixo", "Comissao %", "Situacao", "Credencial"));
 
         for (Vendedor v : vendedores.listarTodos()) {
+            // A credencial vai como hash PBKDF2 com salt (nunca a senha) e fica
+            // na ultima coluna para arquivos antigos, sem ela, continuarem validos.
             linhas.add(linha(v.getCodigo(), v.getNome(), v.getCpf(), v.getTelefone(), v.getEmail(),
                     valor(v.getSalarioFixo()), valor(v.getComissaoPercentual()),
-                    v.isAtivo() ? "Ativo" : "Inativo"));
+                    v.isAtivo() ? "Ativo" : "Inativo",
+                    v.getCredencial() == null ? null : v.getCredencial().emTexto()));
         }
         return linhas;
     }
