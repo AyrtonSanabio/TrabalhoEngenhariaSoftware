@@ -129,7 +129,7 @@ public final class CredencialVendedor {
                     "A senha deve ter pelo menos " + TAMANHO_MINIMO + " caracteres.");
         }
         if (codigoVendedor != null && igualSemCaixa(senha, codigoVendedor.trim())) {
-            throw new IllegalArgumentException("A senha não pode ser igual ao código do vendedor.");
+            throw new IllegalArgumentException("A senha não pode ser igual ao código ou ao nome de usuário.");
         }
         if (todosIguais(senha) || ehSenhaPadrao(senha)) {
             throw new IllegalArgumentException(
