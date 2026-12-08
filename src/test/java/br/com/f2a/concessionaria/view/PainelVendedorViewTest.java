@@ -65,7 +65,7 @@ class PainelVendedorViewTest {
                     .filter(JButton.class::isInstance).map(JButton.class::cast)
                     .filter(b -> b.getName() != null && b.getName().startsWith("vendedor-"))
                     .map(JButton::getText).toList();
-            assertEquals(List.of("Estoque de veículos", "Clientes", "Cadastrar cliente",
+            assertEquals(List.of("Visão geral", "Estoque de veículos", "Clientes", "Cadastrar cliente",
                     "Registrar venda", "Histórico de vendas", "Minha comissão"), navegacao);
             assertTrue(componentes(painel).stream().noneMatch(c -> c instanceof ListaVendedoresView
                     || c instanceof CadastroVendedorView || c instanceof ComissaoVendedorView
@@ -85,7 +85,7 @@ class PainelVendedorViewTest {
             List<Component> antes = componentes(painel);
             for (int volta = 0; volta < 2; volta++) {
                 for (String area : List.of("clientes", "cadastro-cliente", "vendas", "historico",
-                        "comissao", "carros")) {
+                        "comissao", "carros", "inicio")) {
                     clicarNome(painel, "vendedor-" + area);
                     assertTrue(nome(painel, "areaVendedor-" + area, Container.class).isVisible());
                 }
@@ -274,7 +274,38 @@ class PainelVendedorViewTest {
             senha(painel).setText("teste");
             painel.prepararParaUso();
             assertEquals(0, senha(painel).getPassword().length);
-            assertTrue(nome(painel, "areaVendedor-carros", Container.class).isVisible());
+            assertTrue(nome(painel, "areaVendedor-inicio", Container.class).isVisible());
+        });
+    }
+
+    @Test
+    void abreNaVisaoGeralEAtalhosLevamAsAreasDoVendedor() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            var painel = contexto().painel();
+            assertTrue(nome(painel, "areaVendedor-inicio", Container.class).isVisible());
+            for (String area : List.of("carros", "cadastro-cliente", "comissao")) {
+                clicarNome(painel, "atalhoVendedor-" + area);
+                assertTrue(nome(painel, "areaVendedor-" + area, Container.class).isVisible());
+                clicarNome(painel, "vendedor-inicio");
+            }
+            clicarNome(painel, "destaqueVisaoGeral");
+            assertTrue(nome(painel, "areaVendedor-vendas", Container.class).isVisible());
+        });
+    }
+
+    @Test
+    void visaoGeralAtualizaVendasDoMesAoVoltar() throws Exception {
+        SwingUtilities.invokeAndWait(() -> {
+            Contexto contexto = contexto();
+            var painel = contexto.painel();
+            JLabel vendasMes = nome(painel, "indicador-VENDAS ESTE MÊS", JLabel.class);
+            assertEquals("0", vendasMes.getText());
+            contexto.vendas.registrarVenda("ABC123", "12345678900", "V001",
+                    new BigDecimal("120000"), LocalDate.now());
+            assertEquals("0", vendasMes.getText());
+            clicarNome(painel, "vendedor-inicio");
+            assertEquals("1", vendasMes.getText());
+            assertEquals("0", nome(painel, "indicador-VEÍCULOS DISPONÍVEIS", JLabel.class).getText());
         });
     }
 
