@@ -3,7 +3,6 @@ package br.com.f2a.concessionaria.view;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.FlowLayout;
-import java.awt.Insets;
 import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
@@ -296,7 +295,7 @@ public class ListaVeiculosView extends JPanel {
     }
 
     private static final class AlinhamentoTabelaRenderer extends DefaultTableCellRenderer {
-        private final NumberFormat moeda = NumberFormat.getCurrencyInstance(new Locale("pt", "BR"));
+        private final NumberFormat moeda = NumberFormat.getCurrencyInstance(Locale.of("pt", "BR"));
 
         @Override
         protected void setValue(Object valor) {
