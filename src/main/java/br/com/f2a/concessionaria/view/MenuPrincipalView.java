@@ -12,6 +12,7 @@ import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 
+import br.com.f2a.concessionaria.controller.AcessoController;
 import br.com.f2a.concessionaria.controller.ClienteController;
 import br.com.f2a.concessionaria.controller.VeiculoController;
 import br.com.f2a.concessionaria.controller.VendedorController;
@@ -57,9 +58,29 @@ public class MenuPrincipalView extends JFrame {
     private final HistoricoVendasView telaHistoricoVendas;
     private final RelatoriosView telaRelatorios;
 
+    // Presentes quando o menu foi aberto pelo login: mostram "Senhas de acesso" e "Sair".
+    private final AcessoController acessos;
+    private final Runnable aoSair;
+
     public MenuPrincipalView(VeiculoController veiculoController, ClienteController clienteController,
                              VendedorController vendedorController, VendaController vendaController,
                              RelatorioController relatorioController) {
+        this(veiculoController, clienteController, vendedorController, vendaController,
+                relatorioController, null, null);
+    }
+
+    /**
+     * Menu do administrador aberto pelo login.
+     *
+     * @param acessos para trocar as senhas de entrada; nulo esconde a opcao
+     * @param aoSair  o que fazer ao clicar em Sair (voltar ao login); nulo esconde o botao
+     */
+    public MenuPrincipalView(VeiculoController veiculoController, ClienteController clienteController,
+                             VendedorController vendedorController, VendaController vendaController,
+                             RelatorioController relatorioController, AcessoController acessos,
+                             Runnable aoSair) {
+        this.acessos = acessos;
+        this.aoSair = aoSair;
         this.veiculoController = veiculoController;
         this.clienteResumo = clienteController;
         this.vendaResumo = vendaController;
@@ -150,6 +171,23 @@ public class MenuPrincipalView extends JFrame {
         adicionarLink(links, "Vendedores", CARTAO_VENDEDORES, this::abrirListagemVendedores);
         adicionarLink(links, "Cadastrar vendedor", CARTAO_CADASTRO_VENDEDOR, this::abrirCadastroVendedor);
         adicionarLink(links, "Comissões", CARTAO_COMISSAO, this::abrirComissao);
+        if (acessos != null || aoSair != null) {
+            links.add(Box.createVerticalStrut(22));
+            JLabel administracao = texto("ADMINISTRAÇÃO", 10, new java.awt.Color(150, 174, 197));
+            administracao.setAlignmentX(LEFT_ALIGNMENT);
+            links.add(administracao);
+            links.add(Box.createVerticalStrut(10));
+        }
+        if (acessos != null) {
+            adicionarLink(links, "Senhas de acesso", "acao-senhas",
+                    () -> SenhasAcessoDialog.abrir(this, acessos));
+        }
+        if (aoSair != null) {
+            adicionarLink(links, "Sair", "acao-sair", () -> {
+                dispose();
+                aoSair.run();
+            });
+        }
         javax.swing.JScrollPane rolagemLinks = comRolagem(links, TemaVisual.AZUL_MARCA);
         rolagemLinks.setOpaque(false);
         lateral.add(rolagemLinks, BorderLayout.CENTER);
