@@ -22,6 +22,13 @@ CREATE TABLE IF NOT EXISTS vendedores (
     CHECK (length(cpf) = 11 AND cpf NOT GLOB '*[^0-9]*')
 );
 
+-- Senha de entrada no sistema: uma para o administrador e uma unica,
+-- compartilhada, para a area de vendedores. So hash PBKDF2 com salt.
+CREATE TABLE IF NOT EXISTS acessos (
+    perfil TEXT PRIMARY KEY CHECK (perfil IN ('GESTOR', 'VENDEDOR')),
+    credencial TEXT NOT NULL CHECK (credencial LIKE 'pbkdf2-sha256$%')
+);
+
 CREATE TABLE IF NOT EXISTS veiculos (
     chassi TEXT PRIMARY KEY,
     placa TEXT UNIQUE,
