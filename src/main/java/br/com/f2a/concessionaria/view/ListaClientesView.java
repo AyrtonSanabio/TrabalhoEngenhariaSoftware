@@ -26,9 +26,15 @@ public class ListaClientesView extends JPanel {
     private final ModeloTabela modeloTabela = new ModeloTabela();
     private final JLabel rotuloResultado = new JLabel();
     private final JTable tabela = new JTable(modeloTabela);
+    private final boolean permitirAlteracoes;
 
     public ListaClientesView(ClienteController controller) {
+        this(controller, true);
+    }
+
+    public ListaClientesView(ClienteController controller, boolean permitirAlteracoes) {
         this.controller = controller;
+        this.permitirAlteracoes = permitirAlteracoes;
 
         setLayout(new BorderLayout(0, 12));
         setBackground(TemaVisual.FUNDO);
@@ -102,11 +108,11 @@ public class ListaClientesView extends JPanel {
 
         JButton editar = TemaVisual.botaoSecundario("Editar selecionado");
         editar.addActionListener(e -> editarSelecionado());
-        painel.add(editar);
+        if (permitirAlteracoes) painel.add(editar);
 
         JButton excluir = TemaVisual.botaoSecundario("Excluir selecionado");
         excluir.addActionListener(e -> excluirSelecionado());
-        painel.add(excluir);
+        if (permitirAlteracoes) painel.add(excluir);
         return painel;
     }
 
