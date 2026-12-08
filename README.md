@@ -2,25 +2,29 @@
 
 Projeto acadêmico da equipe F2A para integrar os trabalhos de Engenharia de Software e Banco de Dados.
 
-## Painel do vendedor
+## Login e páginas
 
-Para abrir somente o painel compartilhado dos vendedores:
+O sistema sempre abre na tela de login, que tem só usuário e senha. A
+credencial decide a página:
 
-```powershell
-mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.Main" "-Dexec.args=--vendedor"
-```
+| Usuário | Senha inicial | Página |
+| --- | --- | --- |
+| `admin` | `Admin@2026` | Administração: tudo (cadastros, estoque, vendas, histórico, comissões de todos, relatórios SQL, vendedores e senhas de acesso) |
+| `vendedor` | `Vendas@2026` | Área de vendedores: Veículos, Clientes, Vendas e Comissão |
 
-O painel tem Carros, Clientes, Vendas e Comissão. Carros e clientes permitem
-consulta, clientes também podem ser cadastrados e vendas podem ser registradas
-com o código do responsável. As listagens do painel não oferecem edição ou
-exclusão administrativa. Sem `--vendedor`, o menu de gestão continua disponível
-como antes. O modo vendedor não instancia esse menu e não tem botão para abri-lo.
+O usuário `vendedor` é uma credencial única, compartilhada pela equipe de vendas.
+As senhas iniciais servem para o primeiro uso e para a apresentação: troque as
+duas em **Senhas de acesso**, no menu do administrador. As senhas ficam no banco
+apenas como hash PBKDF2, na tabela `acessos`. As duas páginas têm o botão **Sair**,
+que volta ao login.
 
-A consulta de comissão exige código e senha a cada consulta. A integração real
-de credenciais e consulta protegida depende das tarefas #88, #89 e #92: até lá,
-o serviço padrão recusa a consulta e não mostra valores. O contrato
-`ConsultaComissaoVendedor` é o ponto de integração para validar as credenciais
-no controller e devolver apenas o resumo do vendedor autenticado.
+Na área de vendedores:
+
+- **Veículos e Clientes:** consulta, e clientes também podem ser cadastrados, sem edição ou exclusão;
+- **Vendas:** a venda é registrada informando apenas o código do vendedor;
+- **Comissão:** só aparece com o código e a senha pessoal do vendedor, definida pelo administrador
+  em **Vendedores → Definir senha**. Vendedor sem senha definida não acessa a comissão.
+
 Ao trocar de área, os dados da consulta e do formulário de venda são limpos.
 
 ## Equipe
