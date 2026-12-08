@@ -2,6 +2,10 @@ package br.com.f2a.concessionaria.view;
 
 import java.awt.BorderLayout;
 import java.awt.FlowLayout;
+import java.awt.GridBagConstraints;
+import java.awt.GridBagLayout;
+import java.awt.GridLayout;
+import java.awt.Insets;
 import java.text.NumberFormat;
 import java.time.LocalDate;
 import java.util.Arrays;
@@ -34,41 +38,66 @@ final class AcessoComissaoVendedorView extends JPanel {
 
     AcessoComissaoVendedorView(ConsultaComissaoVendedor consulta) {
         this.consulta = Objects.requireNonNull(consulta);
-        setLayout(new BorderLayout(0, 20));
+        // Mesmo esqueleto das telas do administrador: titulo, instrucao e um
+        // cartao branco com um campo por linha.
+        setLayout(new BorderLayout(0, 22));
         setBackground(TemaVisual.FUNDO);
-        setBorder(BorderFactory.createEmptyBorder(20, 16, 20, 16));
+        setBorder(BorderFactory.createEmptyBorder(24, 30, 24, 30));
+
+        JPanel cabecalho = new JPanel(new GridLayout(2, 1, 0, 8));
+        cabecalho.setOpaque(false);
         JLabel titulo = new JLabel("Minha comissão");
-        titulo.setFont(TemaVisual.fonteTitulo(22));
+        titulo.setFont(TemaVisual.fonteTitulo(24));
         titulo.setForeground(TemaVisual.AZUL_MARCA);
-        add(titulo, BorderLayout.NORTH);
-        JPanel formulario = new JPanel(new FlowLayout(FlowLayout.LEFT, 10, 12));
+        cabecalho.add(titulo);
+        JLabel instrucao = new JLabel("Informe seu código e sua senha. A senha é pedida a cada consulta.");
+        instrucao.setFont(TemaVisual.fonteNormal(13));
+        instrucao.setForeground(TemaVisual.CINZA_TEXTO);
+        cabecalho.add(instrucao);
+        add(cabecalho, BorderLayout.NORTH);
+
+        JPanel formulario = new JPanel(new GridBagLayout());
         formulario.setBackground(TemaVisual.BRANCO);
+        formulario.setBorder(TemaVisual.bordaCartao());
         senha.setName("senhaComissao");
         senha.getAccessibleContext().setAccessibleName("Senha do vendedor");
-        adicionar(formulario, "Código", codigo);
-        adicionar(formulario, "Senha", senha);
-        adicionar(formulario, "De", inicio);
-        adicionar(formulario, "Até", fim);
         FiltroData.aplicar(inicio);
         FiltroData.aplicar(fim);
         inicio.setToolTipText("Opcional. dd/mm/aaaa");
         fim.setToolTipText("Opcional. dd/mm/aaaa");
-        JButton consultar = TemaVisual.botaoPrimario("Consultar minha comissão");
+        int linha = 0;
+        linha = adicionar(formulario, "Código do vendedor", codigo, linha);
+        linha = adicionar(formulario, "Senha", senha, linha);
+        linha = adicionar(formulario, "De (opcional)", inicio, linha);
+        adicionar(formulario, "Até (opcional)", fim, linha);
+
+        resultado.setName("resultadoComissaoVendedor");
+        resultado.setFont(TemaVisual.fonteTitulo(26));
+        resultado.setForeground(TemaVisual.AZUL_MARCA);
+        resultado.setBorder(BorderFactory.createEmptyBorder(18, 2, 0, 0));
+
+        JPanel envelope = new JPanel(new BorderLayout());
+        envelope.setOpaque(false);
+        envelope.add(formulario, BorderLayout.NORTH);
+        envelope.add(resultado, BorderLayout.CENTER);
+        add(envelope, BorderLayout.CENTER);
+
+        JButton consultar = TemaVisual.botaoPrimario("Consultar comissão");
         consultar.setName("consultarComissaoVendedor");
         consultar.addActionListener(e -> consultar());
-        formulario.add(consultar);
         JButton limpar = TemaVisual.botaoSecundario("Limpar");
         limpar.addActionListener(e -> limpar());
-        formulario.add(limpar);
-        JPanel centro = new JPanel(new BorderLayout(0, 20));
-        centro.setOpaque(false);
-        centro.add(formulario, BorderLayout.NORTH);
-        resultado.setName("resultadoComissaoVendedor");
-        resultado.setFont(TemaVisual.fonteNegrito(18));
-        centro.add(resultado, BorderLayout.CENTER);
-        add(centro, BorderLayout.CENTER);
+        JPanel botoes = new JPanel(new FlowLayout(FlowLayout.RIGHT, 10, 0));
+        botoes.setOpaque(false);
+        botoes.add(limpar);
+        botoes.add(consultar);
         mensagem.setName("mensagemComissaoVendedor");
-        add(mensagem, BorderLayout.SOUTH);
+        mensagem.setFont(TemaVisual.fonteNormal(13));
+        JPanel rodape = new JPanel(new BorderLayout(0, 12));
+        rodape.setOpaque(false);
+        rodape.add(botoes, BorderLayout.NORTH);
+        rodape.add(mensagem, BorderLayout.SOUTH);
+        add(rodape, BorderLayout.SOUTH);
         DocumentListener apagarResultado = new DocumentListener() {
             public void insertUpdate(DocumentEvent e) { ocultarResultado(); }
             public void removeUpdate(DocumentEvent e) { ocultarResultado(); }
@@ -131,10 +160,21 @@ final class AcessoComissaoVendedorView extends JPanel {
         return campo;
     }
 
-    private static void adicionar(JPanel formulario, String titulo, JTextField campo) {
+    /** Uma linha do cartao: rotulo a esquerda, campo ocupando o resto. Devolve a proxima linha. */
+    private static int adicionar(JPanel formulario, String titulo, JTextField campo, int linha) {
         JLabel rotulo = TemaVisual.rotuloCampo(titulo);
         rotulo.setLabelFor(campo);
-        formulario.add(rotulo);
-        formulario.add(campo);
+        GridBagConstraints regra = new GridBagConstraints();
+        regra.gridy = linha;
+        regra.insets = new Insets(0, 0, 14, 18);
+        regra.anchor = GridBagConstraints.WEST;
+        regra.gridx = 0;
+        formulario.add(rotulo, regra);
+        regra.gridx = 1;
+        regra.weightx = 1;
+        regra.fill = GridBagConstraints.HORIZONTAL;
+        regra.insets = new Insets(0, 0, 14, 0);
+        formulario.add(campo, regra);
+        return linha + 1;
     }
 }

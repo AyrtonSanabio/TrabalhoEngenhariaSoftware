@@ -15,7 +15,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JPasswordField;
-import javax.swing.JTabbedPane;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SwingUtilities;
@@ -66,12 +65,13 @@ class PainelVendedorViewTest {
                     .filter(JButton.class::isInstance).map(JButton.class::cast)
                     .filter(b -> b.getName() != null && b.getName().startsWith("vendedor-"))
                     .map(JButton::getText).toList();
-            assertEquals(List.of("Veículos", "Clientes", "Vendas", "Comissão"), navegacao);
+            assertEquals(List.of("Estoque de veículos", "Clientes", "Cadastrar cliente",
+                    "Registrar venda", "Histórico de vendas", "Minha comissão"), navegacao);
             assertTrue(componentes(painel).stream().noneMatch(c -> c instanceof ListaVendedoresView
                     || c instanceof CadastroVendedorView || c instanceof ComissaoVendedorView
                     || c instanceof RelatoriosView || c instanceof VeiculoView));
             for (String proibido : List.of("Vendedores", "Cadastrar vendedor", "Relatórios SQL",
-                    "Visão geral", "Editar selecionado", "Excluir selecionado")) {
+                    "Senhas de acesso", "Editar selecionado", "Excluir selecionado")) {
                 assertTrue(componentes(painel).stream().filter(JButton.class::isInstance)
                         .map(JButton.class::cast).noneMatch(b -> proibido.equals(b.getText())));
             }
@@ -84,7 +84,8 @@ class PainelVendedorViewTest {
             var painel = contexto().painel();
             List<Component> antes = componentes(painel);
             for (int volta = 0; volta < 2; volta++) {
-                for (String area : List.of("clientes", "vendas", "comissao", "carros")) {
+                for (String area : List.of("clientes", "cadastro-cliente", "vendas", "historico",
+                        "comissao", "carros")) {
                     clicarNome(painel, "vendedor-" + area);
                     assertTrue(nome(painel, "areaVendedor-" + area, Container.class).isVisible());
                 }
@@ -111,17 +112,16 @@ class PainelVendedorViewTest {
         SwingUtilities.invokeAndWait(() -> {
             Contexto contexto = contexto();
             var painel = contexto.painel();
-            clicarNome(painel, "vendedor-clientes");
-            Container area = nome(painel, "areaVendedor-clientes", Container.class);
-            JTabbedPane abas = primeiro(area, JTabbedPane.class);
-            abas.setSelectedIndex(1);
-            CadastroClienteView cadastro = primeiro(area, CadastroClienteView.class);
+            clicarNome(painel, "vendedor-cadastro-cliente");
+            CadastroClienteView cadastro = nome(painel, "areaVendedor-cadastro-cliente",
+                    CadastroClienteView.class);
             campo(cadastro, "nome").setText("Nova Cliente");
             campo(cadastro, "cpf").setText("11122233344");
             clicar(cadastro, "Cadastrar");
-            abas.setSelectedIndex(0);
+            clicarNome(painel, "vendedor-clientes");
+            ListaClientesView lista = nome(painel, "areaVendedor-clientes", ListaClientesView.class);
             assertEquals(2, contexto.clientes.listarClientes().size());
-            assertEquals(2, primeiro(primeiro(area, ListaClientesView.class), JTable.class).getRowCount());
+            assertEquals(2, primeiro(lista, JTable.class).getRowCount());
         });
     }
 
@@ -138,11 +138,11 @@ class PainelVendedorViewTest {
             campo(venda, "valor").setText("120.000,00");
             campo(venda, "data").setText("01/11/2026");
             clicar(venda, "Registrar venda");
-            Container area = nome(painel, "areaVendedor-vendas", Container.class);
-            primeiro(area, JTabbedPane.class).setSelectedIndex(1);
-            assertEquals(1, primeiro(primeiro(area, HistoricoVendasView.class), JTable.class).getRowCount());
-            assertEquals(StatusVeiculo.VENDIDO, contexto.veiculos.buscarPorChassi("ABC123").getStatus());
             assertEquals("", campo(venda, "codigo").getText());
+            clicarNome(painel, "vendedor-historico");
+            HistoricoVendasView historico = nome(painel, "areaVendedor-historico", HistoricoVendasView.class);
+            assertEquals(1, primeiro(historico, JTable.class).getRowCount());
+            assertEquals(StatusVeiculo.VENDIDO, contexto.veiculos.buscarPorChassi("ABC123").getStatus());
         });
     }
 
