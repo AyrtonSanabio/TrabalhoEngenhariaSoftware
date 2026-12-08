@@ -4,10 +4,8 @@ import java.awt.BorderLayout;
 import java.awt.CardLayout;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
-import java.awt.GridLayout;
 
 import javax.swing.BorderFactory;
-import javax.swing.Box;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
@@ -119,7 +117,8 @@ public class MenuPrincipalView extends JFrame {
      * espaco, e o CardLayout mostra um por vez.
      */
     private JPanel montarAreaCentral() {
-        areaCentral.add(comRolagem(montarConteudo(), TemaVisual.FUNDO), CARTAO_INICIO);
+        visaoGeral = montarVisaoGeral();
+        areaCentral.add(visaoGeral.comRolagem(), CARTAO_INICIO);
         areaCentral.add(telaCadastro, CARTAO_CADASTRO);
         areaCentral.add(telaListagem, CARTAO_LISTAGEM);
         areaCentral.add(telaClientes, CARTAO_CLIENTES);
@@ -133,258 +132,78 @@ public class MenuPrincipalView extends JFrame {
         return areaCentral;
     }
 
-    private final java.util.Map<String, javax.swing.JButton> navegacao = new java.util.LinkedHashMap<>();
-    private final java.util.List<Runnable> atualizarIndicadores = new java.util.ArrayList<>();
+    // Mesma barra lateral da area de vendedores (ver BarraLateral).
+    private final BarraLateral barraLateral = new BarraLateral("GESTÃO DE CONCESSIONÁRIA");
+    private VisaoGeralView visaoGeral;
 
     private JPanel montarNavegacao() {
-        JPanel lateral = new JPanel(new BorderLayout());
-        lateral.setBackground(TemaVisual.AZUL_MARCA);
-        lateral.setPreferredSize(new Dimension(222, 0));
-        lateral.setBorder(BorderFactory.createEmptyBorder(30, 18, 24, 18));
-        JPanel marca = new JPanel(new BorderLayout(0, 14));
-        marca.setOpaque(false);
-        marca.add(new LogoF2A(48, TemaVisual.BRANCO, new java.awt.Color(150, 174, 197)), BorderLayout.NORTH);
-        marca.add(texto("GESTÃO DE CONCESSIONÁRIA", 10, new java.awt.Color(150, 174, 197)), BorderLayout.SOUTH);
-        lateral.add(marca, BorderLayout.NORTH);
-        JPanel links = new JPanel();
-        links.setOpaque(false);
-        links.setLayout(new javax.swing.BoxLayout(links, javax.swing.BoxLayout.Y_AXIS));
-        links.setBorder(BorderFactory.createEmptyBorder(36, 0, 0, 0));
-        adicionarLink(links, "Visão geral", CARTAO_INICIO, this::abrirInicio);
-        links.add(Box.createVerticalStrut(22));
-        JLabel operacoes = texto("OPERAÇÕES", 10, new java.awt.Color(150, 174, 197));
-        operacoes.setAlignmentX(LEFT_ALIGNMENT);
-        links.add(operacoes);
-        links.add(Box.createVerticalStrut(10));
-        adicionarLink(links, "Estoque de veículos", CARTAO_LISTAGEM, this::abrirListagemVeiculos);
-        adicionarLink(links, "Cadastrar veículo", CARTAO_CADASTRO, this::abrirCadastroVeiculo);
-        adicionarLink(links, "Clientes", CARTAO_CLIENTES, this::abrirListagemClientes);
-        adicionarLink(links, "Cadastrar cliente", CARTAO_CADASTRO_CLIENTE, this::abrirCadastroCliente);
-        adicionarLink(links, "Registrar venda", CARTAO_VENDA, this::abrirVenda);
-        adicionarLink(links, "Histórico de vendas", CARTAO_HISTORICO_VENDAS, this::abrirHistoricoVendas);
-        adicionarLink(links, "Relatórios SQL", CARTAO_RELATORIOS, this::abrirRelatorios);
-        links.add(Box.createVerticalStrut(22));
-        JLabel equipe = texto("EQUIPE COMERCIAL", 10, new java.awt.Color(150, 174, 197));
-        equipe.setAlignmentX(LEFT_ALIGNMENT);
-        links.add(equipe);
-        links.add(Box.createVerticalStrut(10));
-        adicionarLink(links, "Vendedores", CARTAO_VENDEDORES, this::abrirListagemVendedores);
-        adicionarLink(links, "Cadastrar vendedor", CARTAO_CADASTRO_VENDEDOR, this::abrirCadastroVendedor);
-        adicionarLink(links, "Comissões", CARTAO_COMISSAO, this::abrirComissao);
-        if (acessos != null || aoSair != null) {
-            links.add(Box.createVerticalStrut(22));
-            JLabel administracao = texto("ADMINISTRAÇÃO", 10, new java.awt.Color(150, 174, 197));
-            administracao.setAlignmentX(LEFT_ALIGNMENT);
-            links.add(administracao);
-            links.add(Box.createVerticalStrut(10));
-        }
+        BarraLateral barra = barraLateral;
+        barra.link("Visão geral", CARTAO_INICIO, null, this::abrirInicio);
+        barra.secao("OPERAÇÕES");
+        barra.link("Estoque de veículos", CARTAO_LISTAGEM, null, this::abrirListagemVeiculos);
+        barra.link("Cadastrar veículo", CARTAO_CADASTRO, null, this::abrirCadastroVeiculo);
+        barra.link("Clientes", CARTAO_CLIENTES, null, this::abrirListagemClientes);
+        barra.link("Cadastrar cliente", CARTAO_CADASTRO_CLIENTE, null, this::abrirCadastroCliente);
+        barra.link("Registrar venda", CARTAO_VENDA, null, this::abrirVenda);
+        barra.link("Histórico de vendas", CARTAO_HISTORICO_VENDAS, null, this::abrirHistoricoVendas);
+        barra.link("Relatórios SQL", CARTAO_RELATORIOS, null, this::abrirRelatorios);
+        barra.secao("EQUIPE COMERCIAL");
+        barra.link("Vendedores", CARTAO_VENDEDORES, null, this::abrirListagemVendedores);
+        barra.link("Cadastrar vendedor", CARTAO_CADASTRO_VENDEDOR, null, this::abrirCadastroVendedor);
+        barra.link("Comissões", CARTAO_COMISSAO, null, this::abrirComissao);
         if (acessos != null) {
-            adicionarLink(links, "Senhas de acesso", "acao-senhas",
+            barra.secao("ADMINISTRAÇÃO");
+            barra.link("Senhas de acesso", "acao-senhas", null,
                     () -> SenhasAcessoDialog.abrir(this, acessos));
         }
         if (aoSair != null) {
-            adicionarLink(links, "Sair", "acao-sair", () -> {
+            barra.sair("sairAdmin", () -> {
                 dispose();
                 aoSair.run();
             });
         }
-        javax.swing.JScrollPane rolagemLinks = comRolagem(links, TemaVisual.AZUL_MARCA);
-        rolagemLinks.setOpaque(false);
-        lateral.add(rolagemLinks, BorderLayout.CENTER);
-        lateral.add(texto("F2A  /  Tecnologia que conecta", 11, new java.awt.Color(150, 174, 197)), BorderLayout.SOUTH);
         selecionarNavegacao(CARTAO_INICIO);
-        return lateral;
-    }
-
-    private void adicionarLink(JPanel painel, String titulo, String chave, Runnable acao) {
-        javax.swing.JButton botao = TemaVisual.botaoSecundario(titulo);
-        botao.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        botao.setMaximumSize(new Dimension(Integer.MAX_VALUE, 40));
-        botao.setAlignmentX(LEFT_ALIGNMENT);
-        botao.setBorder(BorderFactory.createEmptyBorder(10, 12, 10, 8));
-        botao.addActionListener(e -> acao.run());
-        navegacao.put(chave, botao);
-        painel.add(botao);
-        painel.add(Box.createVerticalStrut(4));
+        return barra;
     }
 
     private void selecionarNavegacao(String chave) {
-        navegacao.forEach((id, botao) -> {
-            boolean selecionado = id.equals(chave);
-            // O botao aparece com fundo branco, entao o texto usa o azul escuro da marca
-            botao.setBackground(TemaVisual.BRANCO);
-            botao.setForeground(TemaVisual.AZUL_MARCA);
-            botao.setFont(selecionado ? TemaVisual.fonteNegrito(13) : TemaVisual.fonteNormal(13));
-            // O item selecionado ganha uma faixa verde-azulada a esquerda para se destacar
-            botao.setBorder(selecionado
-                    ? BorderFactory.createCompoundBorder(
-                            BorderFactory.createMatteBorder(0, 4, 0, 0, TemaVisual.AZUL_CLARO),
-                            BorderFactory.createEmptyBorder(10, 8, 10, 8))
-                    : BorderFactory.createEmptyBorder(10, 12, 10, 8));
-        });
+        barraLateral.selecionar(chave);
     }
 
     private void abrirInicio() {
-        atualizarIndicadores.forEach(Runnable::run);
+        visaoGeral.atualizar();
         ((CardLayout) areaCentral.getLayout()).show(areaCentral, CARTAO_INICIO);
         selecionarNavegacao(CARTAO_INICIO);
-    }
-
-    /**
-     * Coloca o painel dentro de uma barra de rolagem vertical, para que o
-     * conteudo continue acessivel quando a janela for menor que ele.
-     */
-    private javax.swing.JScrollPane comRolagem(JPanel painel, java.awt.Color fundo) {
-        javax.swing.JScrollPane rolagem = new javax.swing.JScrollPane(painel,
-                javax.swing.JScrollPane.VERTICAL_SCROLLBAR_AS_NEEDED,
-                javax.swing.JScrollPane.HORIZONTAL_SCROLLBAR_NEVER);
-        rolagem.setBorder(BorderFactory.createEmptyBorder());
-        rolagem.getViewport().setBackground(fundo);
-        rolagem.getVerticalScrollBar().setUnitIncrement(18);
-        return rolagem;
-    }
-
-    private JLabel texto(String valor, int tamanho, java.awt.Color cor) {
-        JLabel label = new JLabel(valor);
-        label.setFont(TemaVisual.fonteNormal(tamanho));
-        label.setForeground(cor);
-        return label;
-    }
-
-    private JPanel montarConteudo() {
-        JPanel conteudo = new JPanel(new BorderLayout(0, 26));
-        conteudo.setBackground(TemaVisual.FUNDO);
-        conteudo.setBorder(BorderFactory.createEmptyBorder(30, 32, 30, 32));
-        JPanel topo = new JPanel(new BorderLayout());
-        topo.setOpaque(false);
-        JPanel titulos = new JPanel(new GridLayout(2, 1, 0, 8));
-        titulos.setOpaque(false);
-        JLabel titulo = texto("Visão geral", 28, TemaVisual.AZUL_MARCA);
-        titulo.setFont(TemaVisual.fonteTitulo(28));
-        titulos.add(titulo);
-        titulos.add(texto("Tudo o que você precisa para conduzir bons negócios.", 14, TemaVisual.CINZA_TEXTO));
-        topo.add(titulos, BorderLayout.WEST);
-        topo.add(texto(java.time.LocalDate.now().format(java.time.format.DateTimeFormatter.ofPattern("dd MMM yyyy", java.util.Locale.forLanguageTag("pt-BR"))), 13, TemaVisual.CINZA_TEXTO), BorderLayout.EAST);
-        conteudo.add(topo, BorderLayout.NORTH);
-
-        JPanel centro = new JPanel();
-        centro.setOpaque(false);
-        centro.setLayout(new javax.swing.BoxLayout(centro, javax.swing.BoxLayout.Y_AXIS));
-        JPanel hero = new PainelDestaque();
-        hero.setLayout(new BorderLayout());
-        hero.setBorder(BorderFactory.createEmptyBorder(28, 30, 28, 30));
-        hero.setPreferredSize(new Dimension(700, 205));
-        hero.setMaximumSize(new Dimension(Integer.MAX_VALUE, 220));
-        JPanel mensagem = new JPanel();
-        mensagem.setOpaque(false);
-        mensagem.setLayout(new javax.swing.BoxLayout(mensagem, javax.swing.BoxLayout.Y_AXIS));
-        mensagem.add(texto("SEU PRÓXIMO NEGÓCIO COMEÇA AQUI", 10, new java.awt.Color(139, 221, 211)));
-        mensagem.add(Box.createVerticalStrut(14));
-        JLabel chamada = texto("Mais controle. Novas conquistas.", 25, java.awt.Color.WHITE);
-        chamada.setFont(TemaVisual.fonteTitulo(25));
-        mensagem.add(chamada);
-        mensagem.add(Box.createVerticalStrut(9));
-        mensagem.add(texto("Do estoque à venda, acompanhe cada etapa.", 13, new java.awt.Color(199, 215, 228)));
-        mensagem.add(Box.createVerticalStrut(22));
-        javax.swing.JButton novaVenda = TemaVisual.botaoPrimario("Registrar uma venda  →");
-        novaVenda.setBackground(new java.awt.Color(21, 133, 119));
-        novaVenda.addActionListener(e -> abrirVenda());
-        mensagem.add(novaVenda);
-        hero.add(mensagem, BorderLayout.WEST);
-        centro.add(hero);
-        centro.add(Box.createVerticalStrut(22));
-        JPanel indicadores = new JPanel(new GridLayout(1, 3, 16, 0));
-        indicadores.setOpaque(false);
-        indicadores.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
-        indicadores.add(indicador("VEÍCULOS DISPONÍVEIS", () -> String.valueOf(veiculoController.totalDisponiveis()), "Prontos para venda"));
-        indicadores.add(indicador("CLIENTES", () -> String.valueOf(clienteResumo.listarClientes().size()), "Relacionamentos que geram negócios"));
-        indicadores.add(indicador("VENDAS REALIZADAS", () -> String.valueOf(vendaResumo.listarVendas().size()), "Negociações concluídas"));
-        centro.add(indicadores);
-        centro.add(Box.createVerticalStrut(28));
-        JPanel secao = new JPanel(new BorderLayout());
-        secao.setOpaque(false);
-        secao.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28));
-        JLabel atalhos = texto("Acesso rápido", 18, TemaVisual.AZUL_MARCA);
-        atalhos.setFont(TemaVisual.fonteNegrito(18));
-        secao.add(atalhos, BorderLayout.WEST);
-        secao.add(texto("Sua rotina, a um clique", 12, TemaVisual.CINZA_TEXTO), BorderLayout.EAST);
-        centro.add(secao);
-        centro.add(Box.createVerticalStrut(14));
-        JPanel acoes = new JPanel(new GridLayout(1, 3, 16, 0));
-        acoes.setOpaque(false);
-        acoes.setMaximumSize(new Dimension(Integer.MAX_VALUE, 158));
-        acoes.add(atalho("01 / ESTOQUE", "Encontre o veículo certo", "Consulte veículos e filtre o estoque.", "Explorar estoque  →", this::abrirListagemVeiculos));
-        acoes.add(atalho("02 / CLIENTES", "Conecte oportunidades", "Cadastre e consulte seus clientes.", "Ver clientes  →", this::abrirListagemClientes));
-        acoes.add(atalho("03 / RESULTADOS", "Acompanhe suas vendas", "Consulte o histórico de negociações.", "Ver histórico  →", this::abrirHistoricoVendas));
-        centro.add(acoes);
-        centro.add(Box.createVerticalGlue());
-        conteudo.add(centro, BorderLayout.CENTER);
-        return conteudo;
     }
 
     private final ClienteController clienteResumo;
     private final VendaController vendaResumo;
 
-    private JPanel indicador(String titulo, java.util.function.Supplier<String> valor, String legenda) {
-        JPanel painel = new JPanel(new BorderLayout(0, 8));
-        painel.setBackground(TemaVisual.BRANCO);
-        painel.setBorder(TemaVisual.bordaCartao());
-        painel.add(texto(titulo, 10, TemaVisual.CINZA_TEXTO), BorderLayout.NORTH);
-        JLabel numero = texto(valor.get(), 30, TemaVisual.AZUL_MARCA);
-        numero.setFont(TemaVisual.fonteTitulo(30));
-        atualizarIndicadores.add(() -> numero.setText(valor.get()));
-        painel.add(numero, BorderLayout.CENTER);
-        painel.add(texto(legenda, 11, TemaVisual.CINZA_TEXTO), BorderLayout.SOUTH);
-        return painel;
-    }
-
-    private JPanel atalho(String categoria, String titulo, String descricao, String acao, Runnable destino) {
-        JPanel painel = new JPanel(new BorderLayout(0, 12));
-        painel.setBackground(TemaVisual.BRANCO);
-        painel.setBorder(TemaVisual.bordaCartao());
-        painel.add(texto(categoria, 10, new java.awt.Color(21, 133, 119)), BorderLayout.NORTH);
-        JPanel corpo = new JPanel(new GridLayout(2, 1, 0, 7));
-        corpo.setOpaque(false);
-        JLabel nome = texto(titulo, 14, TemaVisual.AZUL_MARCA);
-        nome.setFont(TemaVisual.fonteNegrito(14));
-        corpo.add(nome);
-        corpo.add(texto(descricao, 11, TemaVisual.CINZA_TEXTO));
-        painel.add(corpo, BorderLayout.CENTER);
-        javax.swing.JButton botao = TemaVisual.botaoSecundario(acao);
-        botao.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-        botao.setForeground(new java.awt.Color(21, 133, 119));
-        botao.setBorder(BorderFactory.createEmptyBorder(6, 0, 0, 0));
-        botao.addActionListener(e -> destino.run());
-        painel.add(botao, BorderLayout.SOUTH);
-        return painel;
-    }
-
-    /** Arte vetorial decorativa, desenhada pelo Swing sem arquivos externos. */
-    private static class PainelDestaque extends JPanel {
-        @Override protected void paintComponent(java.awt.Graphics g) {
-            super.paintComponent(g);
-            java.awt.Graphics2D arte = (java.awt.Graphics2D) g.create();
-            arte.setRenderingHint(java.awt.RenderingHints.KEY_ANTIALIASING, java.awt.RenderingHints.VALUE_ANTIALIAS_ON);
-            arte.setPaint(new java.awt.GradientPaint(0, 0, TemaVisual.AZUL_MARCA, getWidth(), getHeight(), new java.awt.Color(34, 79, 103)));
-            arte.fillRoundRect(0, 0, getWidth(), getHeight(), 22, 22);
-            arte.setColor(new java.awt.Color(255, 255, 255, 12));
-            arte.setStroke(new java.awt.BasicStroke(1.5f));
-            for (int i = 0; i < 5; i++) arte.drawOval(getWidth() - 260 + i * 28, -100 + i * 20, 360, 360);
-            arte.translate(getWidth() - 310, 95);
-            arte.setColor(new java.awt.Color(146, 201, 210, 100));
-            java.awt.geom.Path2D carro = new java.awt.geom.Path2D.Double();
-            carro.moveTo(10, 42); carro.lineTo(42, 32); carro.lineTo(85, 0); carro.lineTo(174, 0);
-            carro.lineTo(214, 30); carro.lineTo(260, 40); carro.quadTo(274, 44, 274, 66);
-            carro.lineTo(6, 66); carro.closePath();
-            arte.draw(carro);
-            arte.drawLine(91, 7, 68, 29); arte.drawLine(68, 29, 196, 29); arte.drawLine(196, 29, 171, 7);
-            arte.drawLine(129, 7, 129, 29);
-            for (int x : new int[]{60, 224}) {
-                arte.setColor(new java.awt.Color(25, 56, 77)); arte.fillOval(x - 20, 49, 40, 40);
-                arte.setColor(new java.awt.Color(146, 201, 210, 140)); arte.drawOval(x - 20, 49, 40, 40); arte.drawOval(x - 10, 59, 20, 20);
-            }
-            arte.dispose();
-        }
+    private VisaoGeralView montarVisaoGeral() {
+        return new VisaoGeralView("Tudo o que você precisa para conduzir bons negócios.",
+                new VisaoGeralView.Destaque("SEU PRÓXIMO NEGÓCIO COMEÇA AQUI",
+                        "Mais controle. Novas conquistas.",
+                        "Do estoque à venda, acompanhe cada etapa.",
+                        "Registrar uma venda  →", this::abrirVenda, VisaoGeralView.Cores.ADMIN),
+                java.util.List.of(
+                        new VisaoGeralView.Indicador("VEÍCULOS DISPONÍVEIS",
+                                () -> String.valueOf(veiculoController.totalDisponiveis()), "Prontos para venda"),
+                        new VisaoGeralView.Indicador("CLIENTES",
+                                () -> String.valueOf(clienteResumo.listarClientes().size()),
+                                "Relacionamentos que geram negócios"),
+                        new VisaoGeralView.Indicador("VENDAS REALIZADAS",
+                                () -> String.valueOf(vendaResumo.listarVendas().size()), "Negociações concluídas")),
+                "Sua rotina, a um clique",
+                java.util.List.of(
+                        new VisaoGeralView.Atalho("01 / ESTOQUE", "Encontre o veículo certo",
+                                "Consulte veículos e filtre o estoque.", "Explorar estoque  →",
+                                "atalhoEstoque", this::abrirListagemVeiculos),
+                        new VisaoGeralView.Atalho("02 / CLIENTES", "Conecte oportunidades",
+                                "Cadastre e consulte seus clientes.", "Ver clientes  →",
+                                "atalhoClientes", this::abrirListagemClientes),
+                        new VisaoGeralView.Atalho("03 / RESULTADOS", "Acompanhe suas vendas",
+                                "Consulte o histórico de negociações.", "Ver histórico  →",
+                                "atalhoHistorico", this::abrirHistoricoVendas)));
     }
 
     // Rodape
