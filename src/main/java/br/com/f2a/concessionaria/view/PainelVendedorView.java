@@ -87,7 +87,7 @@ public final class PainelVendedorView extends JPanel {
         cabecalho.add(titulo, BorderLayout.NORTH);
         JPanel links = new JPanel(new FlowLayout(FlowLayout.LEFT, 8, 0));
         links.setOpaque(false);
-        adicionarArea(links, "carros", "Carros", carros);
+        adicionarArea(links, "carros", "Veículos", carros);
         adicionarArea(links, "clientes", "Clientes", clientes);
         adicionarArea(links, "vendas", "Vendas", vendas);
         adicionarArea(links, "comissao", "Comissão", comissao);

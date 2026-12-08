@@ -66,7 +66,7 @@ class PainelVendedorViewTest {
                     .filter(JButton.class::isInstance).map(JButton.class::cast)
                     .filter(b -> b.getName() != null && b.getName().startsWith("vendedor-"))
                     .map(JButton::getText).toList();
-            assertEquals(List.of("Carros", "Clientes", "Vendas", "Comissão"), navegacao);
+            assertEquals(List.of("Veículos", "Clientes", "Vendas", "Comissão"), navegacao);
             assertTrue(componentes(painel).stream().noneMatch(c -> c instanceof ListaVendedoresView
                     || c instanceof CadastroVendedorView || c instanceof ComissaoVendedorView
                     || c instanceof RelatoriosView || c instanceof VeiculoView));
