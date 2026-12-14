@@ -1,0 +1,743 @@
+{
+  "André Nogueira Oliveira": [
+    {
+      "hash": "35a28a449f38b9dd078d0c7ea59f5ff1af890b10",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Corrige instruções de instalação e execução",
+      "relevante": false
+    },
+    {
+      "hash": "68646a3fac92e46635174f67928d0fbec8daeea0",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Testa filtros e resultados dos relatórios",
+      "relevante": true
+    },
+    {
+      "hash": "b846ab63eb59ee76166a88727c76c8d37098222d",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Ficha 2: extração de método (métodos longos em VisaoGeralView)",
+      "relevante": true
+    },
+    {
+      "hash": "04925c2dce5cea3cdbce56eef7089fc1d4c63531",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Ficha 1: extração de método (métodos longos em LoginView)",
+      "relevante": true
+    },
+    {
+      "hash": "5ad3e9822e49c511cc7816f43c762307b5559dfa",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Testa navegacao e acessos do vendedor",
+      "relevante": true
+    },
+    {
+      "hash": "b3f0977ce88c4f38f8ffa04fe0c114fa6b5fb2e6",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Integra as telas no painel do vendedor",
+      "relevante": true
+    },
+    {
+      "hash": "7f26e57210546a5e5583da338684cd7c073c5dbb",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Cria painel unico do vendedor",
+      "relevante": true
+    },
+    {
+      "hash": "2cc4843105294c14212e8dec2d41306bcb9755ad",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Testa cadastro e venda pelos formularios",
+      "relevante": true
+    },
+    {
+      "hash": "28c49fbe86528cada70a7022aaae9283f895591c",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Move conversao da venda para o controller",
+      "relevante": true
+    },
+    {
+      "hash": "790e1814b0aab260b096436458103bb286c46c08",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Move cadastro de veiculo para o controller",
+      "relevante": true
+    },
+    {
+      "hash": "1fd7bd4305e8c9e7386579c28c96d9e0c2178a4a",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Melhora a interface do sistema de concessionária",
+      "relevante": true
+    },
+    {
+      "hash": "5f65f8e40e33765dd9e9616ddbe23f1448b9d03c",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Registrar venda e atualizar disponibilidade (tive que mecher em varias coisas para esse)",
+      "relevante": true
+    },
+    {
+      "hash": "703b3aaa5d686e170d9616fcdb27228d66e38c6e",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Implementar validações da venda",
+      "relevante": true
+    },
+    {
+      "hash": "54232da3c87af2f47697b41ee681a28105c1a4de",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Criar repositório de vendas",
+      "relevante": true
+    },
+    {
+      "hash": "77a6f79c667e42af4ed22690a6b8d276be24cbdd",
+      "nome": "Andre",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Criar entidade Venda",
+      "relevante": true
+    },
+    {
+      "hash": "03bdce9521edf7a60a2d73de2615865062710612",
+      "nome": "Andre Nogueira",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "feat: criar tela de listagem de veiculos",
+      "relevante": true
+    },
+    {
+      "hash": "56661a9c84c054f1729bb3adf397031804d44ddc",
+      "nome": "Andre Nogueira",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "feat: adicionar filtragem de veiculos no controller",
+      "relevante": true
+    },
+    {
+      "hash": "6eedaf420ffdea8100f86f14bf03e86c645eadf3",
+      "nome": "André Nogueira Oliveira",
+      "email": "andrenogueiraoliveira11@gmail.com",
+      "mensagem": "Add initial idea for vehicle sales control",
+      "relevante": false
+    }
+  ],
+  "Ayrton Sanabio": [
+    {
+      "hash": "0c51b28ba1133f1a8be20c69190af4e9d1109567",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "relatório: fecha a Sprint 5",
+      "relevante": false
+    },
+    {
+      "hash": "6e7b82ff0b8197f100868ee4a843ee3b6733ccee",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "testes: detecta os dois defeitos que sobreviveram",
+      "relevante": true
+    },
+    {
+      "hash": "73a56bc77db030012815a1479da001b6cf5ba3c3",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "testes: compara o resumo de vendas com SQLite e dublê",
+      "relevante": true
+    },
+    {
+      "hash": "b999da7c1bc08a4cdad8d0358d00d39183a88ae7",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "TDD: calcula e exibe o ticket médio com arredondamento",
+      "relevante": true
+    },
+    {
+      "hash": "370e8ddf414b0aa0ff09862afe92f46d7b081642",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "TDD: ticket médio de uma venda é o próprio valor",
+      "relevante": true
+    },
+    {
+      "hash": "b212e0dd531d8f5de085e46ce1c841da041d61e6",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "TDD: ticket médio é zero sem vendas",
+      "relevante": true
+    },
+    {
+      "hash": "196588df77125878c91df40e5126b05dc11411e8",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "relatório: linha de base do Sprint 5",
+      "relevante": true
+    },
+    {
+      "hash": "71839e62609864d9fd815b68ce23e974acc52532",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Integra banco SQLite, CRUD e relatorios",
+      "relevante": true
+    },
+    {
+      "hash": "98a30975a479b5acc9785f15c98f03a93c105926",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Consulta resumo de vendas por periodo",
+      "relevante": true
+    },
+    {
+      "hash": "704f21cf08cb68d1df179b0093c0fd778230bbc5",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Soma varias vendas no resumo",
+      "relevante": true
+    },
+    {
+      "hash": "c0df7d4a175bf24e9cdc57d2c917171ecb01f00a",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Resume uma venda",
+      "relevante": true
+    },
+    {
+      "hash": "e33a5cbb06452fec9a83278f206596fe778bbbed",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Cria resumo vazio de vendas",
+      "relevante": true
+    },
+    {
+      "hash": "82cfbd35a159b4cde11477bb4b022bcb8936bc8f",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Testa formularios de veiculo e venda",
+      "relevante": true
+    },
+    {
+      "hash": "b2bae4b7fddd057d1692895d57421d8732fa1d3a",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Expand sales history view tests",
+      "relevante": true
+    },
+    {
+      "hash": "7982c8ebd5d6a1ed56a9f70b527ca00e60d6fc9d",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Improve sales history table formatting",
+      "relevante": true
+    },
+    {
+      "hash": "d4acdf8a7aaed2a5a00cb871198c351efcba1443",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Order sales history by newest date",
+      "relevante": true
+    },
+    {
+      "hash": "3dd4da2552efad5b4fe6696f64961fee3dcd4d0a",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Add sales history period filter UI (#56)",
+      "relevante": true
+    },
+    {
+      "hash": "fee61c77e774519e438b13b97832d009c2488ee9",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Add sales history Swing view (#38)",
+      "relevante": true
+    },
+    {
+      "hash": "2aa5bab6000374205226e6082a953056355a07e2",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Complete customer registration UI and validation tests",
+      "relevante": true
+    },
+    {
+      "hash": "e626229a32b52ac6a793f0574452e0fd0cd2e938",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "metodo cadastrar cliente",
+      "relevante": true
+    },
+    {
+      "hash": "c4b9c0b4538dc52a633d9676f73cfc0e28396e81",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Add customer lookup and listing view",
+      "relevante": true
+    },
+    {
+      "hash": "ceb3453918a06dbabbc988763fae13cd7a55c8b8",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "implementation of customer listing and search",
+      "relevante": true
+    },
+    {
+      "hash": "cabf0fce132c96e6bcc8376dc03d996ed73b0d38",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Alinha projeto ao fluxo Swing e adiciona testes",
+      "relevante": true
+    },
+    {
+      "hash": "81432fc47c6100050c145538a2ec5239615af31f",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Repositorio de clientes implementado utilizando hash",
+      "relevante": true
+    },
+    {
+      "hash": "64c2591313ecf2854fcd6717d4615195ec13e40d",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Entidade Cliente criada no Model",
+      "relevante": false
+    },
+    {
+      "hash": "3a05edf002f509c8a2daad1fbf6c1d6d3cc64d26",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "conferindo e entendendo tasks do Felipe",
+      "relevante": true
+    },
+    {
+      "hash": "0ca81ee332edfd5a65e2fb95c80eb1dcedf71b05",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Tarefas do grupo1  concluídas",
+      "relevante": true
+    },
+    {
+      "hash": "63ce0b242f2ba6599750ea36326a4a4a2ccbca72",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Recomeçando o trabalho sem IA",
+      "relevante": true
+    },
+    {
+      "hash": "92cfd56b3ea6f94a0d998f7323cf8f7d5883e3e4",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Correção de bugs",
+      "relevante": true
+    },
+    {
+      "hash": "98b2f461255cbea288b2cb2c3bb6d42ecd5c2a85",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Interface melhorada com Swing",
+      "relevante": true
+    },
+    {
+      "hash": "557ded70f86cbe8053232b844428bb803fd1b3bc",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Registro de Vendas",
+      "relevante": true
+    },
+    {
+      "hash": "edb6638e062c4bffa1d03b3057e24fc66122f3dc",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Cadastro de vendedor",
+      "relevante": true
+    },
+    {
+      "hash": "bc253c032855303549aade96f269c294fc557e98",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Cadastro clientes",
+      "relevante": true
+    },
+    {
+      "hash": "0f2ba1feec29a96d3ed695eb64c7ee9d7484b81e",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Adiconando validacoes",
+      "relevante": true
+    },
+    {
+      "hash": "f4923e92e07ac5a866670e0d7bd1f2ae98351c04",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Implementa cadastro de veículos",
+      "relevante": true
+    },
+    {
+      "hash": "14b9c8d5d2f482eb554e32739d0d18fd8c24d16c",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Achata estrutura do projeto na raiz",
+      "relevante": true
+    },
+    {
+      "hash": "1bb1bce705064b1bb1c5eeafd8758a353c45a53c",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Transforma pasta em conteudo normal",
+      "relevante": false
+    },
+    {
+      "hash": "ded9cd9fad68cbf7becacbaaaf467177391c1cff",
+      "nome": "Ayrton Sanabio",
+      "email": "ayrtonsanabio@gmail.com",
+      "mensagem": "Escopo inicial",
+      "relevante": false
+    },
+    {
+      "hash": "30a2e2e4c17b016be31f888a748bf7332b1f8fd5",
+      "nome": "Ayrton Sanabio",
+      "email": "142481010+AyrtonSanabio@users.noreply.github.com",
+      "mensagem": "Add project idea and sales control suggestion",
+      "relevante": false
+    }
+  ],
+  "Felipe Dias Lacerda": [
+    {
+      "hash": "c98e28ce4bb8e18043e413606dd39ae7b7fcba9e",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "vendas: visão geral da área de vendas",
+      "relevante": true
+    },
+    {
+      "hash": "2d23bf1ba2a0f718e4b38ccd4b636220363a82cc",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "vendas: área de vendas com o mesmo visual do admin",
+      "relevante": true
+    },
+    {
+      "hash": "968f09904abf00493bddd82f45c857a68f86b06b",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "telas: barra lateral e visão geral compartilhadas no admin",
+      "relevante": true
+    },
+    {
+      "hash": "81ab521fcd9a2ff69708c531891dfbc135320df8",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "docs: remove o relatório da Sprint 5",
+      "relevante": false
+    },
+    {
+      "hash": "119df39d382cff2ed073e626cff2313bdd576d61",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "readme: documenta o login, os perfis e as senhas iniciais",
+      "relevante": false
+    },
+    {
+      "hash": "0510c3fa41ec8474a69aa6c3490859d670a9c6cc",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "main: abre sempre no login e protege a comissão do painel com senha",
+      "relevante": true
+    },
+    {
+      "hash": "dd7a129eb0c93c70f780beb4ec6d3f887d8d09c3",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "telas: login com usuário e senha, e botão Sair nas duas páginas",
+      "relevante": true
+    },
+    {
+      "hash": "2f0f680c003b6b3562fd5352335a56590889243e",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "painel: renomeia a área Carros para Veículos",
+      "relevante": true
+    },
+    {
+      "hash": "fd82d43e0a851d22e9beebb8f81471b6255bfdef",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "acesso: confere a credencial e decide o perfil",
+      "relevante": true
+    },
+    {
+      "hash": "f89a9c9e59d9eb2df178aef54d469257839cb45d",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "acesso: guarda as senhas de entrada por perfil como hash",
+      "relevante": true
+    },
+    {
+      "hash": "c39bdcac83f6bfb94cccbd2205594dc5ec4dab0d",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "senha: cita o nome de usuário na regra de senha igual ao identificador",
+      "relevante": true
+    },
+    {
+      "hash": "599d1c60d73e45ed54ef2e3b21aad3c593f41a2b",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "vendedor: guarda a senha de acesso à comissão só como hash PBKDF2",
+      "relevante": true
+    },
+    {
+      "hash": "6ed574fc85dfd1cf01ea04e9c1029aa41fa691db",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "limpeza: remove imports sem uso e troca construtor depreciado de Locale",
+      "relevante": true
+    },
+    {
+      "hash": "4d9f852d50624e5278b8a7592b77aceaff169aa0",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "relatório: completa linha de base e cobertura final do Sprint 5",
+      "relevante": false
+    },
+    {
+      "hash": "e8dcd5b620798a205ee4af7239907bccbf4f657d",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "testes: cobre navegação, comissão, lista de veículos e dublê do disco",
+      "relevante": true
+    },
+    {
+      "hash": "6ec8ac7fe75286382456c6d167d7abb5fde54532",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "Adiciona testes de vendedor, utilitarios e telas",
+      "relevante": true
+    },
+    {
+      "hash": "df780ed32dde6f6f3d64d065a72743e59028ea95",
+      "nome": "Felipe",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "Avisa quando a gravacao TXT falhar",
+      "relevante": true
+    },
+    {
+      "hash": "51f6f3ed9acd1e576b3ff85b8b49beb6c6044445",
+      "nome": "Arthur",
+      "email": "arthurdias.lp@gmail.com",
+      "mensagem": "padronizaçao dos botoes",
+      "relevante": true
+    },
+    {
+      "hash": "b349074d69f7bc9246012691e64e4fec7eaba526",
+      "nome": "Arthur",
+      "email": "arthurdias.lp@gmail.com",
+      "mensagem": "corrigindo algumas faltas de padronizaçao",
+      "relevante": true
+    },
+    {
+      "hash": "4fd2d4199331d4d63dd10842a178baefad93b62e",
+      "nome": "Arthur",
+      "email": "arthurdias.lp@gmail.com",
+      "mensagem": "adicionando pesquisar na tela vender",
+      "relevante": true
+    },
+    {
+      "hash": "2d80f9df11353cef147d9f00a54f81e068f48a1b",
+      "nome": "Arthur",
+      "email": "arthurdias.lp@gmail.com",
+      "mensagem": "criando salvamento de dados em txt",
+      "relevante": true
+    },
+    {
+      "hash": "37bb70aa39266d80801ada3973e9c3f2970f152e",
+      "nome": "Arthur",
+      "email": "arthurdias.lp@gmail.com",
+      "mensagem": "aba comissao vendedor",
+      "relevante": true
+    },
+    {
+      "hash": "57916343ff7634e363c6a5b387df492aa0baa5fa",
+      "nome": "Arthur",
+      "email": "arthurdias.lp@gmail.com",
+      "mensagem": "corrigindo conversor datas",
+      "relevante": true
+    },
+    {
+      "hash": "45e51259112dc79b8c66e49629f66cfda6eb7422",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "Corrigindo erro de responsabilidade unica no VeiculoController",
+      "relevante": true
+    },
+    {
+      "hash": "040d2c46b42105c11cb0d46f8e9cf091d07680ab",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "Configurando Validador de datas",
+      "relevante": true
+    },
+    {
+      "hash": "b82840d92e739250a382614baf912f8a5e139bb1",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "Criando validador de datas",
+      "relevante": true
+    },
+    {
+      "hash": "88028937b1aa1b732702a4f21c11380af8269623",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "atualizando main",
+      "relevante": true
+    },
+    {
+      "hash": "0245ace38c9f95d2a11ef6c92423b817e65fa6c0",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "configurando menu principal",
+      "relevante": true
+    },
+    {
+      "hash": "a10bd6e963d1840974bd43a5e0627e9f7d8ab158",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "vendedor controler",
+      "relevante": true
+    },
+    {
+      "hash": "9fce423770043e4397623f59a576dbbaad2d49e3",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "listar vendedor view",
+      "relevante": true
+    },
+    {
+      "hash": "7901ad2a7afc8d0b1ea43e039d358a2fb26f9762",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "cadastro vendedor view",
+      "relevante": true
+    },
+    {
+      "hash": "dc0b815bb1da55a149d6fc5486edd251bace9ea9",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "fazendo repository do vendedor",
+      "relevante": true
+    },
+    {
+      "hash": "c97d0df399623dea51730157de005377744928fc",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "criando model do vendedor",
+      "relevante": true
+    },
+    {
+      "hash": "e9ec7827ccf94e83289f592e02ae4e82c9109e24",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "corrigindo tela de listar veiculos",
+      "relevante": true
+    },
+    {
+      "hash": "ca4cf855eb7f8a6884f70c869ef926a007278724",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "atualizando main",
+      "relevante": true
+    },
+    {
+      "hash": "8a960fdd5d018cd1cbd4dc550a09e14280288995",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "colocando as novas funcionalidades no menu principal para rodar",
+      "relevante": true
+    },
+    {
+      "hash": "8d8e37c54e276a20160422e8fab368db703c319f",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "tela inicial de cadastro de veiculos no view",
+      "relevante": true
+    },
+    {
+      "hash": "b70583594aea8af04bf4063ea6175361d81dd124",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "atualizando funçoes",
+      "relevante": true
+    },
+    {
+      "hash": "a4a20813cb1d8eb1d6686fd968f88044ced783b1",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "fazendo tema visual com base nas cores da logo",
+      "relevante": true
+    },
+    {
+      "hash": "1fdb0dc719164d8747bcdee7e7fcab26962689af",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "prerando  logo para usar na interface",
+      "relevante": true
+    },
+    {
+      "hash": "940858c34c3a3b515ce518327d8e7c8bd4abd9f0",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "atualizando utils",
+      "relevante": true
+    },
+    {
+      "hash": "40b0833015e4365a4df359d11982192e0620dd27",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "Criando classe veiculo model",
+      "relevante": true
+    },
+    {
+      "hash": "174f85a2def064637eb55faa4a9fe5a7b6698db5",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "adiciona enum StatusVeiculo ao model",
+      "relevante": true
+    },
+    {
+      "hash": "048622c312ab6206c70d3dc06df77282f9ca6839",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "Adiciona enum Combustivel ao model",
+      "relevante": true
+    },
+    {
+      "hash": "308ecd6f0a8c2e04f1bc2826062b81daad37424f",
+      "nome": "Felipe Dias",
+      "email": "felipediaslp1@gmail.com",
+      "mensagem": "Adiciona enum CategoriaVeiculo no model",
+      "relevante": true
+    },
+    {
+      "hash": "5e69fd533d9195d48ba93bfb27ff21eedf825f24",
+      "nome": "Felipedias0603",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "Padronizando",
+      "relevante": false
+    },
+    {
+      "hash": "b3a87444f6c5c537fab3e116947608078d2a3e7c",
+      "nome": "Felipedias0603",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "Ideia projeto RIFA",
+      "relevante": false
+    },
+    {
+      "hash": "e8e9a848553cbd53016daac9d4c08bd85cdb88d3",
+      "nome": "Felipedias0603",
+      "email": "felipedias.lp1@gmail.com",
+      "mensagem": "Primeiro Commit",
+      "relevante": false
+    }
+  ]
+}

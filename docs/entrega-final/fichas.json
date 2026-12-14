@@ -1,0 +1,60 @@
+[
+  {
+    "numero": 1,
+    "responsavel": "André Nogueira Oliveira",
+    "arquivo": "src/main/java/br/com/f2a/concessionaria/view/LoginView.java",
+    "linha": 58,
+    "evidencia": "        JPanel cartao = new JPanel(new GridBagLayout());\n        cartao.setBackground(TemaVisual.BRANCO);\n        cartao.setBorder(BorderFactory.createCompoundBorder(\n                BorderFactory.createLineBorder(TemaVisual.CINZA_BORDA),",
+    "referencia": "c98e28ce4bb8e18043e413606dd39ae7b7fcba9e",
+    "smell": "Métodos Longos",
+    "operacao": "Extração de Método: configurar campos, montar cartão e configurar janela.",
+    "hash": "04925c2dce5cea3cdbce56eef7089fc1d4c63531",
+    "testes": "Sim: 239 executados, zero falhas, erros ou ignorados; antes, depois e após o commit.",
+    "registros": [
+      "cp6-inicial.log",
+      "ficha1-depois.log",
+      "ficha1-apos-commit.log"
+    ]
+  },
+  {
+    "numero": 2,
+    "responsavel": "André Nogueira Oliveira",
+    "arquivo": "src/main/java/br/com/f2a/concessionaria/view/VisaoGeralView.java",
+    "linha": 79,
+    "evidencia": "        JPanel numeros = new JPanel(new GridLayout(1, indicadores.size(), 16, 0));\n        numeros.setOpaque(false);\n        numeros.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));\n        indicadores.forEach(i -> numeros.add(indicador(i)));",
+    "referencia": "c98e28ce4bb8e18043e413606dd39ae7b7fcba9e",
+    "smell": "Métodos Longos",
+    "operacao": "Extração de Método: separar indicadores e seção de atalhos.",
+    "hash": "b846ab63eb59ee76166a88727c76c8d37098222d",
+    "testes": "Sim: 239 executados, zero falhas, erros ou ignorados; antes, depois e após o commit.",
+    "registros": [
+      "ficha1-apos-commit.log",
+      "ficha2-depois.log",
+      "ficha2-apos-commit.log"
+    ]
+  },
+  {
+    "numero": 3,
+    "responsavel": "Ayrton Sanabio",
+    "arquivo": "src/main/java/br/com/f2a/concessionaria/repository/jdbc/JdbcVeiculoRepository.java",
+    "linha": 109,
+    "evidencia": "            comando.setString(1, veiculo.getPlaca());\n            comando.setString(2, veiculo.getMarca());\n            comando.setString(3, veiculo.getModelo());\n            comando.setString(4, veiculo.getCategoria().name());",
+    "referencia": "c98e28ce4bb8e18043e413606dd39ae7b7fcba9e",
+    "smell": "Código Duplicado — clone Tipo 2",
+    "operacao": "Extração de Método: compartilhar preenchimento dos campos entre INSERT e UPDATE.",
+    "hash": null,
+    "testes": "Pendente de implementação pelo responsável"
+  },
+  {
+    "numero": 4,
+    "responsavel": "Felipe Dias Lacerda",
+    "arquivo": "src/main/java/br/com/f2a/concessionaria/controller/VendedorController.java",
+    "linha": 50,
+    "evidencia": "        if (NormalizadorTexto.estaVazio(codigo)) {\n            throw new IllegalArgumentException(\"Informe o código.\");\n        }\n",
+    "referencia": "c98e28ce4bb8e18043e413606dd39ae7b7fcba9e",
+    "smell": "Métodos Longos",
+    "operacao": "Extração de Método: separar validações e dados opcionais do cadastro.",
+    "hash": null,
+    "testes": "Pendente de implementação pelo responsável"
+  }
+]

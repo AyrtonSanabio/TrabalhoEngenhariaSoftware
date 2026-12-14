@@ -1,0 +1,41 @@
+{
+  "data": "2026-12-14",
+  "base": "c98e28c",
+  "testes_iniciais": 239,
+  "testes_finais": {
+    "tests": 254,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "jacoco": "0.8.14",
+  "contadores": {
+    "INSTRUCTION": {
+      "missed": 4134,
+      "covered": 14622
+    },
+    "BRANCH": {
+      "missed": 308,
+      "covered": 651
+    },
+    "LINE": {
+      "missed": 781,
+      "covered": 3096
+    },
+    "COMPLEXITY": {
+      "missed": 354,
+      "covered": 831
+    },
+    "METHOD": {
+      "missed": 132,
+      "covered": 560
+    },
+    "CLASS": {
+      "missed": 11,
+      "covered": 83
+    }
+  },
+  "porcentagem_linhas": 79.86,
+  "ambiente": "Windows com sessão gráfica; JDK21.0.13; Maven3.9.11",
+  "clone_limpo": "Pendente de confirmação após publicação"
+}
