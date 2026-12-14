@@ -37,5 +37,12 @@
   },
   "porcentagem_linhas": 79.86,
   "ambiente": "Windows com sessão gráfica; JDK21.0.13; Maven3.9.11",
-  "clone_limpo": "Pendente de confirmação após publicação"
+  "clone_limpo": {
+    "commit": "ddcadb0",
+    "instalacao": "mvn -B -DskipTests package: sucesso, cache Maven independente",
+    "testes": "mvn test:254 testes,0 falhas,0 erros,0 ignorados",
+    "cobertura": "mvn -P cobertura clean verify:254 testes,79.86% linhas",
+    "produto": "Comando README abriu o login; entrada admin demonstrativa, visão geral e relatório J01 com12resultados conferidos pela interface. Janela encerrada normalmente.",
+    "acesso_publico": "Pendente: repositório privado; alteração de visibilidade negada com HTTP404 para a conta de André, que tem push mas não admin."
+  }
 }

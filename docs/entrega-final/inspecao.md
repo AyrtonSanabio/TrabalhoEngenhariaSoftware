@@ -4,7 +4,7 @@ Referência inicial: `c98e28c`. Catálogo: [capítulo 9 de Engenharia de Softwar
 
 | Item do catálogo | Investigação e decisão |
 | --- | --- |
-| Código Duplicado | Ficha3: sequências de vinculação de14campos em `JdbcVeiculoRepository.atualizar` e `preencher`; clone Tipo2, com variáveis e índices diferentes. Reservado a Ayrton. |
+| Código Duplicado | Ficha3: sequências de vinculação de14 campos em `JdbcVeiculoRepository.atualizar` e `preencher`; clone Tipo2, com variáveis e índices diferentes. Reservado a Ayrton. |
 | Métodos Longos | Fichas1 e2: construtores `LoginView` e `VisaoGeralView` misturavam montagem e configuração de vários componentes; extraídos métodos coesos. Ficha4: `VendedorController.cadastrarVendedor` mistura validações, conversão e opcionais; reservado a Felipe. O tamanho foi analisado junto às responsabilidades, sem limiar automático. |
 | Classes Grandes | Telas e `RelatorioRepository` são os maiores arquivos; o catálogo SQL é coeso. Não extraímos classes apenas pelo tamanho. |
 | Feature Envy | Mapeadores JDBC usam dados de entidades por sua responsabilidade de persistência. Não foi escolhida movimentação sem benefício demonstrado. |
@@ -18,7 +18,7 @@ Referência inicial: `c98e28c`. Catálogo: [capítulo 9 de Engenharia de Softwar
 | Clone | Resultado |
 | --- | --- |
 | Tipo1 | Blocos de configuração Swing têm linhas parecidas, mas não foi selecionado um clone exato independente que justificasse uma quinta ficha. |
-| Tipo2 | Confirmado no mapeamento JDBC da ficha3: mesma estrutura com identificadores e índices distintos. |
+| Tipo2 | Confirmado no mapeamento JDBC da ficha 3: mesma estrutura com identificadores e índices distintos. |
 | Tipo3 | Semelhanças entre cadastros têm validações diferentes; generalizar agora arriscaria misturar regras. Não selecionado. |
 | Tipo4 | Loops de relatórios/resumos podem ter efeitos parecidos, mas não foi demonstrada equivalência suficiente para unificá-los. |
 

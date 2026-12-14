@@ -4,7 +4,7 @@ Issue: [#98](https://github.com/AyrtonSanabio/TrabalhoEngenhariaSoftware/issues/
 
 Arquivo exclusivo: `src/main/java/br/com/f2a/concessionaria/repository/jdbc/JdbcVeiculoRepository.java`.
 
-Compartilhar o preenchimento dos14campos comuns entre atualizar e preencher usando método privado com índice inicial. No INSERT o chassi continua em1 e os demais em2–15; no UPDATE os demais ficam em1–14 e o chassi em15. Preservar SQL, centavos, enums, datas, observação, mensagens e fechamento de recursos.
+Compartilhar o preenchimento dos14 campos comuns entre atualizar e preencher usando método privado com índice inicial. No INSERT o chassi continua em1 e os demais em2–15; no UPDATE os demais ficam em1–14 e o chassi em15. Preservar SQL, centavos, enums, datas, observação, mensagens e fechamento de recursos.
 
 Use sua identidade legítima. Não altere asserções. Não implemente novas funções nem correções de bug no commit da ficha. Testes relevantes: suíte inteira, incluindo PersistenciaJdbcTest/VendedorControllerTest; comando `mvn test`, conforme README. Publicação serial: **Ayrton primeiro, Felipe depois**, sempre combinando pelo grupo. Os arquivos são independentes, mas os commits precisam entrar em ordem na main.
 
@@ -33,3 +33,7 @@ git rev-parse HEAD
 Se algum teste falhar, não publique. Se a branch divergir, não use force, rebase ou merge; avise André antes de prosseguir. Não inclua dados locais nem outras alterações no commit.
 
 Envie a André o hash completo, o log dos testes antes/depois/após commit e confirme suas três contribuições CP7. Não invente resultado na ficha: André completa a documentação após verificar seu commit. Também confirme nome completo e identidades usadas. O mesmo PDF final precisa ser enviado individualmente por você ao Classroom até17/12 às15h.
+
+## Visibilidade obrigatória
+
+O repositório ainda está privado. Somente você tem administração entre as contas conferidas. Antes da auditoria final, torne o mesmo repositório público nas configurações do GitHub e informe André. O M04 exige acesso público; o clone autenticado não comprova esse requisito.

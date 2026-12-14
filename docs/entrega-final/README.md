@@ -13,4 +13,4 @@ Prazo: **17/12/2026 às 15h, Brasília**. Planejamento: André em14/12; Ayrton e
 - [Instruções para Felipe](felipe.md)
 - [Modelo atual do domínio](modelo-dominio.md)
 
-As fichas3 e4 estão reservadas aos colegas. Não foram implementadas por André. O PDF final fica fora do repositório e só será definitivo depois desses commits, confirmação das contribuições e auditoria do hash final. As fichas e as medições aqui são a preparação verificável da entrega, não uma declaração de conclusão de todos os critérios.
+As fichas 3 e4 estão reservadas aos colegas. Não foram implementadas por André. O PDF final fica fora do repositório e só será definitivo depois desses commits, confirmação das contribuições e auditoria do hash final. As fichas e as medições aqui são a preparação verificável da entrega, não uma declaração de conclusão de todos os critérios.

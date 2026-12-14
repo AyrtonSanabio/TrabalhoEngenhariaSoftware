@@ -9,12 +9,16 @@ Comandos reproduzíveis, na raiz: `mvn test` e `mvn -P cobertura clean verify`. 
 | Ficha2 antes/depois/apósb846ab6 |239|0|0|0|
 | Novos testes de relatórios,68646a3 |254|0|0|0|
 
-Linha de base:3076/3866linhas,79,57%. Medição depois das duas fichas e dos15novos testes: **79.86%** (3096/3877linhas). Valores detalhados em `medicao.json`. A cobertura pode mudar após as fichas dos colegas; repetir no hash avaliado.
+Linha de base:3076/3866linhas,79,57%. Medição depois das duas fichas e dos15 novos testes: **79.86%** (3096/3877linhas). Valores detalhados em `medicao.json`. A cobertura pode mudar após as fichas dos colegas; repetir no hash avaliado.
 
 Os novos testes cobrem seleção de relatório, mês/ano ausentes, não numéricos ou fora do intervalo, espaços, consultas sem filtro, cópias defensivas, listas não modificáveis e NULL SQL. Não modificam testes antigos nem asserções das fichas.
 
 Suíte em `src/test/java/`. JUnit5 e Surefire geram `target/surefire-reports`; JaCoCo gera `target/site/jacoco/index.html` e `.xml`. Alguns testes de JFrame usam uma precondição de ambiente gráfico legítima: nesta máquina nenhum foi ignorado. Em servidor sem tela é preciso ambiente gráfico/Xvfb, como documentado no README.
 
-Os logs completos foram preservados fora do código na pasta da entrega. As alterações preexistentes em dados TXT e os espaços finais locais de Main.java não foram incluídos nos commits desta rodada. Clone limpo e abertura do produto serão registrados após a publicação.
+Os logs completos foram preservados fora do código na pasta da entrega. As alterações preexistentes em dados TXT e os espaços finais locais de Main.java não foram incluídos nos commits desta rodada. Clone remoto separado em `ddcadb0`: instalação das dependências e os comandos exatos `mvn test` e `mvn -P cobertura clean verify` passaram, com 254 testes e 79,86% de linhas. O produto abriu pelo comando do README: login demonstrativo de administrador, visão geral e consulta SQL J01 com 12 resultados foram conferidos visualmente. A janela foi encerrada normalmente. A abertura apenas migrou o banco fictício da cópia de auditoria, sem alterar o projeto original.
 
 Não foi confirmado bug de produção nesta inspeção. Foram corrigidas instruções de instalação que dependiam de caminho pessoal e texto antigo que dizia não haver publicação. Não foi inventada correção de bug para gerar commit.
+
+## Acesso público
+
+O clone acima foi autenticado. A API confirma repositório privado; a tentativa autorizada de mudar para público retornou HTTP404, pois André tem escrita mas não administração. Ayrton precisa tornar o mesmo repositório público em Settings → General → Danger Zone → Change visibility. Conferir acesso sem login após a mudança. Esta é uma pendência obrigatória, não uma verificação aprovada.
