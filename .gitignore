@@ -31,3 +31,13 @@ Thumbs.db
 
 # Ferramentas locais de desenvolvimento
 /.runtime/
+
+# Bancos e configurações locais, inclusive caminhos personalizados.
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+!/dados/demo/concessionaria_demo.db
+.env.*
+!.env.example
