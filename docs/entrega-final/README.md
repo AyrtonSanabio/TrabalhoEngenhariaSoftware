@@ -9,6 +9,7 @@ Prazo: **17/12/2026 às 15h, Brasília**. Planejamento: André em14/12; Ayrton e
 - [Testes e cobertura](validacao.md)
 - [Checklist de avaliação](checklist.md)
 - [Auditoria final](auditoria.md)
+- [Resultado da última revisão e segurança](rodada-final.md)
 - [Instruções para Ayrton](ayrton.md)
 - [Instruções para Felipe](felipe.md)
 - [Modelo atual do domínio](modelo-dominio.md)

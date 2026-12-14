@@ -108,6 +108,7 @@ O JaCoCo 0.8.14 gera `target/site/jacoco/index.html` e `target/site/jacoco/jacoc
 - `release version 21 not supported`: aponte `JAVA_HOME` para o JDK 21 e confira o Java mostrado em `mvn -version`.
 - Testes ignorados por ambiente gráfico: execute em uma sessão com interface; não desative os testes.
 - Banco bloqueado: feche outras instâncias da aplicação e ferramentas que estejam mantendo uma transação aberta.
+- Credencial de acesso corrompida: a inicialização mantém o acesso bloqueado e não restaura a senha inicial. Recupere um backup válido da base; reiniciar o sistema não redefine a senha.
 - Sem permissão para gravar: clone em uma pasta do usuário com permissão de escrita.
 
 ### Operações opcionais de banco
@@ -179,6 +180,8 @@ O catálogo completo está em [docs/04_catalogo_de_consultas.md](docs/04_catalog
 ## Entrega final de Engenharia de Software
 
 O acompanhamento de CP6/CP7 está em [docs/entrega-final](docs/entrega-final/README.md). As fichas dos colegas permanecem pendentes até os respectivos commits e testes. O PDF é entregue separadamente no Classroom, pelo mesmo arquivo para os três integrantes, até 17/12/2026 às 15h (Brasília).
+
+A [última revisão](docs/entrega-final/rodada-final.md) registra311 testes,85,78% de cobertura e o escopo da auditoria de segurança. Bancos locais personalizados e arquivos `.env` são ignorados; a base fictícia de demonstração continua versionada.
 
 ## Limites conhecidos
 

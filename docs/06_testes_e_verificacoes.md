@@ -93,3 +93,7 @@ Use uma cópia da base demo se quiser preservar o estado inicial.
 - Banco físico: criado e consultado por comando de verificação.
 - Inspeção visual: a tela inicial e a área J01 com 12 linhas foram renderizadas em 1360×900 e inspecionadas. Os diálogos de confirmação ainda devem ser percorridos pelo aluno no ensaio da apresentação.
 - Comportamentos inferidos: nenhum item marcado como aprovado depende apenas de leitura do código; limitações permanecem descritas.
+
+## Última revisão de14/12/2026
+
+Os resultados anteriores são registros históricos. Na nova clonagem após as melhorias finais:311 testes, zero falhas/erros/ignorados;85,78% de linhas (3336/3889), JaCoCo0.8.14. Veja [medição](entrega-final/medicao.json) e [revisão final](entrega-final/rodada-final.md).

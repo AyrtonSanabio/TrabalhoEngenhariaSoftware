@@ -19,6 +19,12 @@ Os logs completos foram preservados fora do código na pasta da entrega. As alte
 
 Não foi confirmado bug de produção nesta inspeção. Foram corrigidas instruções de instalação que dependiam de caminho pessoal e texto antigo que dizia não haver publicação. Não foi inventada correção de bug para gerar commit.
 
+## Última rodada antes dos colegas
+
+Em nova clonagem remota em fcd29ec: `mvn -B -DskipTests package`, `mvn test` e `mvn -P cobertura clean verify` passaram. Resultado: **311 testes, zero falhas/erros/ignorados;85,78% de linhas (3336/3889)**. Foram acrescentados57 casos úteis em sete classes, sem alterar asserções antigas. Os resultados acima de239/254 são históricos. A afirmação de ausência de bug aplica-se à primeira inspeção; esta última rodada reproduziu e corrigiu três bugs. Detalhes e auditoria de segurança em [rodada-final.md](rodada-final.md).
+
+O comando do README abriu a aplicação da nova clonagem, e foram conferidos login admin, visão geral, estoque, histórico e consulta SQL J01; fechamento normal. A base fictícia dessa cópia foi migrada ao iniciar. Os arquivos reservados aos colegas permanecem idênticos à referência c98e28c. Repetir a suíte após os commits deles.
+
 ## Acesso público
 
 O clone acima foi autenticado. A API confirma repositório privado; a tentativa autorizada de mudar para público retornou HTTP404, pois André tem escrita mas não administração. Ayrton precisa tornar o mesmo repositório público em Settings → General → Danger Zone → Change visibility. Conferir acesso sem login após a mudança. Esta é uma pendência obrigatória, não uma verificação aprovada.

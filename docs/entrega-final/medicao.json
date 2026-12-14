@@ -3,7 +3,7 @@
   "base": "c98e28c",
   "testes_iniciais": 239,
   "testes_finais": {
-    "tests": 254,
+    "tests": 311,
     "failures": 0,
     "errors": 0,
     "skipped": 0
@@ -11,38 +11,49 @@
   "jacoco": "0.8.14",
   "contadores": {
     "INSTRUCTION": {
-      "missed": 4134,
-      "covered": 14622
+      "missed": 3175,
+      "covered": 15629
     },
     "BRANCH": {
-      "missed": 308,
-      "covered": 651
+      "missed": 276,
+      "covered": 687
     },
     "LINE": {
-      "missed": 781,
-      "covered": 3096
+      "missed": 553,
+      "covered": 3336
     },
     "COMPLEXITY": {
-      "missed": 354,
-      "covered": 831
+      "missed": 296,
+      "covered": 893
     },
     "METHOD": {
-      "missed": 132,
-      "covered": 560
+      "missed": 91,
+      "covered": 603
     },
     "CLASS": {
-      "missed": 11,
-      "covered": 83
+      "missed": 4,
+      "covered": 90
     }
   },
-  "porcentagem_linhas": 79.86,
+  "porcentagem_linhas": 85.78,
   "ambiente": "Windows com sessão gráfica; JDK21.0.13; Maven3.9.11",
   "clone_limpo": {
-    "commit": "ddcadb0",
-    "instalacao": "mvn -B -DskipTests package: sucesso, cache Maven independente",
-    "testes": "mvn test:254 testes,0 falhas,0 erros,0 ignorados",
-    "cobertura": "mvn -P cobertura clean verify:254 testes,79.86% linhas",
-    "produto": "Comando README abriu o login; entrada admin demonstrativa, visão geral e relatório J01 com12resultados conferidos pela interface. Janela encerrada normalmente.",
+    "commit": "fcd29ec",
+    "instalacao": "mvn -B -DskipTests package: sucesso em nova clonagem remota",
+    "testes": "mvn test:311 testes,0 falhas,0 erros,0 ignorados",
+    "cobertura": "mvn -P cobertura clean verify:311 testes,85.78% linhas",
+    "produto": "Comando README abriu o login; administrador demonstrativo, visão geral, estoque com4 disponíveis, histórico com12 vendas e consulta SQL J01 com12 resultados conferidos na interface; janela encerrada normalmente.",
     "acesso_publico": "Pendente: repositório privado; alteração de visibilidade negada com HTTP404 para a conta de André, que tem push mas não admin."
-  }
+  },
+  "historico": [
+    {
+      "etapa": "após fichas1/2 e testes de relatórios",
+      "testes": 254,
+      "linhas_cobertas": 3096,
+      "linhas_totais": 3877,
+      "porcentagem": 79.86
+    }
+  ],
+  "commit_codigo": "fcd29ec",
+  "sqlite_jdbc": "3.55.0.0"
 }
