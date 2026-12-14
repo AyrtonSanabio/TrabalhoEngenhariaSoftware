@@ -37,6 +37,13 @@ public final class LoginView extends JFrame {
         this.acessos = Objects.requireNonNull(acessos);
         this.aoEntrar = Objects.requireNonNull(aoEntrar);
 
+        configurarCampos();
+        JButton entrar = criarBotaoEntrar();
+        JPanel cartao = montarCartao(entrar);
+        configurarJanela(cartao, entrar);
+    }
+
+    private void configurarCampos() {
         usuario.setName("usuarioLogin");
         senha.setName("senhaLogin");
         senha.setFont(usuario.getFont());
@@ -44,16 +51,21 @@ public final class LoginView extends JFrame {
         mensagem.setName("mensagemLogin");
         mensagem.setFont(TemaVisual.fonteNormal(12));
         mensagem.setForeground(TemaVisual.VERMELHO_ERRO);
+    }
 
-        JLabel titulo = new JLabel("Entrar");
-        titulo.setFont(TemaVisual.fonteTitulo(20));
-        titulo.setForeground(TemaVisual.AZUL_MARCA);
-
+    private JButton criarBotaoEntrar() {
         JButton entrar = TemaVisual.botaoPrimario("Entrar");
         entrar.setName("entrarLogin");
         entrar.addActionListener(e -> entrar());
         usuario.addActionListener(e -> senha.requestFocusInWindow());
         senha.addActionListener(e -> entrar());
+        return entrar;
+    }
+
+    private JPanel montarCartao(JButton entrar) {
+        JLabel titulo = new JLabel("Entrar");
+        titulo.setFont(TemaVisual.fonteTitulo(20));
+        titulo.setForeground(TemaVisual.AZUL_MARCA);
 
         JPanel cartao = new JPanel(new GridBagLayout());
         cartao.setBackground(TemaVisual.BRANCO);
@@ -68,7 +80,10 @@ public final class LoginView extends JFrame {
         adicionar(cartao, senha, linha++, 18);
         adicionar(cartao, entrar, linha++, 8);
         adicionar(cartao, mensagem, linha, 0);
+        return cartao;
+    }
 
+    private void configurarJanela(JPanel cartao, JButton entrar) {
         JPanel fundo = new JPanel(new GridBagLayout());
         fundo.setBackground(TemaVisual.FUNDO);
         fundo.add(cartao);
