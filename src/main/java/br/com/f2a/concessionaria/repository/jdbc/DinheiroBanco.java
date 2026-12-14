@@ -12,7 +12,12 @@ final class DinheiroBanco {
         if (valor == null) {
             throw new IllegalArgumentException("Valor monetário não informado.");
         }
-        return valor.setScale(2, RoundingMode.UNNECESSARY).movePointRight(2).longValueExact();
+        try {
+            return valor.setScale(2, RoundingMode.UNNECESSARY).movePointRight(2).longValueExact();
+        } catch (ArithmeticException erro) {
+            throw new IllegalArgumentException(
+                    "Valor monetário deve ter até duas casas decimais e caber no limite do banco.", erro);
+        }
     }
 
     static BigDecimal deCentavos(long centavos) {
