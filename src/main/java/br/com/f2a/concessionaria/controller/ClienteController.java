@@ -81,6 +81,9 @@ public class ClienteController {
     }
 
     public ResultadoGravacao excluirCliente(String cpf) {
+        if (cpf == null || cpf.isBlank()) {
+            throw new IllegalArgumentException("Informe o CPF.");
+        }
         String normalizado = CpfNormalizado.normalizar(cpf);
         if (normalizado.isBlank()) {
             throw new IllegalArgumentException("Informe o CPF.");
