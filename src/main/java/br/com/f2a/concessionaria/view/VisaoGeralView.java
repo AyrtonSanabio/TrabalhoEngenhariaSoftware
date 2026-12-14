@@ -76,13 +76,24 @@ final class VisaoGeralView extends JPanel {
         centro.add(faixa(destaque));
         centro.add(Box.createVerticalStrut(22));
 
+        centro.add(montarIndicadores(indicadores));
+        centro.add(Box.createVerticalStrut(28));
+        centro.add(montarCabecalhoAtalhos(legendaAtalhos));
+        centro.add(Box.createVerticalStrut(14));
+        centro.add(montarAtalhos(atalhos));
+        centro.add(Box.createVerticalGlue());
+        add(centro, BorderLayout.CENTER);
+    }
+
+    private JPanel montarIndicadores(List<Indicador> indicadores) {
         JPanel numeros = new JPanel(new GridLayout(1, indicadores.size(), 16, 0));
         numeros.setOpaque(false);
         numeros.setMaximumSize(new Dimension(Integer.MAX_VALUE, 120));
         indicadores.forEach(i -> numeros.add(indicador(i)));
-        centro.add(numeros);
-        centro.add(Box.createVerticalStrut(28));
+        return numeros;
+    }
 
+    private JPanel montarCabecalhoAtalhos(String legendaAtalhos) {
         JPanel secao = new JPanel(new BorderLayout());
         secao.setOpaque(false);
         secao.setMaximumSize(new Dimension(Integer.MAX_VALUE, 28));
@@ -90,16 +101,15 @@ final class VisaoGeralView extends JPanel {
         tituloAtalhos.setFont(TemaVisual.fonteNegrito(18));
         secao.add(tituloAtalhos, BorderLayout.WEST);
         secao.add(texto(legendaAtalhos, 12, TemaVisual.CINZA_TEXTO), BorderLayout.EAST);
-        centro.add(secao);
-        centro.add(Box.createVerticalStrut(14));
+        return secao;
+    }
 
+    private JPanel montarAtalhos(List<Atalho> atalhos) {
         JPanel cartoes = new JPanel(new GridLayout(1, atalhos.size(), 16, 0));
         cartoes.setOpaque(false);
         cartoes.setMaximumSize(new Dimension(Integer.MAX_VALUE, 158));
         atalhos.forEach(a -> cartoes.add(atalho(a)));
-        centro.add(cartoes);
-        centro.add(Box.createVerticalGlue());
-        add(centro, BorderLayout.CENTER);
+        return cartoes;
     }
 
     /** Recalcula os numeros: chamado sempre que a tela volta a aparecer. */
