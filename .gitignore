@@ -28,3 +28,6 @@ Thumbs.db
 /dados/concessionaria.db
 /dados/concessionaria.db-wal
 /dados/concessionaria.db-shm
+
+# Ferramentas locais de desenvolvimento
+/.runtime/

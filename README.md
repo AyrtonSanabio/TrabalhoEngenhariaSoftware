@@ -31,7 +31,7 @@ Ao trocar de área, os dados da consulta e do formulário de venda são limpos.
 
 - André Nogueira Oliveira
 - Ayrton Sanabio
-- Felipe Dias
+- Felipe Dias Lacerda
 
 ## O que o sistema faz
 
@@ -65,12 +65,52 @@ SQLite foi escolhido porque nenhum SGBD obrigatório foi encontrado nos materiai
 
 ## Execução rápida
 
-Pré-requisitos: JDK 21 e Maven 3.9 ou superior.
+Pré-requisitos: Git, **JDK 21** (não apenas JRE) e **Maven 3.9 ou superior**, disponíveis no PATH. Confira com `java -version`, `javac -version` e `mvn -version`. A primeira instalação precisa de internet para baixar as dependências; depois o produto funciona localmente. Os testes Swing exigem uma sessão gráfica aberta. Em Linux sem interface, use uma sessão gráfica ou `xvfb-run -a mvn test` com Xvfb instalado.
+
+Baixar o projeto:
 
 ```powershell
-cd C:\Users\admin\Documents\QuartoPeriodo\eng-software
+git clone https://github.com/AyrtonSanabio/TrabalhoEngenhariaSoftware.git
+cd TrabalhoEngenhariaSoftware
+```
+
+Instalar as dependências e compilar:
+
+```powershell
+mvn -B -DskipTests package
+```
+
+Executar o produto com os dados fictícios incluídos:
+
+```powershell
+mvn compile exec:java "-Dexec.mainClass=br.com.f2a.concessionaria.Main" "-Dconcessionaria.db=dados/demo/concessionaria_demo.db"
+```
+
+Rodar os testes:
+
+```powershell
 mvn test
 ```
+
+O produto abre uma janela Swing, sem endereço web ou porta HTTP. SQLite não precisa de servidor, usuário externo ou criação manual de tabelas: o sistema prepara a estrutura ao iniciar. Nenhuma variável de ambiente é obrigatória. As credenciais acima são exclusivamente de demonstração, não credenciais pessoais.
+
+Gerar a cobertura sem excluir classes:
+
+```powershell
+mvn -P cobertura clean verify
+```
+
+O JaCoCo 0.8.14 gera `target/site/jacoco/index.html` e `target/site/jacoco/jacoco.xml`. O Surefire grava os resultados em `target/surefire-reports/`. O número de testes e a cobertura medidos nesta rodada estão em [Validação da entrega](docs/entrega-final/validacao.md); aprovação dos testes e cobertura são medidas diferentes.
+
+### Solução de problemas
+
+- `mvn` não encontrado: instale o Maven e adicione seu diretório `bin` ao PATH; reabra o terminal.
+- `release version 21 not supported`: aponte `JAVA_HOME` para o JDK 21 e confira o Java mostrado em `mvn -version`.
+- Testes ignorados por ambiente gráfico: execute em uma sessão com interface; não desative os testes.
+- Banco bloqueado: feche outras instâncias da aplicação e ferramentas que estejam mantendo uma transação aberta.
+- Sem permissão para gravar: clone em uma pasta do usuário com permissão de escrita.
+
+### Operações opcionais de banco
 
 Criar novamente a base fictícia de apresentação:
 
@@ -136,8 +176,10 @@ O catálogo completo está em [docs/04_catalogo_de_consultas.md](docs/04_catalog
 - [Checklist e rastreabilidade](docs/07_checklist_e_rastreabilidade.md)
 - [Roteiro de apresentação](docs/08_roteiro_de_apresentacao.md)
 
+## Entrega final de Engenharia de Software
+
+O acompanhamento de CP6/CP7 está em [docs/entrega-final](docs/entrega-final/README.md). As fichas dos colegas permanecem pendentes até os respectivos commits e testes. O PDF é entregue separadamente no Classroom, pelo mesmo arquivo para os três integrantes, até 17/12/2026 às 15h (Brasília).
+
 ## Limites conhecidos
 
-Não foi localizado um enunciado completo adicional das disciplinas no checkout nem na pasta acadêmica pesquisada. A implementação segue os requisitos fornecidos nesta atividade e os requisitos já registrados no projeto. Integração bancária, emissão fiscal, DETRAN, aplicativo móvel, múltiplas filiais, precificação por IA e contabilidade completa permanecem fora do escopo.
-
-Nenhum commit, push, publicação ou envio ao Classroom faz parte desta entrega local.
+Integração bancária, emissão fiscal, DETRAN, aplicativo móvel, múltiplas filiais e contabilidade completa estão fora do escopo. Os arquivos TXT são legado e não são migrados automaticamente para SQLite. O login de entrada da área de vendas é compartilhado; a comissão individual exige código e senha pessoal. Não use dados ou credenciais reais na base de demonstração.
