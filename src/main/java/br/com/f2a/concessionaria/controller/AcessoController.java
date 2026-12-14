@@ -35,7 +35,7 @@ public class AcessoController {
      */
     public void garantirSenhasIniciais() {
         for (Perfil perfil : Perfil.values()) {
-            if (repository.buscar(perfil) == null) {
+            if (!repository.existe(perfil)) {
                 char[] inicial = senhaInicial(perfil).toCharArray();
                 try {
                     repository.salvar(perfil, CredencialVendedor.criar(perfil.getUsuario(), inicial));

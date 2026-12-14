@@ -20,6 +20,19 @@ public class JdbcAcessoRepository extends AcessoRepository {
     }
 
     @Override
+    public boolean existe(Perfil perfil) {
+        try (Connection conexao = banco.abrir();
+             PreparedStatement comando = conexao.prepareStatement("SELECT 1 FROM acessos WHERE perfil = ?")) {
+            comando.setString(1, perfil.name());
+            try (ResultSet resultado = comando.executeQuery()) {
+                return resultado.next();
+            }
+        } catch (SQLException erro) {
+            throw ErroBanco.converter(erro, "consultar o cadastro de acesso");
+        }
+    }
+
+    @Override
     public CredencialVendedor buscar(Perfil perfil) {
         try (Connection conexao = banco.abrir();
              PreparedStatement comando = conexao.prepareStatement(

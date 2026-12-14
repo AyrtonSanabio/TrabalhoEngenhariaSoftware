@@ -20,6 +20,11 @@ public class AcessoRepository {
         return credenciais.get(perfil);
     }
 
+    /** Distingue cadastro ausente de uma credencial que não pode ser lida. */
+    public boolean existe(Perfil perfil) {
+        return credenciais.containsKey(perfil);
+    }
+
     /** Grava varias de uma vez: ou todas entram, ou nenhuma. */
     public void salvarTodas(Map<Perfil, CredencialVendedor> novas) {
         credenciais.putAll(novas);
