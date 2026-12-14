@@ -33,3 +33,7 @@ git rev-parse HEAD
 Se algum teste falhar, não publique. Se a branch divergir, não use force, rebase ou merge; avise André antes de prosseguir. Não inclua dados locais nem outras alterações no commit.
 
 Envie a André o hash completo, o log dos testes antes/depois/após commit e confirme suas três contribuições CP7. Não invente resultado na ficha: André completa a documentação após verificar seu commit. Também confirme nome completo e identidades usadas. O mesmo PDF final precisa ser enviado individualmente por você ao Classroom até17/12 às15h.
+
+## Base liberada em 14/12
+
+Última rodada de código: fcd29ec;311 testes, zero falhas/erros/ignorados e85,78% de linhas no clone limpo. Driver SQLite JDBC3.55.0.0. Faça o pull também dos commits seguintes de documentação. Seu arquivo continua idêntico a c98e28c; evidência, linha e refactoring da ficha permanecem válidos. Use JDK21 e Maven3.9+, conforme README. Não precisa repetir as correções de André.

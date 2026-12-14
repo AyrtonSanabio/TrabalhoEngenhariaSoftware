@@ -37,3 +37,7 @@ Envie a André o hash completo, o log dos testes antes/depois/após commit e con
 ## Visibilidade obrigatória
 
 O repositório ainda está privado. Somente você tem administração entre as contas conferidas. Antes da auditoria final, torne o mesmo repositório público nas configurações do GitHub e informe André. O M04 exige acesso público; o clone autenticado não comprova esse requisito.
+
+## Base liberada em 14/12
+
+Última rodada de código: fcd29ec;311 testes, zero falhas/erros/ignorados e85,78% de linhas no clone limpo. Driver SQLite JDBC3.55.0.0. Faça o pull também dos commits seguintes de documentação. Seu arquivo continua idêntico a c98e28c; evidência, linha e refactoring da ficha permanecem válidos. Use JDK21 e Maven3.9+, conforme README. Não precisa repetir as correções de André.
