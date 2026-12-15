@@ -30,7 +30,8 @@ public class JdbcVeiculoRepository extends VeiculoRepository {
     public ResultadoGravacao salvar(Veiculo veiculo) {
         String sql = "INSERT INTO veiculos (" + COLUNAS + ") VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
         try (Connection conexao = banco.abrir(); PreparedStatement comando = conexao.prepareStatement(sql)) {
-            preencher(comando, veiculo);
+            comando.setString(1, veiculo.getChassi());
+            preencherCamposComuns(comando, veiculo, 2);
             comando.executeUpdate();
             return ResultadoGravacao.SUCESSO;
         } catch (SQLException erro) {
@@ -106,20 +107,7 @@ public class JdbcVeiculoRepository extends VeiculoRepository {
                 + "ano_fabricacao=?, ano_modelo=?, quilometragem=?, valor_compra_centavos=?, preco_anunciado_centavos=?, "
                 + "situacao=?, data_entrada=?, observacao=? WHERE chassi=?";
         try (Connection conexao = banco.abrir(); PreparedStatement comando = conexao.prepareStatement(sql)) {
-            comando.setString(1, veiculo.getPlaca());
-            comando.setString(2, veiculo.getMarca());
-            comando.setString(3, veiculo.getModelo());
-            comando.setString(4, veiculo.getCategoria().name());
-            comando.setString(5, veiculo.getCombustivel().name());
-            comando.setString(6, veiculo.getCor());
-            comando.setInt(7, veiculo.getAnoFabricacao());
-            comando.setInt(8, veiculo.getAnoModelo());
-            comando.setInt(9, veiculo.getQuilometragem());
-            comando.setLong(10, DinheiroBanco.paraCentavos(veiculo.getValorCompra()));
-            comando.setLong(11, DinheiroBanco.paraCentavos(veiculo.getValorVenda()));
-            comando.setString(12, veiculo.getStatus().name());
-            comando.setString(13, veiculo.getDataEntradaEstoque().toString());
-            comando.setString(14, veiculo.getObservacao());
+            preencherCamposComuns(comando, veiculo, 1);
             comando.setString(15, veiculo.getChassi());
             if (comando.executeUpdate() == 0) {
                 throw new IllegalArgumentException("Veículo não encontrado.");
@@ -144,22 +132,23 @@ public class JdbcVeiculoRepository extends VeiculoRepository {
         }
     }
 
-    private static void preencher(PreparedStatement comando, Veiculo v) throws SQLException {
-        comando.setString(1, v.getChassi());
-        comando.setString(2, v.getPlaca());
-        comando.setString(3, v.getMarca());
-        comando.setString(4, v.getModelo());
-        comando.setString(5, v.getCategoria().name());
-        comando.setString(6, v.getCombustivel().name());
-        comando.setString(7, v.getCor());
-        comando.setInt(8, v.getAnoFabricacao());
-        comando.setInt(9, v.getAnoModelo());
-        comando.setInt(10, v.getQuilometragem());
-        comando.setLong(11, DinheiroBanco.paraCentavos(v.getValorCompra()));
-        comando.setLong(12, DinheiroBanco.paraCentavos(v.getValorVenda()));
-        comando.setString(13, v.getStatus().name());
-        comando.setString(14, v.getDataEntradaEstoque().toString());
-        comando.setString(15, v.getObservacao());
+    private static void preencherCamposComuns(PreparedStatement comando, Veiculo veiculo, int indiceInicial)
+            throws SQLException {
+        int indice = indiceInicial;
+        comando.setString(indice++, veiculo.getPlaca());
+        comando.setString(indice++, veiculo.getMarca());
+        comando.setString(indice++, veiculo.getModelo());
+        comando.setString(indice++, veiculo.getCategoria().name());
+        comando.setString(indice++, veiculo.getCombustivel().name());
+        comando.setString(indice++, veiculo.getCor());
+        comando.setInt(indice++, veiculo.getAnoFabricacao());
+        comando.setInt(indice++, veiculo.getAnoModelo());
+        comando.setInt(indice++, veiculo.getQuilometragem());
+        comando.setLong(indice++, DinheiroBanco.paraCentavos(veiculo.getValorCompra()));
+        comando.setLong(indice++, DinheiroBanco.paraCentavos(veiculo.getValorVenda()));
+        comando.setString(indice++, veiculo.getStatus().name());
+        comando.setString(indice++, veiculo.getDataEntradaEstoque().toString());
+        comando.setString(indice, veiculo.getObservacao());
     }
 
     static Veiculo ler(ResultSet r) throws SQLException {
