@@ -1,3 +1,5 @@
+> Registro histórico de14/12. A situação após os commits dos colegas e a publicação do repositório está em [fechamento.md](fechamento.md).
+
 # Revisão final antes das fichas dos colegas — 14/12/2026
 
 Código validado: `fcd29ec`. Última rodada iniciada em `584785e`. Sem branches, merges, force push ou alteração de autoria. Relatórios de entrega e logs ficam fora do repositório.

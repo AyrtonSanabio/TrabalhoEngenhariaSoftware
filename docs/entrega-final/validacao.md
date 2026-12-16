@@ -1,3 +1,7 @@
+# Registros de testes e cobertura
+
+Situação atual de16/12/2026 em [fechamento.md](fechamento.md) e [verificacao-final.json](verificacao-final.json). Os registros abaixo de14/12 são históricos; a pendência de acesso público neles mencionada foi resolvida.
+
 # Testes e cobertura — rodada de 14/12/2026
 
 Comandos reproduzíveis, na raiz: `mvn test` e `mvn -P cobertura clean verify`. Ambiente medido: JDK21.0.13, Maven3.9.11, Windows com sessão gráfica. JaCoCo0.8.14, sem exclusões de classes.
@@ -28,3 +32,7 @@ O comando do README abriu a aplicação da nova clonagem, e foram conferidos log
 ## Acesso público
 
 O clone acima foi autenticado. A API confirma repositório privado; a tentativa autorizada de mudar para público retornou HTTP404, pois André tem escrita mas não administração. Ayrton precisa tornar o mesmo repositório público em Settings → General → Danger Zone → Change visibility. Conferir acesso sem login após a mudança. Esta é uma pendência obrigatória, não uma verificação aprovada.
+
+## Conferência após os colegas — 16/12
+
+Cinco estados consecutivos revalidados,311 testes em cada e nenhuma falha/erro/ignorado. Cobertura final:85,77%, 3332/3885 linhas. Clone sem autenticação confirmado. Nenhum teste dos commits de ficha foi modificado. Ver verificacao-final.json.

@@ -1,14 +1,16 @@
-# Checklist M04 — situação desta rodada
+# Conferência M04 — 16/12/2026
 
-| Critério | Máximo | Situação | Evidência / atendido | Falta / risco | Responsável |
-| --- | ---: | --- | --- | --- | --- |
-| CP6 Fichas preenchidas |1|Parcial|Quatro fichas com evidências anteriores em fichas.json|Hashes e testes das fichas 3/4 pendentes; estimativa parcial0,5|Equipe|
-| CP6 Fichas resolvidas |1|Parcial|04925c2 e b846ab6, exclusivos sem testes alterados|Faltam duas fichas; faixa atual0,5, integral após quatro|Ayrton/Felipe|
-| CP6 Comportamento preservado |1|Verificado nesta rodada|311 testes verdes;85,78% linhas; fichas não alteram asserções|Reexecutar após colegas; potencial1|André/equipe|
-| CP6 Ficha própria resolvida |1por aluno|André concluído; colegas pendentes|Fichas1/2 de André|Ayrton/Felipe precisam de seus próprios commits; atual0para eles|Cada autor|
-| CP7 Cabeçalho e execução |1,5|Parcial|Nomes confirmados, identidades no histórico, README corrigido|Acesso público depende do proprietário; clone limpo e produto já conferidos em fcd29ec; hash final deve ser auditado após colegas; não atribuir integral antes disso|André/Ayrton|
-| CP7 Percurso |2|Preparado|Cinco etapas com caminhos e commits no rascunho|Slide E12 localizado; desenho original da equipe não localizado; modelo atual é reconstrução declarada; revisar apontamentos e cobertura final|Equipe|
-| CP7 Contribuição individual |1,5por aluno|Preparado|Nove commits verificados, três por aluno|Cada um precisa confirmar seus três; identidades Arthur/Felipe confirmadas por André, não reatribuídas no Git|Cada aluno|
-| CP7 Retrospectiva |1|Preparado|Seis episódios com evidências no rascunho|Equipe revisar as três práticas positivas e três negativas|Equipe|
+O M04 exige um PDF único por equipe com cabeçalho, CP6 e CP7, nessa ordem, até8 páginas, e repositório público atualizado. Cada integrante envia o mesmo PDF no Classroom até17/12/2026 às15h (Brasília). Não exige relatório adicional separado, apresentação, vistoria ou GitHub Actions.
 
-Pontuação potencial após as pendências:10por aluno, sem garantia de nota. Fichas não implementadas não contam como resolvidas. O M04 prevalece sobre esta checklist. Cada um dos três deve enviar individualmente o mesmo PDF no Classroom,17/12 até15h. Não há apresentação.
+| Critério | Situação verificada | Evidência e ressalva |
+| --- | --- | --- |
+| CP6 Fichas preenchidas (1) | Quatro fichas preenchidas | fichas.json; evidências exatas no código anterior |
+| CP6 Fichas resolvidas (1) | Refactorings implementados; ressalva formal |04925c2,b846ab6,b714165 e sequência f2a3739/2b6fc98/f9d96bc. A ficha4 tem três commits, contrariando a regra de um; não garantir pontuação integral. |
+| CP6 Comportamento preservado (1) | Verificado |311 testes verdes no pai e em cada commit novo; nenhuma asserção alterada; verificacao-final.json |
+| CP6 Ficha própria (1 por aluno) | Cada aluno tem commit próprio |André:fichas1/2; Ayrton:b714165; Felipe:f2a3739/2b6fc98/f9d96bc; ressalva formal anterior |
+| CP7 Cabeçalho e execução (1,5) | Cabeçalho e comandos conferidos |README.md; clonagem pública;311 testes; identidades legítimas mantidas |
+| CP7 Percurso (2) | Cinco etapas com referências; limite histórico declarado |Aguardando material original do E12 que a equipe está procurando; não preencher a memória histórica por suposição. |
+| CP7 Contribuição individual (1,5 por aluno) | Nove hashes/autores/diffs conferidos |Três por aluno em verificacao-final.json e no PDF; seleção para a equipe revisar antes do envio |
+| CP7 Retrospectiva (1) | Seis episódios com referências |Três práticas positivas e três negativas; incluiu a divisão da ficha4 em três commits |
+
+Não há garantia de nota máxima. O limite E12 e a divergência da ficha4 constam no relatório. Não reescrever autoria/histórico para esconder a execução real. O PDF é atualizado fora do repositório após o último commit, evitando referência circular ao próprio hash.

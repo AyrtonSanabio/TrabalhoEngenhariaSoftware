@@ -179,9 +179,9 @@ O catálogo completo está em [docs/04_catalogo_de_consultas.md](docs/04_catalog
 
 ## Entrega final de Engenharia de Software
 
-O acompanhamento de CP6/CP7 está em [docs/entrega-final](docs/entrega-final/README.md). As fichas dos colegas permanecem pendentes até os respectivos commits e testes. O PDF é entregue separadamente no Classroom, pelo mesmo arquivo para os três integrantes, até 17/12/2026 às 15h (Brasília).
+O acompanhamento de CP6/CP7 está em [docs/entrega-final](docs/entrega-final/README.md). As fichas dos colegas foram integradas e revalidadas; veja o fechamento e suas ressalvas formais. O PDF é entregue separadamente no Classroom, pelo mesmo arquivo para os três integrantes, até 17/12/2026 às 15h (Brasília).
 
-A [última revisão](docs/entrega-final/rodada-final.md) registra311 testes,85,78% de cobertura e o escopo da auditoria de segurança. Bancos locais personalizados e arquivos `.env` são ignorados; a base fictícia de demonstração continua versionada.
+A [conferência final](docs/entrega-final/fechamento.md) registra311 testes e85,77% de cobertura; o escopo da auditoria anterior permanece documentado em docs/entrega-final/rodada-final.md. Bancos locais personalizados e arquivos `.env` são ignorados; a base fictícia de demonstração continua versionada.
 
 ## Limites conhecidos
 

@@ -1,6 +1,6 @@
 # Auditoria antes da entrega
 
-Rodada atual: parcial. Repetir depois das fichas 3/4. O último commit até17/12/2026 15h é o avaliado; atualizar o cabeçalho depois da última alteração e não versionar o PDF final em novo commit.
+Roteiro de auditoria. Conferência de16/12 registrada em fechamento.md e verificacao-final.json; as etapas abaixo continuam válidas se houver novo commit. O último commit até17/12/2026 15h é o avaliado; atualizar o cabeçalho depois da última alteração e não versionar o PDF final em novo commit.
 
 1. Conferir o repositório público sem autenticação. André tem permissão de escrita, mas não administração; a visibilidade depende de Ayrton. Não presumir público por conseguir clonar autenticado.
 2. `git clone https://github.com/AyrtonSanabio/TrabalhoEngenhariaSoftware.git`; entrar na pasta; `git checkout HASH_DO_PDF`; conferir `git rev-parse HEAD`.

@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-14",
+  "data": "2026-12-16",
   "base": "c98e28c",
   "testes_iniciais": 239,
   "testes_finais": {
@@ -12,7 +12,7 @@
   "contadores": {
     "INSTRUCTION": {
       "missed": 3175,
-      "covered": 15629
+      "covered": 15597
     },
     "BRANCH": {
       "missed": 276,
@@ -20,30 +20,30 @@
     },
     "LINE": {
       "missed": 553,
-      "covered": 3336
+      "covered": 3332
     },
     "COMPLEXITY": {
       "missed": 296,
-      "covered": 893
+      "covered": 897
     },
     "METHOD": {
       "missed": 91,
-      "covered": 603
+      "covered": 607
     },
     "CLASS": {
       "missed": 4,
       "covered": 90
     }
   },
-  "porcentagem_linhas": 85.78,
+  "porcentagem_linhas": 85.77,
   "ambiente": "Windows com sessão gráfica; JDK21.0.13; Maven3.9.11",
   "clone_limpo": {
-    "commit": "fcd29ec",
-    "instalacao": "mvn -B -DskipTests package: sucesso em nova clonagem remota",
-    "testes": "mvn test:311 testes,0 falhas,0 erros,0 ignorados",
-    "cobertura": "mvn -P cobertura clean verify:311 testes,85.78% linhas",
-    "produto": "Comando README abriu o login; administrador demonstrativo, visão geral, estoque com4 disponíveis, histórico com12 vendas e consulta SQL J01 com12 resultados conferidos na interface; janela encerrada normalmente.",
-    "acesso_publico": "Pendente: repositório privado; alteração de visibilidade negada com HTTP404 para a conta de André, que tem push mas não admin."
+    "commit": "f9d96bc",
+    "instalacao": "mvn -B -DskipTests package: sucesso, clonagem sem credenciais",
+    "testes": "mvn clean test:311 testes,0 falhas,0 erros,0 ignorados",
+    "cobertura": "mvn -P cobertura clean verify:311 testes,85,77% linhas",
+    "produto": "Comando exato README executado na clonagem final; janela de login Swing aberta e conferida visualmente. Fluxos de login, perfis, CRUD, venda, comissão e relatórios cobertos pela suíte automatizada; não se declara nova execução manual exaustiva.",
+    "acesso_publico": "Confirmado por clonagem sem credenciais em16/12/2026"
   },
   "historico": [
     {
@@ -52,8 +52,16 @@
       "linhas_cobertas": 3096,
       "linhas_totais": 3877,
       "porcentagem": 79.86
+    },
+    {
+      "etapa": "última revisão anterior às fichas dos colegas",
+      "commit": "fcd29ec",
+      "testes": 311,
+      "porcentagem": 85.78,
+      "linhas_cobertas": 3336,
+      "linhas_totais": 3889
     }
   ],
-  "commit_codigo": "fcd29ec",
+  "commit_codigo": "f9d96bc2e83aa792e0030529bb00c625597d27bf",
   "sqlite_jdbc": "3.55.0.0"
 }
