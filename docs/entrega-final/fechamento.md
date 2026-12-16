@@ -18,6 +18,6 @@ Um único relatório PDF reúne: dois quadros do cabeçalho; quatro fichas CP6; 
 
 ## Limites e providências finais
 
-A equipe está procurando o material original do E12. O trecho histórico do CP2 aguarda esse envio; por orientação de André, não foi criada outra reconstrução nesta rodada. O histórico real do Felipe mostra três commits na ficha4; eventual aceitação da exceção depende do professor. Não se pode garantir10 pontos.
+A equipe confirmou em16/12 que a classe central do E12 era Venda. O CP7 aponta sua implementação atual em src/main/java/br/com/f2a/concessionaria/model/Venda.java, criada em77a6f79. O M04 pede essa identificação e o arquivo atual; não exige anexar o desenho original. Não foi criado outro diagrama nesta rodada. O histórico real do Felipe mostra três commits na ficha4; eventual aceitação da exceção depende do professor. Não se pode garantir10 pontos.
 
 Conferir nomes completos, seleção das três contribuições de cada aluno e o hash do PDF antes de enviar. Se houver qualquer commit novo na main, atualizar o cabeçalho e repetir as verificações afetadas. Nenhuma nova funcionalidade, refactoring ou correção de produção foi adicionada por André nesta rodada de fechamento.

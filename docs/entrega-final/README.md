@@ -12,4 +12,4 @@ Equipe: André Nogueira Oliveira, Ayrton Sanabio e Felipe Dias Lacerda. Prazo:17
 - [Modelo atual do domínio](modelo-dominio.md)
 - [Ayrton](ayrton.md) e [Felipe](felipe.md)
 
-O PDF fica fora do repositório e deve trazer o último hash da main. Atenção: ficha4 dividida em três commits; desenho original E12 não disponível. As limitações estão declaradas, sem alterar autoria ou inventar evidências.
+O PDF fica fora do repositório e deve trazer o último hash da main. Atenção: ficha4 dividida em três commits. Classe central E12 confirmada pela equipe: Venda. As limitações estão declaradas, sem alterar autoria ou inventar evidências.

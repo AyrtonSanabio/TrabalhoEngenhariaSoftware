@@ -141,7 +141,7 @@
       }
     ]
   },
-  "E12": "Desenho original da equipe não disponível; modelo atual reconstruído e declarado.",
+  "E12": "Classe central Venda confirmada pela equipe em16/12/2026; model/Venda.java, criação77a6f79. Diagrama atual anterior é reconstrução declarada; não foi afirmada recuperação do papel original.",
   "produto": {
     "comando": "mvn compile exec:java \"-Dexec.mainClass=br.com.f2a.concessionaria.Main\" \"-Dconcessionaria.db=dados/demo/concessionaria_demo.db\"",
     "resultado": "Janela de login abriu; conferência visual e encerramento pela janela. Fluxos funcionais verificados por testes automatizados."

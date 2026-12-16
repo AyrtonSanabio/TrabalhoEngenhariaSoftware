@@ -1,6 +1,6 @@
 # Modelo atual do domínio
 
-Reconstrução em14/12/2026 a partir de `src/main/java/br/com/f2a/concessionaria/model/`, não cópia de um artefato original E12 que não foi localizado. A classe central é Venda, criada em77a6f79; Veiculo foi criado em40b0833. O comportamento atual e as cardinalidades são conferíveis em Venda.java e no esquema SQL.
+Classe central do E12 confirmada pela equipe em16/12/2026: **Venda**, implementada em `src/main/java/br/com/f2a/concessionaria/model/Venda.java` (criação77a6f79). O diagrama abaixo é uma reconstrução de14/12/2026 a partir de `src/main/java/br/com/f2a/concessionaria/model/`, não cópia de um artefato original E12 que não foi localizado. A classe central é Venda, criada em77a6f79; Veiculo foi criado em40b0833. O comportamento atual e as cardinalidades são conferíveis em Venda.java e no esquema SQL.
 
 ```mermaid
 classDiagram
