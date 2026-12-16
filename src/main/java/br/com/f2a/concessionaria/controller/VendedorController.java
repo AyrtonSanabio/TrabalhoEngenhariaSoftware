@@ -46,7 +46,28 @@ public class VendedorController {
                                   String telefone, String email,
                                   String salarioFixo, String comissao) {
 
-        // Campos obrigatorios.
+        validarCamposObrigatorios(codigo, nome, cpf);
+
+        String cpfNormalizado = normalizarCpfObrigatorio(cpf);
+        garantirCodigoDisponivel(codigo);
+
+        Vendedor novoVendedor = new Vendedor(codigo, nome, cpfNormalizado);
+        aplicarDadosOpcionais(novoVendedor, telefone, email, salarioFixo, comissao);
+
+        return repository.salvar(novoVendedor);
+    }
+
+    /** Dados opcionais: contatos e valores, convertidos do texto da tela. */
+    private void aplicarDadosOpcionais(Vendedor vendedor, String telefone, String email,
+                                       String salarioFixo, String comissao) {
+        vendedor.setTelefone(telefone);
+        vendedor.setEmail(email);
+        vendedor.setSalarioFixo(converterValor(salarioFixo, "Salário"));
+        vendedor.setComissaoPercentual(converterValor(comissao, "Comissão"));
+    }
+
+    /** Campos obrigatorios, conferidos na ordem codigo, nome e CPF. */
+    private void validarCamposObrigatorios(String codigo, String nome, String cpf) {
         if (NormalizadorTexto.estaVazio(codigo)) {
             throw new IllegalArgumentException("Informe o código.");
         }
@@ -58,29 +79,27 @@ public class VendedorController {
         if (NormalizadorTexto.estaVazio(cpf)) {
             throw new IllegalArgumentException("Informe o CPF.");
         }
+    }
 
+    /** CPF sem pontuacao; recusa o que ficar vazio depois de normalizar. */
+    private String normalizarCpfObrigatorio(String cpf) {
         // Sem "new": normalizar() e um metodo static.
         String cpfNormalizado = CpfNormalizado.normalizar(cpf);
 
         if (cpfNormalizado.isBlank()) {
             throw new IllegalArgumentException("Informe o CPF.");
         }
+        return cpfNormalizado;
+    }
 
-        // Conferencia antes de salvar, para a mensagem sair mais clara do que
-        // a do repositorio.
+    /**
+     * Conferencia antes de salvar, para a mensagem sair mais clara do que
+     * a do repositorio.
+     */
+    private void garantirCodigoDisponivel(String codigo) {
         if (repository.existePorCodigo(codigo)) {
             throw new IllegalArgumentException("Código já cadastrado.");
         }
-
-        Vendedor novoVendedor = new Vendedor(codigo, nome, cpfNormalizado);
-
-        // Dados opcionais.
-        novoVendedor.setTelefone(telefone);
-        novoVendedor.setEmail(email);
-        novoVendedor.setSalarioFixo(converterValor(salarioFixo, "Salário"));
-        novoVendedor.setComissaoPercentual(converterValor(comissao, "Comissão"));
-
-        return repository.salvar(novoVendedor);
     }
 
     /**
