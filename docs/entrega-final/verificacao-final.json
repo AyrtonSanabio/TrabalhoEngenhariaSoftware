@@ -1,44 +1,12 @@
 {
-  "data": "2026-12-16",
-  "commit_codigo": "f9d96bc2e83aa792e0030529bb00c625597d27bf",
+  "data": "2026-12-17",
+  "commit_codigo": "4cb6ab14ac5c49ebde3d6e59fda8bf4234b886cd",
   "clone": "Público, sem credential.helper e sem prompt de autenticação",
   "instalacao": "mvn -B -DskipTests package: sucesso",
   "etapas_testadas": [
     {
-      "commit": "0f8410913f0616a03c17ed2975651ca92dbe92fb",
-      "comando": "mvn clean test",
-      "testes": 311,
-      "falhas": 0,
-      "erros": 0,
-      "ignorados": 0
-    },
-    {
-      "commit": "b714165346640645e7388a4eeceb4740cd468f29",
-      "comando": "mvn clean test",
-      "testes": 311,
-      "falhas": 0,
-      "erros": 0,
-      "ignorados": 0
-    },
-    {
-      "commit": "f2a3739593a134cecb909e7267de278cf1ce704b",
-      "comando": "mvn clean test",
-      "testes": 311,
-      "falhas": 0,
-      "erros": 0,
-      "ignorados": 0
-    },
-    {
-      "commit": "2b6fc98010cbeca25809c3fb2a9de0d99612df94",
-      "comando": "mvn clean test",
-      "testes": 311,
-      "falhas": 0,
-      "erros": 0,
-      "ignorados": 0
-    },
-    {
-      "commit": "f9d96bc2e83aa792e0030529bb00c625597d27bf",
-      "comando": "mvn clean test",
+      "commit": "4cb6ab14ac5c49ebde3d6e59fda8bf4234b886cd",
+      "comando": "mvn -P cobertura clean verify",
       "testes": 311,
       "falhas": 0,
       "erros": 0,
@@ -86,7 +54,7 @@
     "diffs_exclusivos": true,
     "nenhum_teste_alterado": true,
     "evidencias_anteriores_conferidas": true,
-    "ressalva_ficha4": "Três commits em vez de um; não há garantia de pontuação integral nesse critério."
+    "um_commit_por_ficha": true
   },
   "contribuicoes": {
     "André Nogueira Oliveira": [
@@ -113,9 +81,9 @@
         "assunto": "Integra banco SQLite, CRUD e relatorios"
       },
       {
-        "hash": "df780ed32dde6f6f3d64d065a72743e59028ea95",
-        "autor": "Felipe <felipedias.lp1@gmail.com>",
-        "assunto": "Avisa quando a gravacao TXT falhar"
+        "hash": "b999da7c1bc08a4cdad8d0358d00d39183a88ae7",
+        "autor": "Ayrton Sanabio <ayrtonsanabio@gmail.com>",
+        "assunto": "TDD: calcula e exibe o ticket médio com arredondamento"
       },
       {
         "hash": "b714165346640645e7388a4eeceb4740cd468f29",
@@ -135,7 +103,7 @@
         "assunto": "acesso: guarda as senhas de entrada por perfil como hash"
       },
       {
-        "hash": "f2a3739593a134cecb909e7267de278cf1ce704b",
+        "hash": "9c352719d0166b4bff816fb00c06e6b6d80c9b69",
         "autor": "Felipe <felipedias.lp1@gmail.com>",
         "assunto": "Ficha 4: extração de método (métodos longos em VendedorController.cadastrarVendedor)"
       }
@@ -145,5 +113,53 @@
   "produto": {
     "comando": "mvn compile exec:java \"-Dexec.mainClass=br.com.f2a.concessionaria.Main\" \"-Dconcessionaria.db=dados/demo/concessionaria_demo.db\"",
     "resultado": "Janela de login abriu; conferência visual e encerramento pela janela. Fluxos funcionais verificados por testes automatizados."
-  }
+  },
+  "retrospectiva": [
+    {
+      "funcionou": "Sim",
+      "pratica": "Separação de responsabilidades",
+      "hashes": [
+        "790e181",
+        "28c49fb"
+      ]
+    },
+    {
+      "funcionou": "Sim",
+      "pratica": "Testes automatizados",
+      "hashes": [
+        "aacf3e1",
+        "cefb872"
+      ]
+    },
+    {
+      "funcionou": "Sim",
+      "pratica": "Refactoring em passos pequenos",
+      "hashes": [
+        "04925c2",
+        "b846ab6"
+      ]
+    },
+    {
+      "funcionou": "Não",
+      "pratica": "Commits pequenos em toda a evolução",
+      "hashes": [
+        "71839e6"
+      ]
+    },
+    {
+      "funcionou": "Não",
+      "pratica": "Testar entradas inválidas desde o início",
+      "hashes": [
+        "1a69b44"
+      ]
+    },
+    {
+      "funcionou": "Não",
+      "pratica": "Documentação reproduzível desde o início",
+      "hashes": [
+        "35a28a4",
+        "68646a3"
+      ]
+    }
+  ]
 }

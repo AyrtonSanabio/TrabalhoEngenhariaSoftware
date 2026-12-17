@@ -1,5 +1,5 @@
 {
-  "data": "2026-12-16",
+  "data": "2026-12-17",
   "base": "c98e28c",
   "testes_iniciais": 239,
   "testes_finais": {
@@ -38,10 +38,10 @@
   "porcentagem_linhas": 85.77,
   "ambiente": "Windows com sessão gráfica; JDK21.0.13; Maven3.9.11",
   "clone_limpo": {
-    "commit": "f9d96bc",
+    "commit": "4cb6ab14ac5c49ebde3d6e59fda8bf4234b886cd",
     "instalacao": "mvn -B -DskipTests package: sucesso, clonagem sem credenciais",
     "testes": "mvn clean test:311 testes,0 falhas,0 erros,0 ignorados",
-    "cobertura": "mvn -P cobertura clean verify:311 testes,85,77% linhas",
+    "cobertura": "mvn -P cobertura clean verify:311 testes,85,77% linhas; revalidado em17/12/2026",
     "produto": "Comando exato README executado na clonagem final; janela de login Swing aberta e conferida visualmente. Fluxos de login, perfis, CRUD, venda, comissão e relatórios cobertos pela suíte automatizada; não se declara nova execução manual exaustiva.",
     "acesso_publico": "Confirmado por clonagem sem credenciais em16/12/2026"
   },
@@ -62,6 +62,6 @@
       "linhas_totais": 3889
     }
   ],
-  "commit_codigo": "f9d96bc2e83aa792e0030529bb00c625597d27bf",
+  "commit_codigo": "4cb6ab14ac5c49ebde3d6e59fda8bf4234b886cd",
   "sqlite_jdbc": "3.55.0.0"
 }

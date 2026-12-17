@@ -1,23 +1,19 @@
-# Fechamento CP6 e CP7 — 16/12/2026
+# Fechamento CP6 e CP7 — revisão de17/12/2026
 
-## O que foi integrado
+A revisão final conferiu a main atual, os quatro commits das fichas e a autoria de cada uma das nove contribuições. O PDF conserva o modelo M04, os nomes dos campos e a ordem: cabeçalho, CP6 e quatro seções CP7. O arquivo fica fora do repositório para receber o hash final após a publicação da documentação.
 
-Puxados quatro commits próprios dos colegas: b714165 (Ayrton, preenchimento JDBC compartilhado), f2a3739 (Felipe, campos obrigatórios),2b6fc98 (Felipe, CPF e código duplicado) e f9d96bc (Felipe, dados opcionais). Nenhum desses commits altera testes ou asserções. Seus diffs preservam a ordem de validações, mensagens, SQL, centavos e índices dos parâmetros.
+## Correções da documentação
 
-As evidências das quatro fichas foram conferidas na referência anterior c98e28c. A ficha3 ficou em um commit. A ficha4 foi feita em três: registramos todos, sem esconder a divergência da exigência de um commit por ficha. Essa é uma ressalva real para o critério de fichas resolvidas; não foi corrigida com reescrita ou autoria artificial.
+- Ayrton: o commit df780ed pertence a Felipe e foi retirado da seleção de Ayrton. Seu lugar foi ocupado por b999da7, de Ayrton, que calculou e exibiu o ticket médio com arredondamento. As outras contribuições de Ayrton são71839e6 e b714165.
+- Retrospectiva: exatamente três práticas que funcionaram e três que não funcionaram ou não foram seguidas. Positivas: separação de responsabilidades (790e181,28c49fb), testes automatizados (aacf3e1,cefb872), refactoring em passos pequenos (04925c2,b846ab6). Negativas: commits pequenos em toda a evolução (71839e6,51 arquivos), testes de entradas inválidas desde o início (1a69b44, exclusão com CPF ausente) e documentação reproduzível desde o início (35a28a4 e68646a3, README anterior com caminho pessoal).
+- A main recebida já apresenta a ficha4 em um único commit de Felipe,9c35271. As referências antigas da documentação foram atualizadas. Nenhum histórico foi reescrito nesta revisão.
 
-## Execução reproduzida
+## Verificação
 
-Repositório público clonado sem credenciais em16/12. Instalação com `mvn -B -DskipTests package`. Suíte `mvn clean test` reexecutada em0f84109,b714165,f2a3739,2b6fc98 e f9d96bc:311 testes em cada, zero falhas, erros ou ignorados. Essa é uma revalidação dos estados históricos, não uma afirmação sobre comandos que os colegas executaram em suas máquinas.
+Suíte reexecutada em17/12 com `mvn -P cobertura clean verify`:311 testes, zero falhas, erros ou ignorados. JaCoCo0.8.14:85,77% de linhas (3332/3885), sem excluir classes. Os arquivos de produção e o POM não foram alterados pela revisão. Detalhes em verificacao-final.json, medicao.json e fichas.json.
 
-Na versão final: `mvn -P cobertura clean verify`, JaCoCo0.8.14, **85,77% de linhas (3332/3885)**, sem exclusões. Resultados estruturados em [verificacao-final.json](verificacao-final.json) e [medicao.json](medicao.json). Logs completos e PDF ficam fora do projeto. Os comandos permanecem os do README. Produto aberto pelo comando exato do README: janela de login conferida visualmente e encerrada. Fluxos funcionais validados na suíte; não se declara nova execução manual exaustiva.
+As quatro fichas possuem evidências anteriores exatas, um commit exclusivo e autoria correspondente:04925c2 e b846ab6 (André),b714165 (Ayrton),9c35271 (Felipe). Nenhum desses commits modifica asserções de teste. O código atual das fichas foi confrontado com os diffs e com a suíte.
 
-## Documento exigido
+O percurso possui cinco etapas. A equipe confirmou Venda como classe central do E12; implementação em src/main/java/br/com/f2a/concessionaria/model/Venda.java, criada em77a6f79. Não se afirma recuperação do desenho original.
 
-Um único relatório PDF reúne: dois quadros do cabeçalho; quatro fichas CP6; CP7 com Como rodar, cinco etapas do produto, nove contribuições e retrospectiva com seis episódios. O modelo/ordem dos campos M04 foi preservado. O mesmo arquivo deve ser anexado individualmente pelos três alunos no Classroom até17/12/2026 às15h. Não há outro relatório obrigatório separado, vistoria, apresentação ou CI exigidos pelo M04.
-
-## Limites e providências finais
-
-A equipe confirmou em16/12 que a classe central do E12 era Venda. O CP7 aponta sua implementação atual em src/main/java/br/com/f2a/concessionaria/model/Venda.java, criada em77a6f79. O M04 pede essa identificação e o arquivo atual; não exige anexar o desenho original. Não foi criado outro diagrama nesta rodada. O histórico real do Felipe mostra três commits na ficha4; eventual aceitação da exceção depende do professor. Não se pode garantir10 pontos.
-
-Conferir nomes completos, seleção das três contribuições de cada aluno e o hash do PDF antes de enviar. Se houver qualquer commit novo na main, atualizar o cabeçalho e repetir as verificações afetadas. Nenhuma nova funcionalidade, refactoring ou correção de produção foi adicionada por André nesta rodada de fechamento.
+Cada integrante deve enviar individualmente o mesmo PDF no Classroom até17/12/2026 às15h (Brasília). O M04 pede um PDF de até8 páginas e repositório público atualizado; não exige relatório separado, vistoria, apresentação ou CI. Não foi feito envio ao Classroom nesta revisão. Se houver novo commit na main, atualizar o hash do PDF e conferir as verificações afetadas.

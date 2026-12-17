@@ -36,3 +36,7 @@ O clone acima foi autenticado. A API confirma repositório privado; a tentativa 
 ## Conferência após os colegas — 16/12
 
 Cinco estados consecutivos revalidados,311 testes em cada e nenhuma falha/erro/ignorado. Cobertura final:85,77%, 3332/3885 linhas. Clone sem autenticação confirmado. Nenhum teste dos commits de ficha foi modificado. Ver verificacao-final.json.
+
+## Revalidação final —17/12/2026
+
+Na main recebida em4cb6ab1: `mvn -P cobertura clean verify`,311 testes sem falhas/erros/ignorados;85,77% de linhas (3332/3885). Documentação corrigida para atribuir b999da7 a Ayrton e9c35271 à ficha4 de Felipe. Retrospectiva conferida com3 Sim e3 Não. Os registros anteriores são históricos; referências substituídas pela revisão atual constam em verificacao-final.json.

@@ -58,19 +58,10 @@
     "referencia": "c98e28ce4bb8e18043e413606dd39ae7b7fcba9e",
     "smell": "Métodos Longos",
     "operacao": "Extração de Método: separar validações e dados opcionais do cadastro.",
-    "hash": "f9d96bc2e83aa792e0030529bb00c625597d27bf",
-    "testes": "Sim:311 testes, zero falhas, erros ou ignorados; revalidados antes e após cada uma das três extrações em16/12/2026.",
-    "commits": [
-      "f2a3739593a134cecb909e7267de278cf1ce704b",
-      "2b6fc98010cbeca25809c3fb2a9de0d99612df94",
-      "f9d96bc2e83aa792e0030529bb00c625597d27bf"
-    ],
-    "observacao": "Felipe dividiu esta ficha em três commits próprios. O M04 pede um commit por ficha; divergência formal preservada e declarada, sem reescrever o histórico.",
+    "hash": "9c352719d0166b4bff816fb00c06e6b6d80c9b69",
+    "testes": "Sim:311 testes, zero falhas, erros ou ignorados; suíte revalidada em17/12/2026 no código da main atual.",
     "registros": [
-      "entrega16-testes-b714165.log",
-      "entrega16-testes-f2a3739.log",
-      "entrega16-testes-2b6fc98.log",
-      "entrega16-testes-f9d96bc.log"
+      "revisao17-cobertura.log"
     ]
   }
 ]
